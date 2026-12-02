@@ -21,7 +21,7 @@ import org.springframework.http.HttpStatus;
 import tn.esprit.simulateurbackend.banking.BankingScenarioProposalValidator;
 import tn.esprit.simulateurbackend.dto.BankingScenarioProposal;
 import tn.esprit.simulateurbackend.dto.BankingScenarioProposalRequest;
-
+import org.springframework.beans.factory.annotation.Autowired;
 @Service
 public class BankingScenarioProposalService {
 
@@ -79,6 +79,7 @@ public class BankingScenarioProposalService {
     private final RestClient restClient;
     private final JsonMapper jsonMapper = JsonMapper.builder().build();
 
+    @Autowired
     public BankingScenarioProposalService(
             RestClient.Builder builder,
             @Value("${app.banking-stress.ai.enabled:false}") boolean enabled,

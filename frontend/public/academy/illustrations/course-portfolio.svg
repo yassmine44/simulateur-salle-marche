@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="22" y1="18" x2="695" y2="332" gradientUnits="userSpaceOnUse"><stop stop-color="#0E3145"/><stop offset="1" stop-color="#0D5C62"/></linearGradient>
+    <linearGradient id="ring" x1="183" y1="126" x2="347" y2="242" gradientUnits="userSpaceOnUse"><stop stop-color="#8AF1DC"/><stop offset="1" stop-color="#55AFFF"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#B7F5E8" fill-opacity=".2"/></pattern>
+  </defs>
+  <rect width="720" height="340" rx="26" fill="url(#bg)"/><rect x="26" y="25" width="668" height="290" rx="18" fill="url(#grid)"/>
+  <path d="M68 78h166M68 97h91" stroke="#D7F8F0" stroke-opacity=".5" stroke-width="6" stroke-linecap="round"/>
+  <g><circle cx="273" cy="202" r="91" fill="#0B3042" stroke="#9CEBDD" stroke-opacity=".25" stroke-width="2"/><circle cx="273" cy="202" r="63" stroke="#3CBFB1" stroke-width="20" stroke-dasharray="156 240" transform="rotate(-90 273 202)"/><circle cx="273" cy="202" r="63" stroke="url(#ring)" stroke-width="20" stroke-dasharray="86 310" stroke-dashoffset="-164" transform="rotate(-90 273 202)"/><circle cx="273" cy="202" r="63" stroke="#D6B7FF" stroke-width="20" stroke-dasharray="43 353" stroke-dashoffset="-255" transform="rotate(-90 273 202)"/><circle cx="273" cy="202" r="34" fill="#10384A"/><path d="M257 205h32m-16-16v32" stroke="#BAF5E9" stroke-width="4" stroke-linecap="round"/></g>
+  <path d="M390 201h39" stroke="#8DE7D8" stroke-opacity=".55" stroke-width="3" stroke-dasharray="5 7"/><circle cx="431" cy="201" r="5" fill="#A9F3E5"/>
+  <g><rect x="452" y="113" width="193" height="177" rx="17" fill="#0D2E40" fill-opacity=".88" stroke="#8AE9D8" stroke-opacity=".4"/><text x="474" y="145" fill="#D6F8F1" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">ALLOCATION FICTIVE</text><path d="M475 164h144" stroke="#A5DCD5" stroke-opacity=".24"/><rect x="475" y="184" width="107" height="12" rx="6" fill="#56D6C1"/><rect x="475" y="184" width="107" height="12" rx="6" fill="#56D6C1"/><text x="593" y="194" fill="#CDEDE8" font-family="Arial,sans-serif" font-size="11">50 %</text><rect x="475" y="218" width="84" height="12" rx="6" fill="#77BFFF"/><text x="593" y="228" fill="#CDEDE8" font-family="Arial,sans-serif" font-size="11">35 %</text><rect x="475" y="252" width="39" height="12" rx="6" fill="#D6B7FF"/><text x="593" y="262" fill="#CDEDE8" font-family="Arial,sans-serif" font-size="11">15 %</text></g>
+  <circle cx="622" cy="79" r="5" fill="#B9F9EC"/><circle cx="648" cy="89" r="2" fill="#83E5D7"/>
+</svg>

@@ -1,0 +1,26 @@
+<figure class="learning-diagram" [attr.data-template]="diagram.template">
+  <figcaption>{{ diagram.title }} <span>Schéma pédagogique</span></figcaption>
+  <svg viewBox="0 0 720 210" role="group" [attr.aria-label]="diagram.title + ', sélectionner une étape pour lire son explication'">
+    <defs>
+      <linearGradient [attr.id]="gradientId" x1="0" x2="1"><stop offset="0" stop-color="#28c7b4"/><stop offset="1" stop-color="#4188ff"/></linearGradient>
+      <marker [attr.id]="arrowId" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#57cfc0"/></marker>
+    </defs>
+    <path class="diagram-flow" [attr.stroke]="gradientReference" d="M85 65 H630 M85 157 H630" [attr.marker-end]="arrowReference"/>
+    @if (diagram.template === 'CANDLESTICKS') {
+      <g class="candle-motif" aria-hidden="true"><path d="M635 12v38m20-24v56m20-60v34m20-9v58"/><rect x="629" y="30" width="12" height="17"/><rect x="649" y="39" width="12" height="23"/><rect x="669" y="24" width="12" height="19"/><rect x="689" y="48" width="12" height="16"/></g>
+    }
+    @if (diagram.template === 'DRAWDOWN') {
+      <path class="drawdown-motif" d="M8 177 C95 165 114 142 190 150 S275 111 340 126 420 96 480 118 548 81 705 100" aria-hidden="true"/>
+    }
+    @for (node of diagram.nodes; track node.id; let i = $index) {
+      @if (i < diagram.nodes.length - 1 && i % 4 !== 3) {
+        <path class="connector" [attr.stroke]="gradientReference" [attr.d]="'M' + (nodeX(i) + 142) + ' ' + (nodeY(i) + 28) + ' H' + (nodeX(i + 1) - 8)" [attr.marker-end]="arrowReference"/>
+      }
+      <g class="diagram-node" [class.selected]="activeNodeId === node.id" [attr.transform]="'translate(' + nodeX(i) + ' ' + nodeY(i) + ')'" role="button" tabindex="0" [attr.aria-pressed]="activeNodeId === node.id" [attr.aria-label]="node.label" (click)="choose(node)" (keydown)="onKey($event, node)">
+        <rect width="142" height="56" rx="13"/><circle cx="17" cy="18" r="5"/><text x="30" y="22">{{ node.label | slice:0:17 }}</text><path d="M16 36h108"/>
+      </g>
+    }
+  </svg>
+  <p class="diagram-explanation" aria-live="polite"><strong>{{ activeNode?.label }}</strong> {{ activeNode?.explanation }}</p>
+  <small>Illustration conceptuelle — aucun cours de marché réel n’est représenté.</small>
+</figure>

@@ -1,0 +1,48 @@
+{
+  "target": "NCLNLSR_T1",
+  "features": [
+    "NCLNLSR",
+    "log_ASSET",
+    "credits_actifs",
+    "depots_actifs",
+    "capital_actifs",
+    "reserves_credits",
+    "ROA",
+    "ROE",
+    "NTLNLSR",
+    "RBC1AAJ",
+    "IDT1RWAJR",
+    "ROE_manquant",
+    "EQ_manquant",
+    "LNLSRES_manquant",
+    "EQ_non_positif"
+  ],
+  "imputation": "médiane calculée sur Train",
+  "bornes_robustes": {
+    "ROA": {
+      "P1": -1.3852056753157893,
+      "P99": 3.2781111649798857
+    },
+    "ROE": {
+      "P1": -12.221,
+      "P99": 29.12
+    },
+    "NTLNLSR": {
+      "P1": -0.47420189910176125,
+      "P99": 2.0466758771629525
+    },
+    "RBC1AAJ": {
+      "P1": 6.1955425195090985,
+      "P99": 26.761934595894466
+    },
+    "IDT1RWAJR": {
+      "P1": 0.0,
+      "P99": 57.313949532250966
+    }
+  },
+  "decoupage": {
+    "train": "2015-2022",
+    "validation": "2023-2024",
+    "test": "2025"
+  }
+}

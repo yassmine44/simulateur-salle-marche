@@ -22,6 +22,8 @@ public record FormationCourseDetailResponse(
 
         int progressPercent,
 
+        boolean finalExamAvailable,
+
         List<FormationLessonSummary> lessons
 
 ) {

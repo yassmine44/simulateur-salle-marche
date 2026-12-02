@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
 import { Observable, map } from 'rxjs';
+import { AdminExam, ExamDraft, LearningContent } from '../models/academy-learning.models';
 
 import {
   AdminCourse,
@@ -128,6 +129,22 @@ export class AdminFormationService {
         this.options
       )
       .pipe(map(c => this.toCourse(c)));
+  }
+
+  learningContent(lessonId: number): Observable<LearningContent> {
+    return this.http.get<LearningContent>(`${this.apiUrl}/lessons/${lessonId}/learning-content`, this.options);
+  }
+
+  saveLearningContent(lessonId: number, content: LearningContent): Observable<LearningContent> {
+    return this.http.put<LearningContent>(`${this.apiUrl}/lessons/${lessonId}/learning-content`, content, this.options);
+  }
+
+  courseExam(courseId: number): Observable<AdminExam | null> {
+    return this.http.get<AdminExam | null>(`${this.apiUrl}/courses/${courseId}/exam`, this.options);
+  }
+
+  saveCourseExam(courseId: number, draft: ExamDraft): Observable<AdminExam> {
+    return this.http.put<AdminExam>(`${this.apiUrl}/courses/${courseId}/exam`, draft, this.options);
   }
 
 

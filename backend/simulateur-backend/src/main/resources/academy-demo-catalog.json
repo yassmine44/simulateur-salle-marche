@@ -1,0 +1,160 @@
+[
+  {
+    "title": "Gestion de portefeuille et diversification",
+    "description": "Comprendre l’allocation, la concentration, la corrélation et le rééquilibrage à partir de portefeuilles pédagogiques fictifs.",
+    "level": "INTERMEDIATE",
+    "category": "Gestion de portefeuille",
+    "displayOrder": 5,
+    "lessons": [
+      {
+        "title": "Rendement et risque d’un portefeuille",
+        "durationMinutes": 12,
+        "displayOrder": 1,
+        "content": "## Objectifs d’apprentissage\n- Distinguer rendement réalisé et rendement espéré.\n- Comprendre que le rendement s’accompagne d’incertitude.\n\n## Explication progressive\nLe rendement décrit l’évolution de valeur sur une période. Le risque décrit l’incertitude des résultats possibles : volatilité, perte en capital ou baisse depuis un sommet ne mesurent pas exactement la même chose. Une moyenne historique est une observation passée, pas une promesse de rendement futur.\n\n## Vocabulaire\n- Rendement réalisé : variation effectivement observée sur une période définie.\n- Volatilité : mesure statistique de la dispersion des rendements autour de leur moyenne.\n\n## Exemple pédagogique\nUn portefeuille fictif passe de 10 000 € à 10 800 € : son rendement sur la période est (10 800 - 10 000) / 10 000 = 8 %. Ce résultat ne dit pas à lui seul quelles baisses ont eu lieu en chemin.\n\n## Application pratique\nPour une simulation, note la période, la valeur de départ, la valeur finale et les baisses intermédiaires avant de comparer deux trajectoires.\n\n## Erreurs fréquentes\nConfondre un gain observé et une prévision; décrire le risque avec un seul indicateur; oublier la période mesurée.\n\n## Synthèse\nLe rendement résume un résultat sur une période. Le risque décrit d’autres propriétés du parcours et ne se déduit pas du seul rendement final.",
+        "quiz": [
+          { "question": "Un rendement historique positif garantit-il un rendement futur positif ?", "options": ["Oui, si la période est assez longue", "Non, il décrit seulement la période observée"], "correctIndex": 1, "explanation": "Un rendement passé est une observation; il ne garantit pas le résultat futur." },
+          { "question": "Le rendement final suffit-il à décrire toutes les baisses subies en cours de période ?", "options": ["Oui", "Non, il faut aussi examiner le parcours"], "correctIndex": 1, "explanation": "Deux trajectoires peuvent finir au même niveau tout en ayant connu des baisses très différentes." }
+        ]
+      },
+      {
+        "title": "Allocation d’actifs et poids",
+        "durationMinutes": 12,
+        "displayOrder": 2,
+        "content": "## Objectifs d’apprentissage\n- Calculer le poids d’une ligne dans un portefeuille.\n- Calculer un rendement pondéré simple.\n\n## Explication progressive\nL’allocation répartit une valeur entre plusieurs positions. Le poids d’une ligne est sa valeur divisée par la valeur totale du portefeuille. Si les poids couvrent toutes les positions, leur somme vaut 100 %. Pour des rendements simples sur une même période, le rendement total est la somme des rendements de chaque ligne multipliés par leur poids initial.\n\n## Vocabulaire\n- Poids : part de la valeur totale attribuée à une position.\n- Allocation cible : répartition de référence choisie pour un exercice ou une politique de portefeuille.\n\n## Exemple pédagogique\nUn portefeuille fictif de 10 000 € comprend 6 000 € d’actif A et 4 000 € d’actif B : les poids sont 60 % et 40 %. Si, sur la même période, A gagne 5 % et B perd 2 %, le rendement pondéré est 0,60 × 5 % + 0,40 × (−2 %) = 2,2 %.\n\n## Application pratique\nVérifie que les montants et rendements concernent la même date de départ et la même période.\n\n## Erreurs fréquentes\nFaire la moyenne simple de rendements quand les poids diffèrent; utiliser des poids dont la somme ne correspond pas au portefeuille; mélanger des périodes.\n\n## Synthèse\nL’allocation décrit la répartition. Le rendement pondéré respecte cette répartition et une période commune.",
+        "quiz": [
+          { "question": "Une ligne de 2 500 € dans un portefeuille fictif de 10 000 € représente quel poids ?", "options": ["25 %", "40 %", "250 %"], "correctIndex": 0, "explanation": "Poids = 2 500 / 10 000 = 0,25, soit 25 %." },
+          { "question": "Pour agréger des rendements pondérés, que faut-il harmoniser ?", "options": ["La période mesurée", "La couleur des actifs"], "correctIndex": 0, "explanation": "Les rendements doivent se rapporter à une même période et aux poids utilisés." }
+        ]
+      },
+      {
+        "title": "Diversification et concentration",
+        "durationMinutes": 12,
+        "displayOrder": 3,
+        "content": "## Objectifs d’apprentissage\n- Reconnaître la concentration d’une allocation.\n- Expliquer ce que la diversification peut réduire et ce qu’elle ne supprime pas.\n\n## Explication progressive\nLa diversification répartit l’exposition entre plusieurs positions ou facteurs de risque. Elle peut réduire l’impact d’un événement propre à une seule ligne, mais ne supprime ni le risque de marché, ni les pertes, ni les dépendances entre actifs. Ajouter des titres très semblables peut laisser le portefeuille exposé au même facteur.\n\n## Vocabulaire\n- Concentration : part importante du portefeuille dépendant d’une ligne, d’un secteur ou d’un facteur commun.\n- Risque spécifique : risque lié à un émetteur ou à un actif particulier.\n\n## Exemple pédagogique\nDans un portefeuille fictif, une ligne représentant 70 % de la valeur rend le résultat très sensible à cette ligne. Répartir entre plusieurs entreprises d’un même secteur peut réduire le risque spécifique à une entreprise, mais laisse une exposition sectorielle.\n\n## Application pratique\nClasse les positions par secteur et facteur économique, puis repère les expositions qui se recouvrent.\n\n## Erreurs fréquentes\nCroire qu’un grand nombre de lignes garantit la diversification; confondre diversification et absence de perte; ignorer les actifs qui réagissent aux mêmes facteurs.\n\n## Synthèse\nLa diversification répartit certains risques. Sa qualité dépend des expositions réellement différentes, pas seulement du nombre de lignes.",
+        "quiz": [
+          { "question": "Un portefeuille contenant beaucoup de lignes d’un même secteur est-il nécessairement bien diversifié ?", "options": ["Oui, le nombre suffit", "Non, les lignes peuvent partager un facteur de risque"], "correctIndex": 1, "explanation": "Le nombre de positions ne garantit pas que leurs facteurs de risque soient différents." },
+          { "question": "La diversification élimine-t-elle le risque de marché ?", "options": ["Oui", "Non"], "correctIndex": 1, "explanation": "Elle peut réduire certains risques spécifiques, mais pas garantir l’absence de pertes de marché." }
+        ]
+      },
+      {
+        "title": "Corrélation : dépendance entre rendements",
+        "durationMinutes": 13,
+        "displayOrder": 4,
+        "content": "## Objectifs d’apprentissage\n- Lire le signe et l’ordre de grandeur d’une corrélation.\n- Éviter d’interpréter la corrélation comme une causalité ou une garantie.\n\n## Explication progressive\nLa corrélation mesure la relation linéaire entre deux séries de rendements sur une période choisie. Elle varie de −1 à +1. Une valeur positive indique qu’ils ont souvent évolué dans le même sens dans l’échantillon; une valeur négative indique plutôt des sens opposés; une valeur proche de zéro indique peu de relation linéaire observée. Elle peut changer selon la période et augmenter en période de stress.\n\n## Vocabulaire\n- Corrélation : covariance standardisée entre deux variables.\n- Échantillon : observations utilisées pour calculer une statistique.\n\n## Exemple pédagogique\nUne corrélation historique de 0,2 entre deux actifs fictifs indique une relation linéaire faible dans l’échantillon étudié; elle ne prouve pas qu’ils resteront peu liés.\n\n## Application pratique\nAvant d’utiliser une corrélation, indique les actifs, la fréquence des données et les dates de l’échantillon.\n\n## Erreurs fréquentes\nConfondre corrélation et causalité; supposer que la corrélation passée est stable; conclure qu’une faible corrélation protège toujours en crise.\n\n## Synthèse\nLa corrélation est une statistique dépendante des données et de la période; elle éclaire la diversification sans garantir le comportement futur.",
+        "quiz": [
+          { "question": "Quelles sont les bornes usuelles du coefficient de corrélation ?", "options": ["0 et 100", "−1 et +1", "−100 et +100"], "correctIndex": 1, "explanation": "Le coefficient de corrélation est compris entre −1 et +1." },
+          { "question": "Une corrélation faible dans le passé garantit-elle une faible corrélation future ?", "options": ["Oui", "Non, elle dépend de la période et peut changer"], "correctIndex": 1, "explanation": "La corrélation observée dépend de l’échantillon et n’est pas une promesse de stabilité." }
+        ]
+      },
+      {
+        "title": "Volatilité et risque agrégé",
+        "durationMinutes": 14,
+        "displayOrder": 5,
+        "content": "## Objectifs d’apprentissage\n- Comprendre pourquoi les corrélations influencent la volatilité d’un portefeuille.\n- Interpréter un exemple à deux actifs sans le transformer en prévision.\n\n## Explication progressive\nPour deux actifs, la variance du portefeuille est wA²σA² + wB²σB² + 2wAwBρσAσB, où w représente le poids, σ la volatilité et ρ la corrélation. La racine carrée de la variance donne la volatilité. Le terme de corrélation explique pourquoi deux actifs ne se comportent pas comme une simple moyenne de leurs volatilités.\n\n## Vocabulaire\n- Variance : mesure quadratique de dispersion.\n- Volatilité : racine carrée de la variance, souvent annualisée selon une convention précisée.\n\n## Exemple pédagogique\nSupposons deux actifs fictifs pondérés chacun à 50 %, avec une volatilité de 10 % chacun. Si leur corrélation est 1, la volatilité du portefeuille est 10 %. Si leur corrélation est 0, la formule donne environ 7,07 %, sous ces hypothèses simplifiées. Ce n’est ni une perte maximale ni une garantie.\n\n## Application pratique\nUtilise la même période et la même convention de fréquence pour les volatilités et la corrélation.\n\n## Erreurs fréquentes\nOmettre le terme croisé; mélanger volatilités quotidiennes et annuelles; assimiler volatilité à probabilité de perte.\n\n## Synthèse\nLa volatilité agrégée dépend des poids, des volatilités individuelles et de leur dépendance mesurée.",
+        "quiz": [
+          { "question": "Quel terme traduit la dépendance entre deux actifs dans la variance du portefeuille ?", "options": ["Le terme 2wAwBρσAσB", "La somme des poids uniquement"], "correctIndex": 0, "explanation": "Le terme croisé contient la corrélation et relie les deux volatilités." },
+          { "question": "Une volatilité de portefeuille est-elle une perte maximale ?", "options": ["Oui", "Non, c’est une mesure de dispersion des rendements"], "correctIndex": 1, "explanation": "La volatilité mesure une dispersion selon une convention, pas une perte maximale garantie." }
+        ]
+      },
+      {
+        "title": "Rééquilibrage et dérive des poids",
+        "durationMinutes": 12,
+        "displayOrder": 6,
+        "content": "## Objectifs d’apprentissage\n- Expliquer pourquoi les poids changent après des rendements différents.\n- Calculer une valeur cible à partir d’un poids choisi pour un exercice.\n\n## Explication progressive\nSans transaction, les valeurs des positions évoluent différemment et les poids dérivent. Le rééquilibrage consiste à rapprocher les poids observés d’une allocation cible selon une règle définie. Cette opération peut générer des coûts, des impôts selon le cadre applicable et un risque de timing; ces éléments doivent être considérés séparément.\n\n## Vocabulaire\n- Dérive : écart entre les poids actuels et la répartition cible.\n- Bande de rééquilibrage : seuil d’écart prédéfini qui déclenche une revue.\n\n## Exemple pédagogique\nPour un portefeuille fictif de 10 000 € et un poids cible de 40 % sur B, la valeur cible de B est 4 000 €. Si B vaut 4 500 €, son écart de valeur est 500 € avant prise en compte des frais et règles de l’exercice.\n\n## Application pratique\nCompare poids actuel, cible, écart et coûts simulés avant de choisir une action.\n\n## Erreurs fréquentes\nRééquilibrer sans règle; ignorer les coûts; prendre la cible comme une obligation universelle.\n\n## Synthèse\nLe rééquilibrage est une méthode de gestion de l’allocation, dont les règles et coûts doivent être explicités.",
+        "quiz": [
+          { "question": "Quelle est la valeur cible d’une ligne pondérée à 40 % dans un portefeuille de 10 000 € ?", "options": ["400 €", "4 000 €", "40 000 €"], "correctIndex": 1, "explanation": "10 000 × 40 % = 4 000 €." },
+          { "question": "Le rééquilibrage peut-il entraîner des coûts ?", "options": ["Oui", "Non, jamais"], "correctIndex": 0, "explanation": "Les transactions peuvent entraîner des frais et d’autres conséquences selon le contexte." }
+        ]
+      },
+      {
+        "title": "Limites de portefeuille et scénario de stress",
+        "durationMinutes": 13,
+        "displayOrder": 7,
+        "content": "## Objectifs d’apprentissage\n- Définir une limite de portefeuille comme une règle de suivi.\n- Distinguer scénario de stress et prévision.\n\n## Explication progressive\nUne limite peut porter sur le poids d’une ligne, un secteur, une volatilité ou une perte simulée. Elle n’empêche pas mécaniquement les pertes : elle aide à détecter une exposition et à déclencher une revue. Un scénario de stress applique des hypothèses explicites à des positions fictives; il ne décrit pas nécessairement ce qui arrivera.\n\n## Vocabulaire\n- Exposition : sensibilité d’une valeur aux facteurs de marché.\n- Scénario de stress : hypothèse de choc utilisée pour étudier une vulnérabilité.\n\n## Exemple pédagogique\nDans un portefeuille fictif de 10 000 €, une position de 2 000 € représente 20 %. Si le scénario suppose une baisse de 15 % sur cette position et aucune variation ailleurs, son impact direct est −300 €, soit −3 % du portefeuille initial, avant frais.\n\n## Application pratique\nÉcris les hypothèses, les positions affectées et les unités, puis compare le résultat à la limite choisie.\n\n## Erreurs fréquentes\nPrésenter le scénario comme une prévision; oublier les autres positions; supposer qu’une limite garantit une sortie au prix prévu.\n\n## Synthèse\nLes limites et scénarios rendent les expositions plus visibles, sans garantir la maîtrise de tous les risques.",
+        "quiz": [
+          { "question": "Dans l’exemple, quel est l’impact direct d’une baisse de 15 % sur 2 000 € ?", "options": ["−30 €", "−300 €", "−3 000 €"], "correctIndex": 1, "explanation": "2 000 × 15 % = 300 € de baisse." },
+          { "question": "Un scénario de stress est-il une prévision certaine ?", "options": ["Oui", "Non, c’est une hypothèse d’analyse"], "correctIndex": 1, "explanation": "Le scénario explore une hypothèse explicite, sans prédire avec certitude le marché." }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Psychologie et discipline du trader",
+    "description": "Repérer les biais cognitifs, structurer un plan de décision et analyser ses erreurs dans un cadre pédagogique sans conseil d’investissement.",
+    "level": "INTERMEDIATE",
+    "category": "Psychologie et discipline",
+    "displayOrder": 6,
+    "lessons": [
+      {
+        "title": "Biais cognitifs et décisions de marché",
+        "durationMinutes": 11,
+        "displayOrder": 1,
+        "content": "## Objectifs d’apprentissage\n- Définir un biais cognitif comme une tendance de jugement.\n- Reconnaître le biais de confirmation et le biais de récence.\n\n## Explication progressive\nUn biais cognitif peut influencer l’attention ou l’interprétation sans que la personne en ait pleinement conscience. Le biais de confirmation favorise les informations qui soutiennent une croyance; le biais de récence donne trop de poids aux événements récents. Les reconnaître ne suffit pas à les éliminer, mais des règles écrites peuvent réduire leur influence sur une décision.\n\n## Vocabulaire\n- Biais de confirmation : sélection ou interprétation préférentielle d’éléments concordants avec une hypothèse.\n- Biais de récence : pondération excessive des observations les plus récentes.\n\n## Exemple pédagogique\nAprès plusieurs hausses fictives, un étudiant peut croire qu’une progression va continuer et ignorer des éléments contraires. La séquence récente ne prouve pas la suivante.\n\n## Application pratique\nAvant une simulation, note un argument favorable, un argument contraire et une condition qui invaliderait ton hypothèse.\n\n## Erreurs fréquentes\nUtiliser les noms de biais pour juger une personne; considérer qu’un biais explique toujours une décision; chercher seulement des preuves qui confirment son scénario.\n\n## Synthèse\nLes biais sont des risques de jugement. Une procédure de vérification peut aider à examiner les hypothèses, sans promettre une décision parfaite.",
+        "quiz": [
+          { "question": "Chercher surtout les informations qui confirment son hypothèse illustre quel biais ?", "options": ["Biais de confirmation", "Diversification"], "correctIndex": 0, "explanation": "Le biais de confirmation privilégie les éléments compatibles avec une croyance déjà formée." },
+          { "question": "Une hausse récente prouve-t-elle que la hausse va continuer ?", "options": ["Oui", "Non"], "correctIndex": 1, "explanation": "Une observation récente ne garantit pas les observations futures." }
+        ]
+      },
+      {
+        "title": "FOMO et décisions précipitées",
+        "durationMinutes": 10,
+        "displayOrder": 2,
+        "content": "## Objectifs d’apprentissage\n- Décrire le FOMO dans un contexte de décision.\n- Utiliser une pause et des critères écrits avant d’agir.\n\n## Explication progressive\nLe FOMO (fear of missing out) est la crainte de manquer une opportunité observée chez d’autres. Elle peut pousser à agir sans vérifier le plan, le risque ou la qualité des informations. Dans une simulation, le bon apprentissage consiste à reconnaître l’impulsion et à revenir à des critères décidés à l’avance.\n\n## Vocabulaire\n- FOMO : peur de manquer une occasion perçue.\n- Coût d’opportunité : bénéfice potentiel abandonné lorsqu’on choisit une autre option; il reste incertain dans un marché.\n\n## Exemple pédagogique\nUn actif fictif a déjà monté de 8 % en une journée. Acheter uniquement parce qu’on craint de rater la hausse ne précise ni le scénario, ni le risque acceptable, ni le critère d’invalidation.\n\n## Application pratique\nAttends un délai défini, relis ton plan et écris les raisons de ne pas agir avant de décider.\n\n## Erreurs fréquentes\nConfondre urgence ressentie et information fiable; assimiler l’absence de position à un échec; modifier la règle après avoir vu le mouvement.\n\n## Synthèse\nLe FOMO signale une pression émotionnelle. Une pause et des critères préétablis aident à préserver une démarche cohérente.",
+        "quiz": [
+          { "question": "Le FOMO pousse souvent à quoi ?", "options": ["Agir par peur de manquer une occasion", "Calculer automatiquement le risque"], "correctIndex": 0, "explanation": "Le FOMO est une peur de manquer une opportunité perçue et peut provoquer une décision précipitée." },
+          { "question": "Une pause avant décision peut-elle aider à comparer l’impulsion au plan écrit ?", "options": ["Oui", "Non"], "correctIndex": 0, "explanation": "La pause crée un moment pour vérifier les critères définis à l’avance." }
+        ]
+      },
+      {
+        "title": "Aversion aux pertes et gestion des sorties",
+        "durationMinutes": 11,
+        "displayOrder": 3,
+        "content": "## Objectifs d’apprentissage\n- Expliquer l’aversion aux pertes sans en faire une règle universelle.\n- Distinguer une règle de sortie planifiée d’une décision émotionnelle.\n\n## Explication progressive\nL’aversion aux pertes désigne une tendance observée en économie comportementale : une perte peut peser psychologiquement plus qu’un gain de même taille. Elle peut conduire à conserver trop longtemps une position perdante ou à sécuriser trop vite un gain. Les réactions varient entre individus et situations.\n\n## Vocabulaire\n- Aversion aux pertes : sensibilité psychologique aux pertes relativement aux gains.\n- Règle d’invalidation : condition écrite indiquant que l’hypothèse initiale ne tient plus.\n\n## Exemple pédagogique\nDans un exercice fictif, la règle de sortie est définie avant l’entrée. Après une baisse, déplacer cette règle uniquement pour éviter de reconnaître une perte rend la méthode incohérente.\n\n## Application pratique\nPour chaque scénario, écris avant la décision ce qui invalide l’hypothèse et le risque maximal accepté.\n\n## Erreurs fréquentes\nDéplacer le stop sans justification; confondre espoir et analyse; généraliser une expérience à toutes les personnes.\n\n## Synthèse\nUne règle préalable permet d’analyser une sortie selon le plan, plutôt que de la réécrire sous la pression de la perte.",
+        "quiz": [
+          { "question": "L’aversion aux pertes décrit-elle exactement la réaction de chaque personne ?", "options": ["Oui, sans exception", "Non, c’est une tendance comportementale"], "correctIndex": 1, "explanation": "Il s’agit d’une tendance observée, pas d’une loi décrivant chaque individu dans toute situation." },
+          { "question": "Quand est-il le plus utile de définir la règle d’invalidation ?", "options": ["Avant la décision", "Après avoir observé le résultat"], "correctIndex": 0, "explanation": "La définir avant aide à éviter de réécrire le plan sous la pression du résultat." }
+        ]
+      },
+      {
+        "title": "Surconfiance et illusion de contrôle",
+        "durationMinutes": 11,
+        "displayOrder": 4,
+        "content": "## Objectifs d’apprentissage\n- Reconnaître la surconfiance et l’illusion de contrôle.\n- Utiliser des limites de taille et une vérification des résultats.\n\n## Explication progressive\nLa surconfiance peut conduire à surestimer la précision de ses prévisions ou la qualité de ses décisions. L’illusion de contrôle consiste à croire que l’on maîtrise davantage un résultat aléatoire qu’on ne le fait réellement. Une série gagnante courte ne prouve pas qu’une méthode est robuste; il faut examiner un échantillon, les pertes et les conditions d’essai.\n\n## Vocabulaire\n- Surconfiance : confiance supérieure à ce que justifient les éléments disponibles.\n- Biais de survivance : se concentrer sur les cas qui ont réussi et ignorer ceux qui ont échoué ou disparu de l’échantillon.\n\n## Exemple pédagogique\nUn étudiant réussit trois scénarios fictifs et double ensuite la taille de ses positions. Trois observations ne suffisent pas à mesurer de façon fiable la qualité générale de la méthode.\n\n## Application pratique\nConsigne les résultats de toutes les tentatives et conserve une limite de risque fixe pendant l’évaluation.\n\n## Erreurs fréquentes\nConfondre chance et compétence; sélectionner uniquement les résultats favorables; augmenter le risque après une série gagnante.\n\n## Synthèse\nLa confiance doit rester proportionnée aux données. Un suivi complet et des limites réduisent les décisions dictées par une réussite récente.",
+        "quiz": [
+          { "question": "Trois réussites suffisent-elles à prouver qu’une stratégie est robuste ?", "options": ["Oui", "Non, l’échantillon est trop limité pour conclure"], "correctIndex": 1, "explanation": "Un petit nombre d’observations ne permet pas d’établir la robustesse générale d’une méthode." },
+          { "question": "Que faut-il conserver dans l’analyse d’une méthode ?", "options": ["Toutes les tentatives, y compris les échecs", "Uniquement les meilleurs résultats"], "correctIndex": 0, "explanation": "Un historique complet limite le biais de sélection des résultats." }
+        ]
+      },
+      {
+        "title": "Construire un plan de décision",
+        "durationMinutes": 12,
+        "displayOrder": 5,
+        "content": "## Objectifs d’apprentissage\n- Structurer un plan simple et vérifiable.\n- Distinguer règles de décision et prédictions.\n\n## Explication progressive\nUn plan de décision précise le contexte étudié, les conditions d’entrée, la taille ou le budget de risque, la condition d’invalidation, les règles de sortie et les limites de la simulation. Il décrit ce que l’étudiant fera si certaines conditions apparaissent; il ne garantit pas le résultat du marché.\n\n## Vocabulaire\n- Hypothèse : proposition qui peut être confrontée aux observations.\n- Invalidation : condition définie qui indique que l’hypothèse n’est plus retenue.\n\n## Exemple pédagogique\nPlan fictif : observer une configuration définie; ne pas agir si le risque calculé dépasse le plafond pédagogique; arrêter l’analyse si une condition d’invalidation prédéfinie apparaît. Les règles servent à évaluer la cohérence, pas à recommander une transaction réelle.\n\n## Application pratique\nÉcris le plan avant d’ouvrir un scénario, puis compare la décision prise à chaque règle.\n\n## Erreurs fréquentes\nRédiger des règles vagues; modifier les critères après coup; ne prévoir aucune condition où l’on s’abstient.\n\n## Synthèse\nUn plan rend les décisions observables et révisables. Il aide à évaluer le processus sans promettre un résultat.",
+        "quiz": [
+          { "question": "Un plan de décision garantit-il un résultat positif ?", "options": ["Oui", "Non, il structure le processus sans garantir le résultat"], "correctIndex": 1, "explanation": "Un plan organise une décision, mais ne supprime pas l’incertitude du marché." },
+          { "question": "Un plan cohérent peut-il prévoir de ne pas intervenir ?", "options": ["Oui", "Non"], "correctIndex": 0, "explanation": "L’abstention peut être une décision prévue si les conditions ne sont pas réunies." }
+        ]
+      },
+      {
+        "title": "Journal de décision et analyse des erreurs",
+        "durationMinutes": 12,
+        "displayOrder": 6,
+        "content": "## Objectifs d’apprentissage\n- Tenir un journal qui sépare décision, résultat et émotion.\n- Analyser un écart de processus sans juger uniquement le profit.\n\n## Explication progressive\nUn journal peut noter la date, le scénario, l’hypothèse, les critères, le risque prévu, la décision, le résultat et l’écart par rapport au plan. Une décision bien structurée peut aboutir à une perte; une décision incohérente peut parfois aboutir à un gain. Le résultat seul ne permet donc pas d’évaluer la qualité du processus.\n\n## Vocabulaire\n- Résultat : issue observée d’une décision.\n- Qualité du processus : respect et pertinence des règles au regard des informations disponibles au moment de décider.\n\n## Exemple pédagogique\nDeux étudiants choisissent la même action fictive et obtiennent des résultats différents. Comparer leurs plans, limites et écarts explique mieux leur méthode que de classer uniquement le profit.\n\n## Application pratique\nAprès chaque simulation, inscris un élément respecté, un écart éventuel et une modification à tester lors d’un prochain exercice.\n\n## Erreurs fréquentes\nRéécrire son souvenir après le résultat; noter seulement les gains; changer plusieurs règles à la fois.\n\n## Synthèse\nUn journal complet transforme les décisions en éléments observables pour apprendre de façon plus fiable.",
+        "quiz": [
+          { "question": "Une décision cohérente peut-elle se terminer par une perte ?", "options": ["Oui", "Non"], "correctIndex": 0, "explanation": "L’incertitude implique qu’un processus raisonnable ne garantit pas chaque résultat individuel." },
+          { "question": "Que faut-il consigner pour analyser le processus ?", "options": ["Seulement le profit final", "Le plan, la décision, le résultat et les écarts"], "correctIndex": 1, "explanation": "Ces éléments permettent de distinguer qualité du processus et issue observée." }
+        ]
+      },
+      {
+        "title": "Discipline, routines et fatigue décisionnelle",
+        "durationMinutes": 11,
+        "displayOrder": 7,
+        "content": "## Objectifs d’apprentissage\n- Identifier les effets possibles de la fatigue décisionnelle.\n- Créer une routine simple de vérification et d’arrêt.\n\n## Explication progressive\nUne attention réduite, le stress ou des décisions répétées peuvent rendre plus difficile l’application constante d’un plan. Une routine de préparation et une règle d’arrêt limitent le nombre de décisions improvisées. Elles ne remplacent pas le repos, l’apprentissage ni l’évaluation critique de la méthode.\n\n## Vocabulaire\n- Routine : séquence d’étapes répétées avant ou après un exercice.\n- Règle d’arrêt : condition qui met fin à une session pédagogique.\n\n## Exemple pédagogique\nUne routine fictive vérifie le scénario, le budget de risque et la condition d’invalidation avant l’exercice; elle s’arrête après un nombre de scénarios prédéfini ou lorsque la concentration baisse.\n\n## Application pratique\nÉcris une checklist courte et un critère d’arrêt que tu peux vérifier sans interprétation ambiguë.\n\n## Erreurs fréquentes\nConfondre discipline et persistance à tout prix; poursuivre un exercice malgré la fatigue; créer une routine si longue qu’elle n’est jamais utilisée.\n\n## Synthèse\nDes routines courtes rendent la méthode plus vérifiable et aident à interrompre une activité lorsque les conditions d’apprentissage ne sont plus bonnes.",
+        "quiz": [
+          { "question": "Une règle d’arrêt est-elle compatible avec la discipline ?", "options": ["Oui, si elle a été définie à l’avance", "Non, il faut toujours continuer"], "correctIndex": 0, "explanation": "S’arrêter selon une règle écrite fait partie d’une méthode cohérente." },
+          { "question": "Une routine est-elle utile si elle est trop longue pour être suivie ?", "options": ["Oui, sa longueur suffit", "Non, elle doit rester praticable et vérifiable"], "correctIndex": 1, "explanation": "Une routine doit pouvoir être appliquée régulièrement pour soutenir l’apprentissage." }
+        ]
+      }
+    ]
+  }
+]

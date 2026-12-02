@@ -10,6 +10,8 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { Subscription } from 'rxjs';
+import { MiniQuizResult } from '../../models/academy-learning.models';
+import { AcademyLearningDiagramComponent } from '../../components/academy-learning-diagram/academy-learning-diagram.component';
 
 import {
   FormationLesson,
@@ -28,7 +30,8 @@ import { FormationService }
   standalone: true,
   imports: [
     CommonModule,
-    RouterLink
+    RouterLink,
+    AcademyLearningDiagramComponent
   ],
   templateUrl: './formation-lesson.component.html',
   styleUrl: './formation-lesson.component.scss'
@@ -55,6 +58,8 @@ export class FormationLessonComponent
   // Une réponse (index de l'option) par question ; null = pas répondu.
   answers: (number | null)[] = [];
 
+  activeQuestionIndex = 0;
+
   result: QuizResult | null = null;
 
   loading = true;
@@ -62,6 +67,9 @@ export class FormationLessonComponent
   busy = false;
 
   errorMessage = '';
+  readonly miniAnswers: Record<string, number | null> = {};
+  readonly miniResults: Record<string, MiniQuizResult | null> = {};
+  readonly miniBusy: Record<string, boolean> = {};
 
 
   ngOnInit(): void {
@@ -89,6 +97,34 @@ export class FormationLessonComponent
       && this.answers.every(answer => answer !== null);
   }
 
+  get answeredCount(): number {
+    return this.answers.filter(answer => answer !== null).length;
+  }
+
+  get currentQuestion() {
+    return this.lesson?.quiz[this.activeQuestionIndex] ?? null;
+  }
+
+  get quizProgressPercent(): number {
+    return this.lesson?.quiz.length
+      ? Math.round((this.activeQuestionIndex + 1) * 100 / this.lesson.quiz.length)
+      : 0;
+  }
+
+  optionLabel(index: number): string {
+    return index < 26 ? String.fromCharCode(65 + index) : String(index + 1);
+  }
+
+  previousQuestion(): void {
+    if (this.activeQuestionIndex > 0) this.activeQuestionIndex--;
+  }
+
+  nextQuestion(): void {
+    if (this.lesson && this.activeQuestionIndex < this.lesson.quiz.length - 1) {
+      this.activeQuestionIndex++;
+    }
+  }
+
 
   select(questionIndex: number, optionIndex: number): void {
 
@@ -98,6 +134,23 @@ export class FormationLessonComponent
 
     this.answers[questionIndex] = optionIndex;
   }
+
+  answerMiniQuiz(questionId: string): void {
+    if (!this.lesson || this.miniAnswers[questionId] === null || this.miniAnswers[questionId] === undefined || this.miniBusy[questionId]) return;
+    this.miniBusy[questionId] = true;
+    this.formationService.answerMiniQuiz(this.lesson.id, questionId, this.miniAnswers[questionId]!).subscribe({
+      next: result => { this.miniResults[questionId] = result; this.miniBusy[questionId] = false; },
+      error: error => { this.errorMessage = this.extractError(error, 'Le mini-quiz est momentanément indisponible.'); this.miniBusy[questionId] = false; }
+    });
+  }
+
+  retryMiniQuiz(questionId: string): void {
+    this.miniAnswers[questionId] = null;
+    this.miniResults[questionId] = null;
+    this.errorMessage = '';
+  }
+
+  sectionAnchor(id: string): string { return `lesson-section-${id.replace(/[^a-zA-Z0-9_-]/g, '-')}`; }
 
 
   isCorrectOption(
@@ -164,6 +217,10 @@ export class FormationLessonComponent
   retryQuiz(): void {
 
     this.result = null;
+    this.activeQuestionIndex = 0;
+    Object.keys(this.miniAnswers).forEach(key => delete this.miniAnswers[key]);
+    Object.keys(this.miniResults).forEach(key => delete this.miniResults[key]);
+    this.errorMessage = '';
 
     this.answers = this.lesson
       ? this.lesson.quiz.map(() => null)
@@ -209,6 +266,7 @@ export class FormationLessonComponent
     this.loading = true;
     this.errorMessage = '';
     this.result = null;
+    this.activeQuestionIndex = 0;
 
     if (!Number.isFinite(lessonId)) {
       this.lesson = null;
@@ -227,6 +285,7 @@ export class FormationLessonComponent
           this.blocks = parseLessonContent(lesson.content);
           this.videoUrl = this.buildVideoUrl(lesson.videoUrl);
           this.answers = lesson.quiz.map(() => null);
+          for (const question of lesson.learningContent?.miniQuiz ?? []) this.miniAnswers[question.id] = null;
           this.loading = false;
 
           if (typeof window !== 'undefined') {

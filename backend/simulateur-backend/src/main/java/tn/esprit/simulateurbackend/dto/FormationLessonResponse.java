@@ -1,5 +1,6 @@
 package tn.esprit.simulateurbackend.dto;
 
+import tn.esprit.simulateurbackend.dto.AcademyLearningDtos.StudentLearningContent;
 import java.util.List;
 
 public record FormationLessonResponse(
@@ -26,7 +27,9 @@ public record FormationLessonResponse(
 
         Long nextLessonId,
 
-        List<FormationQuizQuestionResponse> quiz
+        List<FormationQuizQuestionResponse> quiz,
+
+        StudentLearningContent learningContent
 
 ) {
 }

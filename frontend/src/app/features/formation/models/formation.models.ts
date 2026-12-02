@@ -41,6 +41,7 @@ export interface FormationCourseDetail {
   completedLessons: number;
   totalMinutes: number;
   progressPercent: number;
+  finalExamAvailable?: boolean;
   lessons: FormationLessonSummary[];
 }
 
@@ -65,6 +66,7 @@ export interface FormationLesson {
   previousLessonId: number | null;
   nextLessonId: number | null;
   quiz: FormationQuizQuestion[];
+  learningContent?: StudentLearningContent;
 }
 
 
@@ -176,3 +178,4 @@ export function youtubeVideoId(
 
   return match ? match[1] : null;
 }
+import type { StudentLearningContent } from './academy-learning.models';

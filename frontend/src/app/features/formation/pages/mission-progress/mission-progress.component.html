@@ -1,0 +1,137 @@
+<main class="progress-page">
+  <nav class="breadcrumbs" aria-label="Fil d’Ariane">
+    <a routerLink="/app/formation">Academy</a><span aria-hidden="true">/</span>
+    <a routerLink="/app/formation/missions">Mission Center</a><span aria-hidden="true">/</span>
+    <span aria-current="page">Mon profil Academy</span>
+  </nav>
+
+  @if (loading) {
+    <section class="state-card loading-card" role="status" aria-live="polite">
+      <span class="state-mark" aria-hidden="true">S7</span>
+      <div><span class="eyebrow">SIX7 TRADING ACADEMY</span><h1>Chargement de ton profil</h1><p>Récupération de tes résultats officiels et de ta progression pédagogique…</p></div>
+    </section>
+  } @else if (error) {
+    <section class="state-card error-card" role="alert">
+      <span class="state-mark" aria-hidden="true">!</span>
+      <div><span class="eyebrow">ESPACE APPRENANT</span><h1>Progression indisponible</h1><p>{{ error }}</p><button type="button" class="button button-primary" (click)="load()">Réessayer</button></div>
+    </section>
+  } @else {
+    @if (profile; as academy) {
+    <header class="profile-hero">
+      <div class="hero-topline"><span class="eyebrow"><i aria-hidden="true"></i> SIX7 TRADING ACADEMY <b>/</b> ESPACE APPRENANT</span><button type="button" class="refresh-button" (click)="load()" [disabled]="loading">Actualiser</button></div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">TON PARCOURS, TES DÉCISIONS</p>
+          <h1>Mon espace<br><em>d’apprentissage</em></h1>
+          <p class="hero-description">Retrouve tes missions, les compétences évaluées et les prochaines étapes de ton parcours SIX7.</p>
+          <a class="button button-primary hero-action" routerLink="/app/formation/missions">Explorer les missions <span aria-hidden="true">↗</span></a>
+        </div>
+        <section class="level-panel" aria-labelledby="level-title">
+          <div class="level-panel-top"><span>NIVEAU PÉDAGOGIQUE ACTUEL</span></div>
+          <h2 id="level-title">{{ academy.level.title }}</h2>
+          <p class="level-caption">Progression fondée sur les premières réussites officielles de chaque mission.</p>
+          <div class="xp-line"><strong>{{ academy.totalXp | number }} <small>XP</small></strong><span>@if (academy.level.nextLevelXp !== null) { {{ academy.level.xpToNextLevel | number }} XP pour le prochain niveau } @else { Niveau maximal du catalogue actuel }</span></div>
+          <div class="hero-progress" role="progressbar" [attr.aria-valuenow]="academy.level.progressPercent" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="academy.level.nextLevelXp === null ? 'Niveau maximal atteint' : 'Progression vers le prochain niveau'">
+            <span [style.width.%]="academy.level.progressPercent"></span>
+          </div>
+          <div class="level-foot"><span>{{ academy.level.title }}</span><span>@if (academy.level.nextLevelXp !== null) { Niveau suivant } @else { Catalogue actuel }</span></div>
+        </section>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Indicateurs de progression Academy">
+      <article class="kpi-card"><span class="kpi-icon icon-missions" aria-hidden="true">↗</span><div><span class="kpi-label">Missions tentées</span><strong>{{ attemptedMissionCount }}<small> / {{ academy.missions.length }}</small></strong><span class="kpi-note">Au moins une tentative enregistrée</span></div></article>
+      <article class="kpi-card"><span class="kpi-icon icon-passed" aria-hidden="true">✓</span><div><span class="kpi-label">Missions réussies</span><strong>{{ passedMissionCount }}<small> / {{ academy.missions.length }}</small></strong><span class="kpi-note">Réussites validées par le serveur</span></div></article>
+      <article class="kpi-card"><span class="kpi-icon icon-badges" aria-hidden="true">✦</span><div><span class="kpi-label">Badges de mission obtenus</span><strong>{{ earnedBadges().length }}<small> / {{ academy.badges.length }}</small></strong><span class="kpi-note">Récompenses fondées sur les tentatives officielles</span></div></article>
+      <article class="kpi-card"><span class="kpi-icon icon-skills" aria-hidden="true">◈</span><div><span class="kpi-label">Compétences évaluées</span><strong>{{ evaluatedCompetencyCount }}<small> / {{ academy.competencies.length }}</small></strong><span class="kpi-note">Évaluations issues des missions</span></div></article>
+    </section>
+
+    @if (nextMission; as recommended) {
+      <section class="next-action" aria-labelledby="next-action-title">
+        <div class="next-action-icon" aria-hidden="true">→</div>
+        <div class="next-action-copy"><span class="section-eyebrow">PROCHAINE ÉTAPE CONSEILLÉE</span><h2 id="next-action-title">{{ recommended.title }}</h2><p>{{ recommendationReason(recommended) }}</p></div>
+        <a class="button button-primary next-action-link" [routerLink]="routeFor(recommended.missionId)">{{ recommended.attemptCount === 0 ? 'Découvrir cette mission' : 'Reprendre la mission' }} <span aria-hidden="true">↗</span></a>
+      </section>
+    } @else if (academy.missions.length > 0) {
+      <section class="next-action all-passed" aria-label="Parcours des missions">
+        <div class="next-action-icon" aria-hidden="true">✓</div><div class="next-action-copy"><span class="section-eyebrow">PARCOURS DES MISSIONS</span><h2>Toutes les missions du catalogue sont réussies</h2><p>Tu peux rejouer un scénario pour réviser ou explorer les ateliers Academy Lab.</p></div><a class="button button-secondary next-action-link" routerLink="/app/formation/lab">Ouvrir Academy Lab <span aria-hidden="true">↗</span></a>
+      </section>
+    }
+
+    <section class="section-block" aria-labelledby="skills-title">
+      <div class="section-heading"><div><span class="section-eyebrow">TES ACQUIS</span><h2 id="skills-title">Carte des compétences</h2><p>Des indicateurs calculés à partir des réponses officielles aux missions SIX7.</p></div><span class="section-meta">{{ evaluatedCompetencyCount }} évaluée(s) sur {{ academy.competencies.length }}</span></div>
+      <div class="skill-grid">
+        @for (skill of academy.competencies; track skill.key) {
+          <article class="skill-card" [class.skill-card-evaluated]="skill.evaluated">
+            <div class="skill-card-heading"><span class="skill-emblem" aria-hidden="true">{{ skill.key === 'risk-management' ? '◈' : skill.key === 'transaction-costs' ? '⌁' : '↘' }}</span><span class="skill-state" [class.evaluated]="skill.evaluated"><i aria-hidden="true"></i>{{ competencyStatus(skill) }}</span></div>
+            <h3>{{ skill.title }}</h3><p class="skill-description">{{ skill.description }}</p>
+            @if (skill.evaluated) {
+              <div class="skill-score"><strong>{{ skill.bestScorePercent }}<small> %</small></strong><span>{{ skill.masteryLevel }}</span></div>
+              <div class="skill-progress" role="progressbar" [attr.aria-valuenow]="skill.bestScorePercent" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="'Score officiel pour ' + skill.title"><span [style.width.%]="skill.bestScorePercent"></span></div>
+            } @else {
+              <div class="skill-unevaluated"><span aria-hidden="true">—</span><strong>Non évaluée</strong><small>Le score apparaîtra après une tentative officielle.</small></div>
+            }
+            <a class="skill-action" [routerLink]="routeFor(skill.linkedMissionIds[0])">{{ skillAction(skill) }} <span aria-hidden="true">→</span></a>
+          </article>
+        }
+      </div>
+      <p class="measurement-note"><span aria-hidden="true">i</span> Ces scores décrivent uniquement les critères évalués dans SIX7 Trading Academy. Ils ne représentent pas une qualification financière générale ou professionnelle.</p>
+    </section>
+
+    <section class="section-block" aria-labelledby="mission-results-title">
+      <div class="section-heading"><div><span class="section-eyebrow">ÉVALUATIONS OFFICIELLES</span><h2 id="mission-results-title">Résultats des missions</h2><p>Le meilleur résultat enregistré pour chaque mission de ton profil.</p></div><a class="text-link" routerLink="/app/formation/missions">Voir les missions <span aria-hidden="true">↗</span></a></div>
+      <div class="skill-grid mission-results-grid">
+        @for (mission of academy.missions; track mission.missionId) {
+          <article class="skill-card">
+            <div class="skill-card-heading"><span class="skill-emblem" aria-hidden="true">{{ mission.missionId === 'protect-capital' ? '◈' : mission.missionId === 'fee-trap' ? '⌁' : '↘' }}</span><span class="skill-state" [class.evaluated]="mission.attemptCount > 0"><i aria-hidden="true"></i>{{ missionStatus(mission) }}</span></div>
+            <h3>{{ mission.title }}</h3>
+            <p class="skill-description">{{ mission.attemptCount }} tentative(s) enregistrée(s) par le serveur.</p>
+            @if (mission.bestScorePercent !== null) {
+              <div class="skill-score"><strong>{{ mission.bestScorePercent }}<small> %</small></strong><span>Meilleur score</span></div>
+              <div class="skill-progress" role="progressbar" [attr.aria-valuenow]="mission.bestScorePercent" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="'Meilleur score pour ' + mission.title"><span [style.width.%]="mission.bestScorePercent"></span></div>
+            } @else {
+              <div class="skill-unevaluated"><span aria-hidden="true">—</span><strong>Pas encore évaluée</strong><small>Le résultat apparaîtra après une tentative confirmée.</small></div>
+            }
+            <a class="skill-action" [routerLink]="routeFor(mission.missionId)">{{ mission.everPassed ? 'Rejouer la mission' : mission.attemptCount > 0 ? 'Revoir la mission' : 'Commencer la mission' }} <span aria-hidden="true">→</span></a>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="badges-title">
+      <div class="section-heading"><div><span class="section-eyebrow">LEARN BY TRADING</span><h2 id="badges-title">Badges de mission</h2><p>Chaque badge est délivré selon les critères réels des missions.</p></div><span class="section-meta">{{ earnedBadges().length }} obtenu(s) <b>·</b> {{ lockedBadges().length }} à débloquer</span></div>
+      <div class="badge-grid">
+        @for (badge of academy.badges; track badge.key) {
+          <article class="badge-card" [class.badge-earned]="badge.earned" [class.badge-locked]="!badge.earned">
+            <span class="badge-art" [class.badge-art-earned]="badge.earned" aria-hidden="true"><span>{{ badgeIcon(badge.key) }}</span></span>
+            <div class="badge-content"><div class="badge-title-row"><h3>{{ badge.title }}</h3><span class="badge-status" [class.obtained]="badge.earned">{{ badge.earned ? 'Obtenu' : 'Verrouillé' }}</span></div><p>{{ badge.description }}</p><small>{{ badge.condition }}</small>@if (badge.awardedAt) { <time [attr.datetime]="badge.awardedAt">Obtenu le {{ badge.awardedAt | date:'mediumDate' }}</time> }
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="certifications-title">
+      <div class="section-heading"><div><span class="section-eyebrow">MAÎTRISE CERTIFIÉE</span><h2 id="certifications-title">Badges de formation</h2><p>Certifications persistées après réussite d’un examen final, sans XP additionnel.</p></div><span class="section-meta">{{ courseBadges.length }} obtenu(s)</span></div>
+      @if (courseBadges.length) {
+        <div class="badge-grid">@for (badge of courseBadges; track badge.key + '-' + badge.courseId) { <article class="badge-card badge-earned"><span class="badge-art badge-art-earned" aria-hidden="true"><span>✦</span></span><div class="badge-content"><div class="badge-title-row"><h3>{{ badge.title }}</h3><span class="badge-status obtained">Certifié</span></div><p>{{ badge.description }}</p><small>{{ badge.courseTitle }}</small><time [attr.datetime]="badge.awardedAt">Obtenu le {{ badge.awardedAt | date:'mediumDate' }}</time></div></article> }</div>
+      } @else { <div class="empty-history"><span class="empty-history-icon" aria-hidden="true">✦</span><div><h3>Aucun badge de formation pour le moment</h3><p>Termine les leçons d’une formation éligible puis réussis son examen final pour obtenir un badge officiel.</p><a class="button button-primary" routerLink="/app/formation">Explorer les formations <span aria-hidden="true">↗</span></a></div></div> }
+    </section>
+
+    <section class="section-block history-section" aria-labelledby="history-title">
+      <div class="section-heading"><div><span class="section-eyebrow">TON PARCOURS</span><h2 id="history-title">Historique des missions</h2><p>Résultats et critères conservés par le serveur Academy.</p></div><a class="text-link" routerLink="/app/formation/missions">Trading Mission Center <span aria-hidden="true">↗</span></a></div>
+      @if (history.length) {
+        <div class="history-table-wrap"><table class="history-table"><caption>Tentatives officielles associées à ton compte</caption><thead><tr><th scope="col">Mission</th><th scope="col">Date de tentative</th><th scope="col">Score</th><th scope="col">Résultat</th><th scope="col">Critères validés</th><th scope="col"><span class="visually-hidden">Action</span></th></tr></thead><tbody>
+          @for (attempt of history; track attempt.id) {
+            <tr><td data-label="Mission"><a class="mission-name" [routerLink]="routeFor(attempt.missionId)">{{ missionTitle(attempt.missionId) }}</a></td><td data-label="Date de tentative">{{ attempt.completedAt | date:'medium' }}</td><td data-label="Score"><strong class="attempt-score">{{ attempt.scorePercent }} %</strong></td><td data-label="Résultat"><span class="result-pill" [class.result-passed]="attempt.passed">{{ attempt.passed ? 'Réussie' : 'À retravailler' }}</span></td><td data-label="Critères validés">{{ passedCount(attempt) }} <span class="criteria-total">/ {{ applicableCount(attempt) }}</span></td><td data-label="Action"><a class="row-action" [routerLink]="routeFor(attempt.missionId)" [attr.aria-label]="'Revoir la mission ' + missionTitle(attempt.missionId)">Revoir <span aria-hidden="true">↗</span></a></td></tr>
+          }
+        </tbody></table></div>
+      } @else {
+        <div class="empty-history"><span class="empty-history-icon" aria-hidden="true">↗</span><div><h3>Ton historique commencera ici</h3><p>Aucune tentative n’est encore enregistrée. Choisis une mission pour commencer ; seuls les résultats confirmés par le serveur apparaîtront ici.</p><a class="button button-primary" routerLink="/app/formation/missions">Découvrir les missions <span aria-hidden="true">→</span></a></div></div>
+      }
+    </section>
+
+    <nav class="profile-footer-nav" aria-label="Navigation Academy"><a routerLink="/app/formation"><span aria-hidden="true">←</span> Accueil Academy</a><a routerLink="/app/formation/lab">Academy Lab <span aria-hidden="true">↗</span></a><a routerLink="/app/formation/coach">AI Learning Coach <span aria-hidden="true">↗</span></a></nav>
+    }
+  }
+</main>

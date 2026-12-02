@@ -1,7 +1,7 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, HostListener, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 import {
   AdminCourse,
@@ -12,11 +12,14 @@ import {
 import {
   COURSE_LEVEL_LABELS,
   CourseLevel,
+  LessonBlock,
+  parseLessonContent,
   youtubeVideoId
 } from '../../models/formation.models';
 
 import { AdminFormationService }
   from '../../services/admin-formation.service';
+import { AcademyAdminPendingChanges } from '../../guards/academy-admin-unsaved.guard';
 
 
 const MAX_OPTIONS = 6;
@@ -35,10 +38,23 @@ const MIN_OPTIONS = 2;
   templateUrl: './admin-formation.component.html',
   styleUrl: './admin-formation.component.scss'
 })
-export class AdminFormationComponent implements OnInit {
+export class AdminFormationComponent implements OnInit, AcademyAdminPendingChanges {
+
+  editorTab: 'information' | 'lessons' | 'interactive' | 'certification' = 'information';
+
+  typeFilter: CourseLevel | 'ALL' = 'ALL';
+
+  statusFilter: 'ALL' | 'PUBLISHED' | 'DRAFT' = 'ALL';
+
+  categoryFilter = '';
+
+  searchQuery = '';
+
+  previewLessonContent = false;
 
   private readonly adminService =
     inject(AdminFormationService);
+  private readonly router = inject(Router);
 
   readonly levelLabels = COURSE_LEVEL_LABELS;
 
@@ -63,6 +79,54 @@ export class AdminFormationComponent implements OnInit {
   errorMessage = '';
 
   successMessage = '';
+  private courseBaseline = '';
+  private lessonBaseline = '';
+
+  get hasUnsavedChanges(): boolean {
+    return (!!this.editing && JSON.stringify(this.editing) !== this.courseBaseline)
+      || (!!this.lessonForm && JSON.stringify(this.lessonForm) !== this.lessonBaseline);
+  }
+
+  canDeactivate(): boolean {
+    return !this.hasUnsavedChanges || this.confirmAction('Des modifications ne sont pas enregistrées. Quitter cette page et les abandonner ?');
+  }
+
+  @HostListener('window:beforeunload', ['$event'])
+  warnBeforeUnload(event: BeforeUnloadEvent): void {
+    if (this.hasUnsavedChanges) {
+      event.preventDefault();
+      event.returnValue = '';
+    }
+  }
+
+  get categories(): string[] {
+    return [...new Set(this.courses.map(course => course.category.trim()).filter(Boolean))]
+      .sort((a, b) => a.localeCompare(b, 'fr'));
+  }
+
+  get filteredCourses(): AdminCourse[] {
+    const query = this.normalize(this.searchQuery.trim());
+    return this.courses.filter(course => {
+      const matchesLevel = this.typeFilter === 'ALL' || course.level === this.typeFilter;
+      const matchesStatus = this.statusFilter === 'ALL'
+        || (this.statusFilter === 'PUBLISHED' ? course.published : !course.published);
+      const matchesCategory = !this.categoryFilter || course.category === this.categoryFilter;
+      const matchesQuery = !query || this.normalize(`${course.title} ${course.category} ${course.description}`).includes(query);
+      return matchesLevel && matchesStatus && matchesCategory && matchesQuery;
+    });
+  }
+
+  get publishedCount(): number {
+    return this.courses.filter(course => course.published).length;
+  }
+
+  get draftCount(): number {
+    return this.courses.length - this.publishedCount;
+  }
+
+  get lessonCount(): number {
+    return this.courses.reduce((count, course) => count + course.lessonCount, 0);
+  }
 
 
   ngOnInit(): void {
@@ -75,6 +139,9 @@ export class AdminFormationComponent implements OnInit {
   // =========================
 
   loadCourses(): void {
+
+    this.loading = true;
+    this.errorMessage = '';
 
     this.adminService
       .listCourses()
@@ -117,14 +184,16 @@ export class AdminFormationComponent implements OnInit {
       level: 'BEGINNER',
       category: '',
       displayOrder: nextOrder,
-      published: true,
+      published: false,
       lessonCount: 0,
       lessons: []
     };
+    this.editorTab = 'information';
+    this.courseBaseline = JSON.stringify(this.editing);
   }
 
 
-  editCourse(course: AdminCourse): void {
+  editCourse(course: AdminCourse, tab: 'information' | 'lessons' = 'information'): void {
 
     if (course.id === null) {
       return;
@@ -140,6 +209,8 @@ export class AdminFormationComponent implements OnInit {
 
         next: (full) => {
           this.editing = full;
+          this.courseBaseline = JSON.stringify(full);
+          this.editorTab = tab;
           this.busy = false;
         },
 
@@ -156,8 +227,12 @@ export class AdminFormationComponent implements OnInit {
 
   backToList(): void {
 
+    if (!this.canDeactivate()) return;
+
     this.editing = null;
     this.lessonForm = null;
+    this.courseBaseline = '';
+    this.lessonBaseline = '';
     this.clearMessages();
     this.loadCourses();
   }
@@ -192,6 +267,7 @@ export class AdminFormationComponent implements OnInit {
       next: (saved) => {
 
         this.editing = saved;
+        this.courseBaseline = JSON.stringify(saved);
 
         this.successMessage = isNew
           ? 'Formation créée. Ajoutez maintenant ses leçons.'
@@ -263,6 +339,7 @@ export class AdminFormationComponent implements OnInit {
     }
 
     this.clearMessages();
+    this.previewLessonContent = false;
 
     const nextOrder = this.editing.lessons.reduce(
       (max, lesson) => Math.max(max, lesson.displayOrder),
@@ -278,12 +355,14 @@ export class AdminFormationComponent implements OnInit {
       videoUrl: '',
       quiz: []
     };
+    this.lessonBaseline = JSON.stringify(this.lessonForm);
   }
 
 
   editLesson(lesson: AdminLesson): void {
 
     this.clearMessages();
+    this.previewLessonContent = false;
 
     // Copie profonde : on n'altère la liste qu'après enregistrement.
     this.lessonForm = {
@@ -293,12 +372,18 @@ export class AdminFormationComponent implements OnInit {
         options: [...question.options]
       }))
     };
+    this.lessonBaseline = JSON.stringify(this.lessonForm);
   }
 
 
   cancelLesson(): void {
 
+    if (this.lessonForm && JSON.stringify(this.lessonForm) !== this.lessonBaseline
+      && !this.confirmAction('Abandonner les modifications non enregistrées de cette leçon ?')) return;
+
     this.lessonForm = null;
+    this.lessonBaseline = '';
+    this.previewLessonContent = false;
     this.clearMessages();
   }
 
@@ -330,7 +415,9 @@ export class AdminFormationComponent implements OnInit {
 
       next: (saved) => {
         this.editing = saved;
+        this.courseBaseline = JSON.stringify(saved);
         this.lessonForm = null;
+        this.lessonBaseline = '';
         this.successMessage = 'Leçon enregistrée.';
         this.busy = false;
       },
@@ -345,6 +432,15 @@ export class AdminFormationComponent implements OnInit {
     });
   }
 
+  openLearningStudio(tab: 'sections' | 'resources' | 'diagrams' | 'miniQuiz' | 'exam'): void {
+    if (!this.editing?.id) {
+      this.errorMessage = 'Enregistrez d’abord la formation pour ouvrir son Learning Studio.';
+      this.editorTab = 'information';
+      return;
+    }
+    void this.router.navigate(['/app/admin/formation/course', this.editing.id, 'learning'], { queryParams: { tab } });
+  }
+
 
   deleteLesson(lesson: AdminLesson): void {
 
@@ -353,7 +449,8 @@ export class AdminFormationComponent implements OnInit {
     }
 
     const confirmed = this.confirmAction(
-      `Supprimer la leçon « ${lesson.title} » ?`
+      `Supprimer la leçon « ${lesson.title} » ? La progression des étudiants `
+      + 'associée à cette leçon sera également supprimée.'
     );
 
     if (!confirmed) {
@@ -369,7 +466,9 @@ export class AdminFormationComponent implements OnInit {
 
         next: (saved) => {
           this.editing = saved;
+          this.courseBaseline = JSON.stringify(saved);
           this.lessonForm = null;
+          this.lessonBaseline = '';
           this.successMessage = 'Leçon supprimée.';
           this.busy = false;
         },
@@ -390,6 +489,8 @@ export class AdminFormationComponent implements OnInit {
   // =========================
 
   addQuestion(): void {
+
+    if (!this.lessonForm || this.lessonForm.quiz.length >= 20) return;
 
     this.lessonForm?.quiz.push({
       question: '',
@@ -460,8 +561,12 @@ export class AdminFormationComponent implements OnInit {
       return 'La catégorie est obligatoire.';
     }
 
-    if (course.displayOrder === null || course.displayOrder < 0) {
+    if (!Number.isInteger(course.displayOrder) || course.displayOrder < 0) {
       return 'L’ordre doit être un nombre positif.';
+    }
+
+    if (course.published && !this.isCoursePublishable(course)) {
+      return 'Ajoutez au moins une leçon complète avant de publier cette formation.';
     }
 
     return null;
@@ -478,18 +583,24 @@ export class AdminFormationComponent implements OnInit {
       return 'Le contenu de la leçon est obligatoire.';
     }
 
-    if (!lesson.durationMinutes || lesson.durationMinutes < 1) {
-      return 'La durée doit être d’au moins 1 minute.';
+    if (!Number.isInteger(lesson.durationMinutes) || lesson.durationMinutes < 1 || lesson.durationMinutes > 240) {
+      return 'La durée doit être un nombre entier compris entre 1 et 240 minutes.';
     }
 
-    if (lesson.displayOrder === null || lesson.displayOrder < 0) {
+    if (!Number.isInteger(lesson.displayOrder) || lesson.displayOrder < 0) {
       return 'L’ordre doit être un nombre positif.';
+    }
+
+    if (lesson.title.length > 200 || lesson.content.length > 20000) {
+      return 'Le titre est limité à 200 caractères et le contenu à 20 000 caractères.';
     }
 
     if (lesson.videoUrl.trim() && !youtubeVideoId(lesson.videoUrl)) {
       return 'Le lien vidéo doit être un lien YouTube valide '
         + '(ex. https://www.youtube.com/watch?v=XXXXXXXXXXX).';
     }
+
+    if (lesson.quiz.length > 20) return 'Un quiz ne peut pas dépasser 20 questions.';
 
     for (let i = 0; i < lesson.quiz.length; i++) {
 
@@ -501,12 +612,17 @@ export class AdminFormationComponent implements OnInit {
         return `${label} : l’énoncé est obligatoire.`;
       }
 
-      if (question.options.some(option => !option.trim())) {
-        return `${label} : toutes les options doivent être remplies.`;
+      if (question.options.length < MIN_OPTIONS || question.options.length > MAX_OPTIONS) {
+        return `${label} : une question doit avoir entre ${MIN_OPTIONS} et ${MAX_OPTIONS} options.`;
+      }
+
+      if (question.options.some(option => !option.trim() || option.length > 300)) {
+        return `${label} : toutes les options doivent être remplies et ne pas dépasser 300 caractères.`;
       }
 
       if (
-        question.correctIndex < 0
+        !Number.isInteger(question.correctIndex)
+        || question.correctIndex < 0
         || question.correctIndex >= question.options.length
       ) {
         return `${label} : choisissez la bonne réponse.`;
@@ -514,6 +630,27 @@ export class AdminFormationComponent implements OnInit {
     }
 
     return null;
+  }
+
+  get lessonPreviewBlocks(): LessonBlock[] {
+    return parseLessonContent(this.lessonForm?.content ?? '');
+  }
+
+  isCoursePublishable(course: AdminCourse): boolean {
+    return course.lessons.length > 0 && course.lessons.every(lesson =>
+      !!lesson.title.trim() && !!lesson.content.trim()
+    );
+  }
+
+  clearFilters(): void {
+    this.searchQuery = '';
+    this.typeFilter = 'ALL';
+    this.statusFilter = 'ALL';
+    this.categoryFilter = '';
+  }
+
+  private normalize(value: string): string {
+    return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   }
 
 
@@ -549,8 +686,20 @@ export class AdminFormationComponent implements OnInit {
       };
     };
 
+    if (httpError?.status === 401) {
+      return 'Session expirée. Reconnectez-vous pour gérer les formations.';
+    }
+
     if (httpError?.status === 403) {
       return 'Accès refusé : réservé aux administrateurs.';
+    }
+
+    if (httpError?.status === 0) {
+      return 'Serveur indisponible. Vérifiez votre connexion et réessayez.';
+    }
+
+    if (httpError?.status === 500) {
+      return 'Le serveur n’a pas pu traiter cette demande. Réessayez plus tard.';
     }
 
     const fieldErrors = httpError?.error?.errors;

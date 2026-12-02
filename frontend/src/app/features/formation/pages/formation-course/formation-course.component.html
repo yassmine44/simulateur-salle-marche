@@ -24,6 +24,8 @@
 
     <header class="course-header">
 
+      <span class="course-kicker">SIX7 TRADING ACADEMY <span aria-hidden="true">/</span> PARCOURS</span>
+
       <div class="badges">
 
         <span
@@ -47,9 +49,18 @@
         {{ course.description }}
       </p>
 
+      <div class="course-facts" aria-label="Informations sur la formation">
+        <span class="level-badge" [attr.data-level]="course.level">{{ levelLabels[course.level] }}</span>
+        <span>{{ course.category }}</span>
+        <span>{{ course.totalMinutes }} min</span>
+        <span>{{ course.lessons.length }} leçons</span>
+      </div>
+
       <div class="progress-row">
 
-        <div class="bar">
+        <div class="progress-label"><strong>Ta progression</strong><strong>{{ course.progressPercent }}%</strong></div>
+
+        <div class="bar" role="progressbar" aria-label="Progression de la formation" [attr.aria-valuenow]="course.progressPercent" aria-valuemin="0" aria-valuemax="100">
           <span [style.width.%]="course.progressPercent"></span>
         </div>
 
@@ -71,9 +82,23 @@
 
       }
 
+      @if (course.finalExamAvailable) {
+        <a class="exam-entry" [routerLink]="['/app/formation/course', course.id, 'exam']">
+          <span class="exam-entry-icon" aria-hidden="true">✦</span>
+          <span><strong>Évaluation finale</strong><small>Examen corrigé par le serveur · badge de maîtrise</small></span>
+          <span aria-hidden="true">→</span>
+        </a>
+      }
+
     </header>
 
 
+    @if (course.lessons.length) {
+    <section class="journey-section" aria-labelledby="journey-title">
+      <div class="journey-heading">
+        <div><span class="course-kicker">TON PARCOURS</span><h2 id="journey-title">Leçons et étapes</h2></div>
+        <span class="journey-count">{{ course.completedLessons }} sur {{ course.lessons.length }} terminées</span>
+      </div>
     <ol class="lesson-list">
 
       @for (lesson of course.lessons; track lesson.id; let i = $index) {
@@ -83,10 +108,11 @@
           <a
             class="lesson-row"
             [class.done]="lesson.completed"
+            [attr.aria-label]="'Leçon ' + (i + 1) + ' : ' + lesson.title + (lesson.completed ? ', terminée' : ', à découvrir')"
             [routerLink]="['/app/formation/lesson', lesson.id]"
           >
 
-            <span class="lesson-index">
+            <span class="lesson-index" aria-hidden="true">
               @if (lesson.completed) {
                 ✓
               } @else {
@@ -120,6 +146,10 @@
       }
 
     </ol>
+    </section>
+    } @else {
+      <div class="state-box">Aucune leçon n’est encore disponible pour cette formation.</div>
+    }
 
   }
 

@@ -1,155 +1,172 @@
 <div class="formation-page">
+  <header class="academy-hero">
+    <div class="hero-art" aria-hidden="true"><img src="/academy/illustrations/academy-hero.svg" alt="" fetchpriority="high" (error)="hideBrokenIllustration($event)" /></div>
 
-  <header class="page-header">
+    <div class="hero-content">
+      <span class="eyebrow"><span class="brand-spark" aria-hidden="true">✳</span> SIX7 TRADING ACADEMY</span>
+      <h1>Comprends les marchés.<br /><span>Décide avec méthode.</span></h1>
+      <p>Apprends les mécanismes financiers, entraîne-toi sur des scénarios pédagogiques et fais grandir tes compétences à ton rythme.</p>
 
-    <div>
-
-      <span class="eyebrow">
-        ACADÉMIE SIX7
-      </span>
-
-      <h1>
-        Formation
-      </h1>
-
-      <p>
-        Apprenez le trading pas à pas : fondamentaux, gestion du risque,
-        analyse technique et leçons des grandes crises. Chaque leçon se
-        termine par un quiz pour valider vos acquis.
-      </p>
-
+      <div class="hero-actions">
+        @if (!loading && !errorMessage && resumeCourse; as course) {
+          <a class="button-primary" [routerLink]="['/app/formation/course', course.id]">Reprendre mon parcours <span aria-hidden="true">→</span></a>
+        } @else if (!loading && !errorMessage && recommendedCourse) {
+          <a class="button-primary" [routerLink]="['/app/formation/course', recommendedCourse.id]">Commencer une formation <span aria-hidden="true">→</span></a>
+        } @else if (!loading && !errorMessage) {
+          <a class="button-primary" routerLink="/app/formation" fragment="catalogue">Explorer les formations <span aria-hidden="true">→</span></a>
+        } @else {
+          <a class="button-primary" routerLink="/app/formation" fragment="catalogue">Explorer les formations <span aria-hidden="true">→</span></a>
+        }
+        <a class="button-secondary" routerLink="/app/formation" fragment="catalogue">Découvrir l’Academy <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="hero-tags" aria-label="Thèmes Academy">
+        <span>Finance de marché</span><span>Gestion du risque</span><span>Apprentissage pratique</span>
+      </div>
     </div>
 
-
-    @if (!loading && courses.length > 0) {
-
-      <div class="overall-card">
-
-        <strong>
-          {{ overallPercent }} %
-        </strong>
-
-        <span>
-          {{ completedLessons }} / {{ totalLessons }}
-          leçons terminées
-        </span>
-
-        <div class="bar">
-          <span [style.width.%]="overallPercent"></span>
+    @if (!loading && !errorMessage && courses.length > 0) {
+      <aside class="hero-progress" aria-label="Progression réelle de tes formations">
+        <div class="progress-orbit" aria-hidden="true" [style.--progress.%]="overallPercent"><span>{{ overallPercent }}%</span></div>
+        <div class="progress-copy">
+          <span class="progress-caption">TON PARCOURS</span>
+          <strong>{{ completedLessons }} <small>/ {{ totalLessons }}</small></strong>
+          <p>leçons terminées</p>
+          <div class="progress-track" role="progressbar" aria-label="Progression globale des leçons" [attr.aria-valuenow]="overallPercent" aria-valuemin="0" aria-valuemax="100">
+            <span [style.width.%]="overallPercent"></span>
+          </div>
+          @if (resumeCourse; as course) {
+            <a class="resume-inline" [routerLink]="['/app/formation/course', course.id]">Continuer {{ course.title }} <span aria-hidden="true">→</span></a>
+          } @else {
+            <span class="progress-note">À ton rythme, une leçon après l’autre.</span>
+          }
         </div>
-
-      </div>
-
+      </aside>
     }
-
+    @if (loading) {
+      <aside class="hero-progress hero-progress-loading" aria-label="Chargement de ta progression">
+        <span class="loading-orbit" aria-hidden="true"></span>
+        <span>Chargement de ton parcours…</span>
+      </aside>
+    }
   </header>
 
-
-  <div class="filters">
-
-    @for (filter of filters; track filter.key) {
-
-      <button
-        type="button"
-        class="filter-chip"
-        [class.active]="selectedFilter === filter.key"
-        (click)="selectFilter(filter.key)"
-      >
-        {{ filter.label }}
-      </button>
-
-    }
-
-  </div>
-
-
-  @if (loading) {
-
-    <div class="state-box">
-      Chargement des formations…
-    </div>
-
-  } @else if (errorMessage) {
-
-    <div class="state-box error">
-      {{ errorMessage }}
-    </div>
-
-  } @else if (filteredCourses.length === 0) {
-
-    <div class="state-box">
-      Aucune formation pour ce niveau.
-    </div>
-
-  } @else {
-
-    <section class="course-grid">
-
-      @for (course of filteredCourses; track course.id) {
-
-        <a
-          class="course-card"
-          [routerLink]="['/app/formation/course', course.id]"
-        >
-
-          <div class="card-top">
-
-            <span
-              class="level-badge"
-              [attr.data-level]="course.level"
-            >
-              {{ levelLabels[course.level] }}
-            </span>
-
-            <span class="category">
-              {{ course.category }}
-            </span>
-
-          </div>
-
-          <h2>
-            {{ course.title }}
-          </h2>
-
-          <p>
-            {{ course.description }}
-          </p>
-
-          <div class="meta">
-
-            <span>
-              {{ course.lessonCount }} leçons
-            </span>
-
-            <span>
-              {{ course.totalMinutes }} min
-            </span>
-
-          </div>
-
-          <div class="progress">
-
-            <div class="bar">
-              <span [style.width.%]="course.progressPercent"></span>
-            </div>
-
-            <small>
-              {{ course.completedLessons }} / {{ course.lessonCount }}
-              terminées
-            </small>
-
-          </div>
-
-          <span class="cta">
-            {{ actionLabel(course) }} →
-          </span>
-
-        </a>
-
-      }
-
+  @if (!loading && !errorMessage && resumeCourse; as course) {
+    <section class="resume-section" aria-labelledby="resume-title">
+      <div class="resume-mark" aria-hidden="true"><span>↗</span></div>
+      <div class="resume-copy">
+        <span class="section-eyebrow">REPRENDRE MON APPRENTISSAGE</span>
+        <h2 id="resume-title">{{ course.title }}</h2>
+        <p>{{ levelLabels[course.level] }} <span aria-hidden="true">·</span> {{ course.category }}</p>
+        <div class="resume-details">
+          <span>{{ course.completedLessons }} leçons terminées sur {{ course.lessonCount }}</span>
+          <strong>{{ course.progressPercent }}%</strong>
+        </div>
+        <div class="progress-track" role="progressbar" [attr.aria-label]="'Progression de ' + course.title" [attr.aria-valuenow]="course.progressPercent" aria-valuemin="0" aria-valuemax="100"><span [style.width.%]="course.progressPercent"></span></div>
+      </div>
+      <a class="resume-action" [routerLink]="['/app/formation/course', course.id]">Continuer le cours <span aria-hidden="true">→</span></a>
     </section>
-
   }
 
+  <section class="journey-section" aria-labelledby="journey-title">
+    <div class="section-heading journey-heading">
+      <div><span class="section-eyebrow">APPRENDS EN FAISANT</span><h2 id="journey-title">Ton parcours pour maîtriser les marchés</h2><p>Explore les différentes façons d’apprendre dans SIX7 Academy. Choisis l’étape qui te convient.</p></div>
+      @if (!loading && !errorMessage) {
+        <div class="journey-count"><strong>{{ courses.length }}</strong><span>formations<br />disponibles</span></div>
+      }
+    </div>
+    <div class="journey-grid">
+      @for (step of learningSteps; track step.number; let last = $last) {
+        <article class="journey-step" [class.last-step]="last">
+          <div class="journey-top"><span class="journey-number">{{ step.number }}</span><span class="journey-line" aria-hidden="true"></span></div>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.description }}</p>
+          <a [routerLink]="step.route" [fragment]="step.fragment">{{ step.action }} <span aria-hidden="true">→</span></a>
+        </article>
+      }
+    </div>
+  </section>
+
+  @if (!loading && !errorMessage && recommendedCourse; as course) {
+    <section class="recommendation-panel" aria-label="Recommandation pédagogique">
+      <div class="recommendation-icon" aria-hidden="true">✦</div>
+      <div class="recommendation-copy"><span class="section-eyebrow">UNE PISTE POUR LA SUITE</span><h2>{{ course.title }}</h2><p>{{ recommendationReason }} <span>{{ levelLabels[course.level] }} · {{ course.category }}</span></p></div>
+      <a [routerLink]="['/app/formation/course', course.id]">Découvrir <span aria-hidden="true">→</span></a>
+    </section>
+  }
+
+  <section class="experience-section" aria-labelledby="experience-title">
+    <div class="section-heading">
+      <div><span class="section-eyebrow">TROIS FAÇONS DE PRATIQUER</span><h2 id="experience-title">Explore l’Academy</h2><p>Des outils complémentaires pour comprendre, expérimenter et mettre tes choix à l’épreuve.</p></div>
+    </div>
+    <div class="experience-grid">
+      @for (experience of experiences; track experience.theme) {
+        <article class="experience-card" [attr.data-theme]="experience.theme">
+          <div class="experience-art" aria-hidden="true">
+            <img [src]="'/academy/illustrations/experience-' + experience.theme + '.svg'" alt="" loading="lazy" decoding="async" (error)="hideBrokenIllustration($event)" />
+          </div>
+          <div class="experience-content">
+            <span class="experience-eyebrow">{{ experience.eyebrow }}</span>
+            <h3>{{ experience.title }}</h3>
+            <p>{{ experience.description }}</p>
+            <ul class="experience-highlights"><li *ngFor="let item of experience.highlights">{{ item }}</li></ul>
+            <a class="experience-action" [routerLink]="experience.route">{{ experience.action }} <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      }
+    </div>
+    <a class="profile-link" routerLink="/app/formation/missions/progression">
+      <span class="profile-link-mark" aria-hidden="true">◎</span>
+      <span class="profile-link-copy"><strong>Mon profil Academy</strong><small>Retrouve les XP, badges et compétences issus de tes missions officielles.</small></span>
+      <span class="profile-link-action">Voir ma progression <span aria-hidden="true">→</span></span>
+    </a>
+  </section>
+
+  <section id="catalogue" class="catalogue-section" aria-labelledby="catalogue-title">
+    <div class="section-heading catalogue-heading">
+      <div><span class="section-eyebrow">CONSTRUIS TES BASES</span><h2 id="catalogue-title">Explore les formations</h2><p>Des parcours progressifs pour développer tes connaissances à chaque étape.</p></div>
+      @if (!loading && !errorMessage) {
+        <div class="catalogue-total"><strong>{{ courses.length }}</strong><span>parcours</span></div>
+      }
+    </div>
+
+    <div class="catalogue-controls">
+      <div class="search-control">
+        <label for="course-search">Rechercher une formation</label>
+        <div class="search-field"><span aria-hidden="true">⌕</span><input id="course-search" type="search" autocomplete="off" placeholder="Titre, catégorie ou sujet…" [(ngModel)]="searchQuery" />@if (searchQuery) {<button type="button" class="clear-search" aria-label="Effacer la recherche" (click)="clearSearch()">Effacer</button>}</div>
+      </div>
+      <div class="academy-filters" role="group" aria-label="Filtrer les formations par niveau">
+        @for (filter of filters; track filter.key) {
+          <button type="button" class="filter-chip" [class.active]="selectedFilter === filter.key" [attr.aria-pressed]="selectedFilter === filter.key" (click)="selectFilter(filter.key)">{{ filter.label }}</button>
+        }
+      </div>
+    </div>
+
+    @if (loading) {
+      <div class="state-box" role="status"><span class="state-indicator" aria-hidden="true"></span>Chargement des formations Academy…</div>
+    } @else if (errorMessage) {
+      <div class="state-box error" role="alert"><span aria-hidden="true">!</span><div><strong>Le catalogue n’est pas disponible pour le moment.</strong><p>{{ errorMessage }}</p></div></div>
+    } @else if (filteredCourses.length === 0) {
+      <div class="state-box empty-state"><span class="empty-mark" aria-hidden="true">⌕</span><strong>{{ searchQuery ? 'Aucune formation ne correspond à ta recherche.' : 'Aucun parcours disponible pour ce niveau.' }}</strong><p>{{ searchQuery ? 'Essaie un autre terme ou efface les filtres.' : 'Les formations apparaîtront ici lorsqu’elles seront disponibles.' }}</p>@if (searchQuery) {<button type="button" class="empty-reset" (click)="clearSearch()">Effacer la recherche</button>}</div>
+    } @else {
+      <div class="course-grid">
+        @for (course of filteredCourses; track course.id) {
+          <a class="course-card" [routerLink]="['/app/formation/course', course.id]">
+            <div class="course-visual" [attr.data-theme]="courseVisualTheme(course)">
+              <span class="visual-category">{{ course.category }}</span>
+              <img class="course-illustration" [src]="'/academy/illustrations/course-' + courseVisualTheme(course) + '.svg'" alt="" loading="lazy" decoding="async" (error)="hideBrokenIllustration($event)" />
+              <span class="visual-label">SIX7 LEARNING PATH</span>
+            </div>
+            <div class="course-content">
+              <div class="card-top"><span class="level-badge" [attr.data-level]="course.level">{{ levelLabels[course.level] }}</span><span class="category">{{ course.category }}</span></div>
+              <h3>{{ course.title }}</h3>
+              <p class="course-description">{{ course.description }}</p>
+              <div class="course-meta"><span><span aria-hidden="true">◷</span>{{ course.totalMinutes }} min</span><span><span aria-hidden="true">▤</span>{{ course.lessonCount }} leçons</span></div>
+              <div class="course-progress"><div class="progress-row"><span>{{ course.completedLessons }} / {{ course.lessonCount }} leçons terminées</span><strong>{{ course.progressPercent }}%</strong></div><div class="progress-track" role="progressbar" [attr.aria-label]="'Progression du cours ' + course.title" [attr.aria-valuenow]="course.progressPercent" aria-valuemin="0" aria-valuemax="100"><span [style.width.%]="course.progressPercent"></span></div></div>
+              <div class="course-footer"><span>{{ actionLabel(course) }}</span><span class="course-arrow" aria-hidden="true">→</span></div>
+            </div>
+          </a>
+        }
+      </div>
+    }
+  </section>
 </div>

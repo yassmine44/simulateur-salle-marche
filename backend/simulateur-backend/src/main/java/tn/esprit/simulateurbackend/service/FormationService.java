@@ -7,6 +7,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import tn.esprit.simulateurbackend.dto.FormationCourseDetailResponse;
 import tn.esprit.simulateurbackend.dto.FormationCourseResponse;
+import tn.esprit.simulateurbackend.dto.AcademyLessonCoachContext;
 import tn.esprit.simulateurbackend.dto.FormationLessonResponse;
 import tn.esprit.simulateurbackend.dto.FormationLessonSummary;
 import tn.esprit.simulateurbackend.dto.FormationQuizQuestionResponse;
@@ -19,6 +20,7 @@ import tn.esprit.simulateurbackend.repository.CourseRepository;
 import tn.esprit.simulateurbackend.repository.LessonProgressRepository;
 import tn.esprit.simulateurbackend.repository.LessonRepository;
 import tn.esprit.simulateurbackend.repository.UserRepository;
+import tn.esprit.simulateurbackend.repository.CourseExamVersionRepository;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -44,18 +46,24 @@ public class FormationService {
     private final LessonProgressRepository progressRepository;
 
     private final UserRepository userRepository;
+    private final CourseExamVersionRepository examVersions;
+    private final AcademyLearningContentService learningContent;
 
 
     public FormationService(
             CourseRepository courseRepository,
             LessonRepository lessonRepository,
             LessonProgressRepository progressRepository,
-            UserRepository userRepository
+            UserRepository userRepository,
+            CourseExamVersionRepository examVersions,
+            AcademyLearningContentService learningContent
     ) {
         this.courseRepository = courseRepository;
         this.lessonRepository = lessonRepository;
         this.progressRepository = progressRepository;
         this.userRepository = userRepository;
+        this.examVersions = examVersions;
+        this.learningContent = learningContent;
     }
 
 
@@ -128,6 +136,7 @@ public class FormationService {
                 completed,
                 totalMinutes(course),
                 percent(completed, course.getLessons().size()),
+                examVersions.findFirstByCourseIdOrderByVersionDesc(courseId).isPresent(),
                 lessons
         );
     }
@@ -190,7 +199,20 @@ public class FormationService {
                 progress != null ? progress.getBestScorePercent() : null,
                 previousId,
                 nextId,
-                quiz
+                quiz,
+                learningContent.studentContent(lessonId)
+        );
+    }
+
+    @Transactional(readOnly = true)
+    public AcademyLessonCoachContext getCoachLessonContext(String email, Long lessonId) {
+        resolveUserId(email);
+        Lesson lesson = findLesson(lessonId);
+        Course course = findPublishedCourse(lesson.getCourse().getId());
+        return new AcademyLessonCoachContext(
+                lesson.getId(), lesson.getTitle(), course.getId(), course.getTitle(),
+                course.getLevel(), course.getCategory(), lesson.getContent()
+                        + learningContent.coachSections(lessonId)
         );
     }
 
@@ -206,6 +228,13 @@ public class FormationService {
         Lesson lesson = findLesson(lessonId);
 
         findPublishedCourse(lesson.getCourse().getId());
+
+        if (!lesson.getQuiz().isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Réponds au quiz de cette leçon pour valider officiellement ta progression."
+            );
+        }
 
         markCompleted(userId, lessonId, null);
     }

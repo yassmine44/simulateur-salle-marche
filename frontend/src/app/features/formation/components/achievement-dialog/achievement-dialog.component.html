@@ -1,0 +1,61 @@
+<div class="achievement-backdrop" (click)="dismissed.emit()">
+  <section
+    #dialogPanel
+    class="achievement-dialog"
+    [class.master-dialog]="celebration?.masterUnlocked"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="achievement-title"
+    aria-describedby="achievement-description"
+    tabindex="-1"
+    (click)="$event.stopPropagation()"
+  >
+    <button class="close-dialog" type="button" aria-label="Fermer la fenêtre de réussite" (click)="dismissed.emit()">×</button>
+    <div class="celebration-particles" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="badge-stage" aria-hidden="true">
+      <span class="badge-halo"></span>
+      <span class="badge-medallion">{{ celebration?.masterUnlocked ? '♛' : '◆' }}</span>
+      <span class="badge-spark spark-a">✦</span><span class="badge-spark spark-b">✧</span>
+    </div>
+    <span class="dialog-eyebrow">{{ certification ? 'CERTIFICATION ACADEMY' : celebration?.masterUnlocked ? 'DISTINCTION ACADEMY' : 'NOUVEAU BADGE' }}</span>
+    <h2 id="achievement-title">Félicitations !</h2>
+    <p class="mission-success">{{ certification ? 'Formation certifiée' : 'Mission réussie' }}</p>
+    <div id="achievement-description" class="achievement-description">
+      @if (certification; as certificate) {
+        <h3>{{ certificate.courseTitle }}</h3>
+        <p>Examen final réussi avec <strong>{{ certificate.scorePercent }} %</strong>.</p>
+        <ul class="unlocked-badges"><li><span aria-hidden="true">✦</span><span><strong>{{ certificate.badge.title }}</strong><small>{{ certificate.badge.description }}</small></span></li></ul>
+      } @else if (celebration?.masterUnlocked) {
+        <h3>Academy Mission Master</h3>
+        <p>Tu as réussi les trois missions officielles. Voici les badges confirmés par ton profil Academy :</p>
+      } @else if (celebration?.badges?.length === 1) {
+        <p>Tu as débloqué <strong>{{ celebration?.badges?.[0]?.title }}</strong>.</p>
+      } @else {
+        <p>De nouveaux badges viennent d’être confirmés dans ton profil Academy.</p>
+      }
+      @if (celebration?.badges?.length) {
+        <ul class="unlocked-badges">
+          @for (badge of celebration?.badges; track badge.key) {
+            <li><span aria-hidden="true">✦</span><span><strong>{{ badge.title }}</strong><small>{{ badge.description }}</small></span></li>
+          }
+        </ul>
+      }
+    </div>
+    @if (certification) {
+      <p class="xp-note">Certification confirmée par le serveur. Aucun XP supplémentaire n’est attribué.</p>
+    } @else if (hasPositiveXp) {
+      <div class="xp-award"><span aria-hidden="true">✧</span><strong>+{{ celebration?.newlyAwardedXp }} XP</strong><small>attribués par l’Academy</small></div>
+    } @else if (celebration?.masterUnlocked) {
+      <p class="xp-note">Le badge Academy Mission Master n’ajoute aucun XP.</p>
+    } @else {
+      <p class="xp-note">Aucun XP supplémentaire n’a été confirmé pour cette réussite.</p>
+    }
+    <div class="dialog-actions">
+      <a class="profile-button" routerLink="/app/formation/missions/progression" (click)="dismissed.emit()">Voir mon badge <span aria-hidden="true">→</span></a>
+      <button #continueButton class="continue-button" type="button" (click)="dismissed.emit()">Continuer</button>
+    </div>
+    <p class="achievement-footnote">{{ certification?.courseTitle ?? celebration?.missionTitle }} · réussite confirmée par le serveur</p>
+  </section>
+</div>

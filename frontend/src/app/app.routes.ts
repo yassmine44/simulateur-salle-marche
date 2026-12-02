@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { academyAdminUnsavedGuard } from './features/formation/guards/academy-admin-unsaved.guard';
 
 import { HomeComponent }
   from './pages/home/home.component';
@@ -244,47 +245,77 @@ export const routes: Routes = [
 
       {
         path: 'formation',
-
         loadComponent: () =>
-
-          import(
-            './features/formation/pages/formation/formation.component'
-          )
-
-            .then(
-              module =>
-                module.FormationComponent
-            )
-      },
-
-      {
-        path: 'formation/course/:id',
-
-        loadComponent: () =>
-
-          import(
-            './features/formation/pages/formation-course/formation-course.component'
-          )
-
-            .then(
-              module =>
-                module.FormationCourseComponent
-            )
-      },
-
-      {
-        path: 'formation/lesson/:id',
-
-        loadComponent: () =>
-
-          import(
-            './features/formation/pages/formation-lesson/formation-lesson.component'
-          )
-
-            .then(
-              module =>
-                module.FormationLessonComponent
-            )
+          import('./features/formation/academy-shell/academy-shell.component')
+            .then(module => module.AcademyShellComponent),
+        children: [
+          {
+            path: '',
+            loadComponent: () =>
+              import('./features/formation/pages/formation/formation.component')
+                .then(module => module.FormationComponent)
+          },
+          {
+            path: 'missions',
+            loadComponent: () =>
+              import('./features/formation/pages/mission-center/mission-center.component')
+                .then(module => module.MissionCenterComponent)
+          },
+          {
+            path: 'missions/progression',
+            loadComponent: () =>
+              import('./features/formation/pages/mission-progress/mission-progress.component')
+                .then(module => module.MissionProgressComponent)
+          },
+          {
+            path: 'coach',
+            loadComponent: () =>
+              import('./features/formation/pages/learning-coach/learning-coach.component')
+                .then(module => module.LearningCoachComponent)
+          },
+          {
+            path: 'lab',
+            loadComponent: () =>
+              import('./features/formation/pages/academy-lab/academy-lab.component')
+                .then(module => module.AcademyLabComponent)
+          },
+          {
+            path: 'mission/protege-ton-capital',
+            loadComponent: () =>
+              import('./features/formation/pages/protect-capital/protect-capital.component')
+                .then(module => module.ProtectCapitalComponent)
+          },
+          {
+            path: 'mission/piege-des-frais',
+            loadComponent: () =>
+              import('./features/formation/pages/fee-trap/fee-trap.component')
+                .then(module => module.FeeTrapComponent)
+          },
+          {
+            path: 'mission/survivre-au-crash',
+            loadComponent: () =>
+              import('./features/formation/pages/survive-crash/survive-crash.component')
+                .then(module => module.SurviveCrashComponent)
+          },
+          {
+            path: 'course/:id',
+            loadComponent: () =>
+              import('./features/formation/pages/formation-course/formation-course.component')
+                .then(module => module.FormationCourseComponent)
+          },
+          {
+            path: 'course/:id/exam',
+            loadComponent: () =>
+              import('./features/formation/pages/course-exam/course-exam.component')
+                .then(module => module.CourseExamComponent)
+          },
+          {
+            path: 'lesson/:id',
+            loadComponent: () =>
+              import('./features/formation/pages/formation-lesson/formation-lesson.component')
+                .then(module => module.FormationLessonComponent)
+          }
+        ]
       },
 
             // =====================
@@ -294,6 +325,7 @@ export const routes: Routes = [
       {
         path: 'admin/formation',
 
+        canDeactivate: [academyAdminUnsavedGuard],
         canActivate: [
           adminGuard
         ],
@@ -308,6 +340,14 @@ export const routes: Routes = [
               module =>
                 module.AdminFormationComponent
             )
+      },
+      {
+        path: 'admin/formation/course/:id/learning',
+        canDeactivate: [academyAdminUnsavedGuard],
+        canActivate: [adminGuard],
+        loadComponent: () =>
+          import('./features/formation/pages/admin-course-learning/admin-course-learning.component')
+            .then(module => module.AdminCourseLearningComponent)
       },
 
 

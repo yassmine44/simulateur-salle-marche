@@ -1,0 +1,121 @@
+<main class="mission-page">
+  <a class="back-link" routerLink="/app/formation">← Retour à l’Academy</a>
+
+  <header class="mission-hero">
+    <div class="mission-intro">
+      <span class="eyebrow">SIX7 TRADING ACADEMY <span aria-hidden="true">/</span> LEARN BY TRADING · F4.1</span>
+      <p class="mission-index">MISSION 01 <span>·</span> GESTION DU RISQUE</p>
+      <h1>Protège <em>ton capital.</em></h1>
+      <p class="hero-description">Un scénario fictif pour mettre en pratique le position sizing, le stop-loss et la maîtrise du risque avant de prendre une décision.</p>
+      <div class="mission-badges"><span>SIMULATION PÉDAGOGIQUE</span><span>AUCUN ORDRE N’EST PASSÉ</span></div>
+    </div>
+    <aside class="capital-card"><span>CAPITAL VIRTUEL INITIAL</span><strong>$10,000</strong><div class="capital-divider"></div><span>RISQUE MAXIMAL DE LA MISSION</span><strong class="risk-limit">$100 <small>· 1 %</small></strong><p>Ces valeurs restent locales à cette mission.</p></aside>
+  </header>
+
+  <section class="scenario-card" aria-labelledby="scenario-title">
+    <div class="scenario-heading"><div><span class="section-eyebrow">SCÉNARIO DE MARCHÉ SIMULÉ</span><h2 id="scenario-title">Volatilité après un rebond</h2></div><span class="fiction-badge">Société fictive · NSTX</span></div>
+    <p class="scenario-copy"><strong>{{ scenario.company }}</strong> est cotée à 50,00 $ au point d’entrée. Après un premier rebond, le cours connaît un repli sous le niveau d’entrée avant de se reprendre. Observe le chemin, puis décide si le risque te semble acceptable.</p>
+    <div class="market-chart-wrap">
+      <div class="chart-labels"><span>52 $</span><span>50 $</span><span>48 $</span><span>46 $</span></div>
+      <svg class="market-chart" viewBox="0 0 680 210" role="img" aria-label="Trajectoire pédagogique simulée : 50, 52, 49, 46, 48 puis 54 dollars">
+        <defs><linearGradient id="mission-area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#18b8a7" stop-opacity=".22"/><stop offset="1" stop-color="#18b8a7" stop-opacity="0"/></linearGradient></defs>
+        <g class="chart-grid"><line x1="38" y1="50" x2="650" y2="50"/><line x1="38" y1="92" x2="650" y2="92"/><line x1="38" y1="134" x2="650" y2="134"/><line x1="38" y1="176" x2="650" y2="176"/></g>
+        <path class="chart-area" d="M38 145 L160 94 L282 119 L404 178 L526 153 L648 57 L648 190 L38 190 Z"/>
+        <polyline class="chart-line" [attr.points]="chartPoints"/>
+        <circle class="entry-point" cx="38" cy="145" r="5"/><circle class="trough-point" cx="404" cy="178" r="5"/><circle class="close-point" cx="648" cy="57" r="5"/>
+      </svg>
+      <div class="chart-events"><span>Entrée · $50</span><span>Repli marqué</span><span>Clôture · $54</span></div>
+    </div>
+    <p class="chart-disclaimer">Toutes les observations sont inventées pour l’exercice : elles ne représentent pas des cours historiques ou en direct.</p>
+  </section>
+
+  <section class="decision-section" aria-labelledby="decision-heading">
+    <div class="decision-heading"><div><span class="section-eyebrow">TA DÉCISION</span><h2 id="decision-heading">Construis un plan avant d’agir</h2></div><span class="decision-step">1 <i>/</i> 2</span></div>
+    <fieldset class="decision-picker">
+      <legend>Que décides-tu ?</legend>
+      <label class="decision-option" [class.selected]="decision === 'BUY'"><input type="radio" name="mission-decision" value="BUY" [(ngModel)]="decision" (ngModelChange)="clearResult()"><span class="decision-symbol" aria-hidden="true">↗</span><span><strong>Position acheteuse</strong><small>Définis un stop et une quantité adaptée.</small></span></label>
+      <label class="decision-option" [class.selected]="decision === 'NO_TRADE'"><input type="radio" name="mission-decision" value="NO_TRADE" [(ngModel)]="decision" (ngModelChange)="clearResult()"><span class="decision-symbol neutral-symbol" aria-hidden="true">—</span><span><strong>Ne pas intervenir</strong><small>Préserver son capital est une décision active.</small></span></label>
+    </fieldset>
+
+    @if (decision === 'BUY') {
+      <div class="plan-grid">
+        <section class="plan-card" aria-label="Paramètres du plan de risque">
+          <h3>Paramètres de ta position</h3>
+          <p class="fixed-entry">Prix d’entrée <strong>$50.00</strong><small>fixé par le scénario</small></p>
+          <label>Budget de risque choisi <span class="field-control"><input type="number" min="0.01" max="100" step="0.1" [(ngModel)]="riskPercent" (ngModelChange)="clearResult()" aria-label="Budget de risque en pourcentage"><small>% du capital</small></span></label>
+          <label>Prix de stop-loss <span class="field-control"><span aria-hidden="true">$</span><input type="number" min="0.01" step="0.01" [(ngModel)]="stopPrice" (ngModelChange)="clearResult()" aria-label="Prix de stop-loss"></span></label>
+          <label>Quantité d’actions <span class="field-control"><input type="number" min="1" step="1" [(ngModel)]="quantity" (ngModelChange)="clearResult()" aria-label="Quantité d’actions choisie"><small>actions</small></span></label>
+          <div class="sizing-preview" aria-live="polite">
+            @if (sizing.valid) {
+              <div><span>Budget choisi</span><strong>${{ sizing.riskBudget | number:'1.2-2' }}</strong></div>
+              <div><span>Quantité maximale calculée</span><strong>{{ sizing.quantity }} actions</strong></div>
+              <div><span>Capital engagé</span><strong>${{ quantity * scenario.entryPrice | number:'1.2-2' }}</strong></div>
+              <div><span>Risque théorique de ta quantité</span><strong>${{ theoreticalRisk | number:'1.2-2' }}</strong></div>
+              <div class="risk-meter" [class.over-limit]="theoreticalRisk > maxRiskAmount"><span [style.width.%]="riskBarWidth"></span></div>
+              <small>Plafond mission : ${{ maxRiskAmount | number:'1.2-2' }}</small>
+            } @else { <p class="input-error" role="alert">{{ sizing.error }}</p> }
+          </div>
+          <p class="formula-hint">Quantité maximale = partie entière de min(budget de risque ÷ (entrée − stop), capital ÷ entrée).</p>
+        </section>
+        <section class="plan-card rationale-card">
+          <h3>Explique ton raisonnement</h3>
+          <p>Pourquoi choisis-tu cette position ou l’abstention ? Cite le risque, le stop ou l’incertitude du scénario.</p>
+          <label class="sr-only" for="mission-justification">Ta justification</label>
+          <textarea id="mission-justification" rows="5" maxlength="400" [(ngModel)]="justification" (ngModelChange)="clearResult()" placeholder="Ex. Je limite l’exposition à… car le repli possible…" aria-describedby="rationale-hint"></textarea>
+          <small id="rationale-hint">Au moins 12 caractères. La justification reste dans cette session et n’est pas notée automatiquement.</small>
+          <fieldset class="understanding-question">
+            <legend>Un stop-loss garantit-il que ta perte ne dépassera jamais le montant prévu ?</legend>
+            <label><input type="radio" name="stop-guarantee" value="true" [(ngModel)]="stopGuaranteesRiskChoice" (ngModelChange)="setStopGuaranteesRisk($event); clearResult()"> Oui</label>
+            <label><input type="radio" name="stop-guarantee" value="false" [(ngModel)]="stopGuaranteesRiskChoice" (ngModelChange)="setStopGuaranteesRisk($event); clearResult()"> Non</label>
+          </fieldset>
+        </section>
+      </div>
+    } @else {
+      <section class="plan-card no-trade-card">
+        <div><span class="no-trade-icon" aria-hidden="true">Ⅱ</span><h3>Tu choisis de préserver le capital</h3><p>Aucune position ne sera simulée. Le capital virtuel restera à $10,000 et l’exposition au risque de marché sera nulle.</p></div>
+        <label class="sr-only" for="no-trade-justification">Ta justification</label>
+        <textarea id="no-trade-justification" rows="4" maxlength="400" [(ngModel)]="justification" (ngModelChange)="clearResult()" placeholder="Pourquoi préfères-tu attendre ?"></textarea>
+        <small>Au moins 12 caractères. Le contenu n’est pas noté automatiquement.</small>
+        <fieldset class="understanding-question">
+          <legend>Un stop-loss garantit-il que ta perte ne dépassera jamais le montant prévu ?</legend>
+          <label><input type="radio" name="stop-guarantee-no-trade" value="true" [(ngModel)]="stopGuaranteesRiskChoice" (ngModelChange)="setStopGuaranteesRisk($event); clearResult()"> Oui</label>
+          <label><input type="radio" name="stop-guarantee-no-trade" value="false" [(ngModel)]="stopGuaranteesRiskChoice" (ngModelChange)="setStopGuaranteesRisk($event); clearResult()"> Non</label>
+        </fieldset>
+      </section>
+    }
+
+    <div class="action-row"><button type="button" class="launch-button" [disabled]="!canLaunch || saving" (click)="runMission()">Lancer la simulation <span aria-hidden="true">→</span></button><span>Simulation locale · aucune donnée de portefeuille modifiée</span></div>
+  </section>
+
+  @if (result; as outcome) {
+    @if (savedAttempt) { <p class="official-feedback" role="status" aria-live="polite">{{ officialFeedback }} · {{ savedAttempt.scorePercent }} % officiel, version {{ savedAttempt.scenarioVersion }}.</p> }
+    @else if (saving) { <p class="official-feedback" role="status" aria-live="polite">Simulation terminée. Enregistrement de l’évaluation officielle en cours…</p> }
+    @else if (saveError) { <p class="official-feedback official-error" role="alert">{{ saveError }} L’issue officielle n’est pas confirmée et aucune récompense n’est annoncée.</p> }
+    @if (savedAttempt) { <div class="criteria-list" aria-label="Critères officiels et explications">@for (criterion of savedAttempt.criteria; track criterion.id) { <article class="criterion" [class.pass]="criterion.passed" [class.fail]="criterion.applicable && !criterion.passed"><span>{{ criterion.applicable ? (criterion.passed ? '✓' : '!') : '—' }}</span><div><strong>{{ criterion.label }}</strong><p>{{ criterion.explanation }}</p></div></article> }</div> }
+    @if (savedAttempt) { <section class="criteria-list" aria-label="Évaluation officielle"><h2>Évaluation officielle du serveur</h2>@for (criterion of savedAttempt.criteria; track criterion.id) { <article class="criterion" [class.pass]="criterion.passed" [class.fail]="criterion.applicable && !criterion.passed"><span>{{ criterion.applicable ? (criterion.passed ? '✓' : '!') : '—' }}</span><div><strong>{{ criterion.label }}</strong><p>{{ criterion.explanation }}</p></div></article> }</section> }
+    <section class="debrief" aria-labelledby="debrief-heading" aria-live="polite">
+      <header class="debrief-header"><div><span class="section-eyebrow">ANALYSE APRÈS SIMULATION</span><h2 id="debrief-heading">{{ outcome.decision === 'NO_TRADE' ? 'Ton capital reste disponible' : outcome.stopTriggered ? 'Le stop a été déclenché' : 'La position a traversé le repli' }}</h2><p>{{ outcome.decision === 'NO_TRADE' ? 'Ne pas intervenir est un choix de gestion du risque, pas un résultat manquant.' : outcome.stopTriggered ? 'Le scénario a touché ton niveau de stop avant la reprise.' : 'Le stop choisi n’a pas été touché ; la position est clôturée à la dernière observation.' }}</p></div><div class="mission-score" [class.passed]="outcome.completed"><strong>{{ outcome.passedCriteria }}<small>/ {{ outcome.applicableCriteria }}</small></strong><span>critères validés</span></div></header>
+      <div class="outcome-grid">
+        <div class="outcome-card"><span>Décision</span><strong>{{ outcome.decision === 'BUY' ? quantity + ' actions achetées' : 'Aucune transaction' }}</strong></div>
+        <div class="outcome-card"><span>{{ outcome.exitPrice === null ? 'Résultat simulé' : 'Prix de sortie simulé' }}</span><strong>{{ outcome.exitPrice === null ? '—' : '$' + (outcome.exitPrice | number:'1.2-2') }}</strong></div>
+        <div class="outcome-card" [class.negative]="outcome.realizedProfitLoss < 0" [class.positive]="outcome.realizedProfitLoss > 0"><span>Résultat de la position</span><strong>{{ outcome.realizedProfitLoss > 0 ? '+' : '' }}${{ outcome.realizedProfitLoss | number:'1.2-2' }}</strong></div>
+        <div class="outcome-card"><span>Capital virtuel après scénario</span><strong>${{ outcome.virtualCapitalAfter | number:'1.2-2' }}</strong></div>
+      </div>
+      <div class="criteria-list">
+        <h3>Débrief de ta décision</h3>
+        @for (criterion of outcome.criteria; track criterion.id) {
+          <article class="criterion" [class.pass]="criterion.status === 'pass'" [class.fail]="criterion.status === 'fail'" [class.na]="criterion.status === 'not-applicable'">
+            <span class="criterion-icon" aria-hidden="true">{{ criterion.status === 'pass' ? '✓' : criterion.status === 'fail' ? '!' : '—' }}</span>
+            <div><strong>{{ criterion.label }} <small>{{ criterion.status === 'pass' ? 'Validé' : criterion.status === 'fail' ? 'À corriger' : 'Non applicable' }}</small></strong><p>{{ criterion.explanation }}</p></div>
+          </article>
+        }
+      </div>
+      <p class="score-disclaimer">L’évaluation porte sur le respect du risque, les calculs, le capital et la compréhension des pertes possibles. Le profit ou la perte du scénario ne donne aucun point.</p>
+      <div class="debrief-actions"><button type="button" class="launch-button" (click)="restart()">Recommencer la mission <span aria-hidden="true">↺</span></button><a routerLink="/app/formation/lab" class="lab-link">Revoir les ateliers Academy Lab →</a></div>
+    </section>
+  }
+
+  <p class="mission-disclaimer">Exercice éducatif fictif, sans conseil financier. Le prix de stop simulé suppose une exécution exacte à ce prix ; en pratique, un gap, le slippage ou les frais peuvent aggraver le résultat. Aucun ordre ni portefeuille n’est créé ou modifié.</p>
+  @if (savedAttempt) { <p><a routerLink="/app/formation/missions/progression">Voir mon profil Academy actualisé →</a></p> }
+</main>
+@if (celebration; as achievement) { <app-achievement-dialog [celebration]="achievement" (dismissed)="closeCelebration()" /> }

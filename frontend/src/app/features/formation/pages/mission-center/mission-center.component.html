@@ -1,0 +1,26 @@
+<main class="mission-center">
+  <nav class="center-breadcrumbs" aria-label="Fil d’Ariane">
+    <a routerLink="/app/formation">Academy</a><span aria-hidden="true">/</span><span aria-current="page">Trading Mission Center</span>
+  </nav>
+  <header class="center-hero">
+    <div><span class="eyebrow">SIX7 TRADING ACADEMY <span aria-hidden="true">/</span> APPRENTISSAGE PAR LA PRATIQUE</span><h1>Trading Mission <em>Center</em></h1><p>Des scénarios fictifs pour transformer les notions financières en décisions réfléchies.</p><div class="mission-method"><span>Learn</span><i>→</i><span>Experiment</span><i>→</i><span>Understand</span><i>→</i><span>Improve</span></div></div>
+    <aside class="center-note"><strong>Environnement pedagogique</strong><p>Simulations fictives et deterministes. Les evaluations et tentatives sont enregistrees sur le compte connecte. Aucune transaction reelle.</p></aside>
+  </header>
+
+  <section class="mission-catalogue" aria-labelledby="catalogue-title">
+    <div class="catalogue-heading"><div><span class="section-eyebrow">CHOISIS TON SCÉNARIO</span><h2 id="catalogue-title">Missions disponibles</h2></div><span class="local-tag">{{ missions.length }} missions · sans progression sauvegardée</span></div>
+    <div class="mission-grid">
+      @for (mission of missions; track mission.id) {
+        <article class="mission-card" [attr.data-mission]="mission.id">
+          <div class="mission-card-top"><span class="mission-number">{{ mission.number }}</span><span class="difficulty" [class.intermediate]="mission.difficulty === 'Intermédiaire'">{{ mission.difficulty }}</span></div>
+          <div class="mission-card-copy"><h3>{{ mission.title }}</h3><p>{{ mission.description }}</p></div>
+          <dl class="mission-meta"><div><dt>Durée indicative</dt><dd>{{ mission.duration }}</dd></div><div><dt>Compétence</dt><dd>{{ mission.skill }}</dd></div></dl>
+          <div class="mission-objective"><span>OBJECTIF PÉDAGOGIQUE</span><p>{{ mission.objective }}</p></div>
+          @if (summaryFor(mission.id); as summary) { <p>{{ summary.attemptCount }} tentative(s) · @if (summary.bestScorePercent !== null) { meilleur résultat {{ summary.bestScorePercent }} % } @else { pas encore tentée }</p> }
+          <a class="start-mission" [routerLink]="mission.route">Démarrer la mission <span aria-hidden="true">→</span></a>
+        </article>
+      }
+    </div>
+  </section>
+  <nav class="center-footer" aria-label="Academy navigation"><a routerLink="/app/formation/missions/progression">Ma progression →</a><a routerLink="/app/formation/lab">Ouvrir Academy Lab →</a><a routerLink="/app/formation">Retour aux formations</a></nav>
+</main>

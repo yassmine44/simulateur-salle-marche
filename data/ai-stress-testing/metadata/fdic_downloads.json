@@ -1,0 +1,2027 @@
+{
+  "source": "https://api.fdic.gov/banks/financials",
+  "documentation": "https://api.fdic.gov/banks/docs/",
+  "fields_documentation": "https://api.fdic.gov/banks/docs/risview_properties.yaml",
+  "fields": [
+    "CERT",
+    "REPDTE",
+    "ID",
+    "NAME",
+    "ASSET",
+    "EQ",
+    "EQTOT",
+    "LNLS",
+    "LNLSNET",
+    "LNLSRES",
+    "NETINC",
+    "ROA",
+    "ROE",
+    "NCLNLSR",
+    "NTLNLSR",
+    "NTLNLS",
+    "LNATRESR",
+    "RBC1AAJ",
+    "IDT1RWAJR",
+    "NPERFV",
+    "DEP"
+  ],
+  "periods": {
+    "2025Q4": {
+      "status": "downloaded",
+      "quarter": "2025Q4",
+      "report_date": "20251231",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20251231",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 1000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:08:23.528647+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 4411,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 1000
+        },
+        {
+          "offset": 1000,
+          "rows": 1000
+        },
+        {
+          "offset": 2000,
+          "rows": 1000
+        },
+        {
+          "offset": 3000,
+          "rows": 1000
+        },
+        {
+          "offset": 4000,
+          "rows": 411
+        }
+      ],
+      "sha256": "78cdcd00c0ca0782f7722a413d8442c99f954152c6933ffe54ce173aa8534528",
+      "file": "fdic_financials_2025Q4.csv"
+    },
+    "2015Q1": {
+      "status": "downloaded",
+      "quarter": "2015Q1",
+      "report_date": "20150331",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20150331",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:09:07.997131+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 6496,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 6496
+        }
+      ],
+      "sha256": "75fcbe23124c19b4bf982f7299d09a6d094c4db305b4ec82290488efd2d3db0a",
+      "file": "fdic_financials_2015Q1.csv"
+    },
+    "2015Q2": {
+      "status": "downloaded",
+      "quarter": "2015Q2",
+      "report_date": "20150630",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20150630",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:09:16.338024+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 6425,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 6425
+        }
+      ],
+      "sha256": "855fc80697775dccd95c8a0887d501025b3e8c9a30eed7f94ff26b6844d29343",
+      "file": "fdic_financials_2015Q2.csv"
+    },
+    "2015Q3": {
+      "status": "downloaded",
+      "quarter": "2015Q3",
+      "report_date": "20150930",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20150930",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:09:25.444963+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 6345,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 6345
+        }
+      ],
+      "sha256": "e511d8cdaf8235c9e5ff8ffafd3f0fed79d456e225bfc074ecff28c13fdd318b",
+      "file": "fdic_financials_2015Q3.csv"
+    },
+    "2015Q4": {
+      "status": "downloaded",
+      "quarter": "2015Q4",
+      "report_date": "20151231",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20151231",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:09:31.710592+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 6255,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 6255
+        }
+      ],
+      "sha256": "1e3771aee6c7d8310868ccaa14e7f89efdd6eaf68b358736f9ce757c5459e1a0",
+      "file": "fdic_financials_2015Q4.csv"
+    },
+    "2016Q1": {
+      "status": "downloaded",
+      "quarter": "2016Q1",
+      "report_date": "20160331",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20160331",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:10:04.521827+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 6193,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 6193
+        }
+      ],
+      "sha256": "f7fea79e3062558687b09973cbf4ab4ebaa6e7cd1d6e8897286e03ddd9de6f8b",
+      "file": "fdic_financials_2016Q1.csv"
+    },
+    "2016Q2": {
+      "status": "downloaded",
+      "quarter": "2016Q2",
+      "report_date": "20160630",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20160630",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:10:15.435157+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 6129,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 6129
+        }
+      ],
+      "sha256": "60b230bd68303acf7afaee5580f1e122ea5e55dee11054a0aa79bbf3d86e69a5",
+      "file": "fdic_financials_2016Q2.csv"
+    },
+    "2016Q3": {
+      "status": "downloaded",
+      "quarter": "2016Q3",
+      "report_date": "20160930",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20160930",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:10:36.924563+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 6051,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 6051
+        }
+      ],
+      "sha256": "6b997fa98828f304e161fe191888c8e5be12e71ec2f0d80f50e198354f6a5e99",
+      "file": "fdic_financials_2016Q3.csv"
+    },
+    "2016Q4": {
+      "status": "downloaded",
+      "quarter": "2016Q4",
+      "report_date": "20161231",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20161231",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:10:46.065232+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 5983,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 5983
+        }
+      ],
+      "sha256": "eeaac38bb42472690dc4e5077eb88259fe885c417b1055e8a4ae0f0e1550913d",
+      "file": "fdic_financials_2016Q4.csv"
+    },
+    "2017Q1": {
+      "status": "downloaded",
+      "quarter": "2017Q1",
+      "report_date": "20170331",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20170331",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:10:58.490662+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 5925,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 5925
+        }
+      ],
+      "sha256": "e494dee2eb80e2c0b0d67b9470a485d0363bbe61161d2bcdd5c8204f85d34bf3",
+      "file": "fdic_financials_2017Q1.csv"
+    },
+    "2017Q2": {
+      "status": "downloaded",
+      "quarter": "2017Q2",
+      "report_date": "20170630",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20170630",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:11:35.531417+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 5856,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 5856
+        }
+      ],
+      "sha256": "3f53aa0c5481df3e63dd0d4256581dfef060b1e913ef65b69bd87a95902dc535",
+      "file": "fdic_financials_2017Q2.csv"
+    },
+    "2017Q3": {
+      "status": "downloaded",
+      "quarter": "2017Q3",
+      "report_date": "20170930",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20170930",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:11:49.267846+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 5806,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 5806
+        }
+      ],
+      "sha256": "037ad04422024f3fd06a32b55225b8afbe45e47b94c3b84e88131b7fecf14bae",
+      "file": "fdic_financials_2017Q3.csv"
+    },
+    "2017Q4": {
+      "status": "downloaded",
+      "quarter": "2017Q4",
+      "report_date": "20171231",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20171231",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:12:22.216653+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 5738,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 5738
+        }
+      ],
+      "sha256": "1cef1f257be62d6f23c51576f5711b2ca4366d7fe900365e6af83fc3d599a5ed",
+      "file": "fdic_financials_2017Q4.csv"
+    },
+    "2018Q1": {
+      "status": "downloaded",
+      "quarter": "2018Q1",
+      "report_date": "20180331",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20180331",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:12:29.141543+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 5674,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 5674
+        }
+      ],
+      "sha256": "fac09532c2769a42d02c873edfcf4cdc6ce00d71d9e6995fcdaa9730f0092529",
+      "file": "fdic_financials_2018Q1.csv"
+    },
+    "2018Q2": {
+      "status": "downloaded",
+      "quarter": "2018Q2",
+      "report_date": "20180630",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20180630",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:12:39.604800+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 5610,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 5610
+        }
+      ],
+      "sha256": "ace59a7f12a94f2aa5203379c24f234108a3abb9f1fe9642d1293496a416426b",
+      "file": "fdic_financials_2018Q2.csv"
+    },
+    "2018Q3": {
+      "status": "downloaded",
+      "quarter": "2018Q3",
+      "report_date": "20180930",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20180930",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:13:10.339514+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 5544,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 5544
+        }
+      ],
+      "sha256": "0abca97a202c9fbb7cb69226677782faddce2f43d7b4e6ffd58bc4aadeddb179",
+      "file": "fdic_financials_2018Q3.csv"
+    },
+    "2018Q4": {
+      "status": "downloaded",
+      "quarter": "2018Q4",
+      "report_date": "20181231",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20181231",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:13:24.477345+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 5473,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 5473
+        }
+      ],
+      "sha256": "6b6f5d48fd911579e33fa89845949abe34fb5607d56adad5dd9cee9adfc7aed1",
+      "file": "fdic_financials_2018Q4.csv"
+    },
+    "2019Q1": {
+      "status": "downloaded",
+      "quarter": "2019Q1",
+      "report_date": "20190331",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20190331",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:13:33.115058+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 5428,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 5428
+        }
+      ],
+      "sha256": "86c75d95c634eaf016e02efc8b4c3e9155379deea8dcedf5bca873649ebdfb4c",
+      "file": "fdic_financials_2019Q1.csv"
+    },
+    "2019Q2": {
+      "status": "downloaded",
+      "quarter": "2019Q2",
+      "report_date": "20190630",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20190630",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:13:44.990072+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 5369,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 5369
+        }
+      ],
+      "sha256": "7a0809fcd9b7cc3fb06b342bdec7ffea4ba298e84b0b3bc9c7ad0c935bc99335",
+      "file": "fdic_financials_2019Q2.csv"
+    },
+    "2019Q3": {
+      "status": "downloaded",
+      "quarter": "2019Q3",
+      "report_date": "20190930",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20190930",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:13:56.925569+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 5325,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 5325
+        }
+      ],
+      "sha256": "91b6ae4d48c062d178d366a1ceb2f56ef1d3ec371a9d7c72d7fd5fb33ec85b91",
+      "file": "fdic_financials_2019Q3.csv"
+    },
+    "2019Q4": {
+      "status": "downloaded",
+      "quarter": "2019Q4",
+      "report_date": "20191231",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20191231",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:14:26.503003+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 5244,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 5244
+        }
+      ],
+      "sha256": "a2d3fa3e019a8f52db545ff8be5b45f7867af247dcbd5a93852b7d40e0e019fa",
+      "file": "fdic_financials_2019Q4.csv"
+    },
+    "2020Q1": {
+      "status": "downloaded",
+      "quarter": "2020Q1",
+      "report_date": "20200331",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20200331",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:14:38.004941+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 5182,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 5182
+        }
+      ],
+      "sha256": "5c6f762e1455e927ff0a553bb5af80448175dcc0cf522c857c7c8539e4b7ae06",
+      "file": "fdic_financials_2020Q1.csv"
+    },
+    "2020Q2": {
+      "status": "downloaded",
+      "quarter": "2020Q2",
+      "report_date": "20200630",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20200630",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:14:47.513439+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 5131,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 5131
+        }
+      ],
+      "sha256": "3e68d74e7a5c40f1e7399855c0fde407efd3dd25654f10d113ac91cf540744ea",
+      "file": "fdic_financials_2020Q2.csv"
+    },
+    "2020Q3": {
+      "status": "downloaded",
+      "quarter": "2020Q3",
+      "report_date": "20200930",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20200930",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:14:58.770624+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 5098,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 5098
+        }
+      ],
+      "sha256": "3429eb9ce65d65da5da48fdd6192acb2eb560df41b4065d41d3501a0ae89742c",
+      "file": "fdic_financials_2020Q3.csv"
+    },
+    "2020Q4": {
+      "status": "downloaded",
+      "quarter": "2020Q4",
+      "report_date": "20201231",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20201231",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:15:05.999081+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 5067,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 5067
+        }
+      ],
+      "sha256": "b25a89e8050d707f0d3d4312d3f0235256daae746e13d79f061702374ddb3c5f",
+      "file": "fdic_financials_2020Q4.csv"
+    },
+    "2021Q1": {
+      "status": "downloaded",
+      "quarter": "2021Q1",
+      "report_date": "20210331",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20210331",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:15:18.945291+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 5044,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 5044
+        }
+      ],
+      "sha256": "6d7ac22b0e4e3ea28936474366f1bdf34360ae736391edac1a22a55eddc1f98b",
+      "file": "fdic_financials_2021Q1.csv"
+    },
+    "2021Q2": {
+      "status": "downloaded",
+      "quarter": "2021Q2",
+      "report_date": "20210630",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20210630",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:15:30.482011+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 5015,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 5015
+        }
+      ],
+      "sha256": "b44742f99f5579c44664df8a36bc952888099de763d9005396839d85baa958dd",
+      "file": "fdic_financials_2021Q2.csv"
+    },
+    "2021Q3": {
+      "status": "downloaded",
+      "quarter": "2021Q3",
+      "report_date": "20210930",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20210930",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:15:42.399970+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 4979,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 4979
+        }
+      ],
+      "sha256": "499039cac73404d27dbeaa7078950db4196b88cd8b9a326f3d6f788776e07fcf",
+      "file": "fdic_financials_2021Q3.csv"
+    },
+    "2021Q4": {
+      "status": "downloaded",
+      "quarter": "2021Q4",
+      "report_date": "20211231",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20211231",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:16:10.049151+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 4904,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 4904
+        }
+      ],
+      "sha256": "40014ffeec7892e31efb428b9396b346dfe76525563127d36819574d2abd89de",
+      "file": "fdic_financials_2021Q4.csv"
+    },
+    "2022Q1": {
+      "status": "downloaded",
+      "quarter": "2022Q1",
+      "report_date": "20220331",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20220331",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:16:18.808264+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 4861,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 4861
+        }
+      ],
+      "sha256": "69951b17ef18016f5ad7a9f2e2c09cd344a591d86051680fdd361c9f09901aa0",
+      "file": "fdic_financials_2022Q1.csv"
+    },
+    "2022Q2": {
+      "status": "downloaded",
+      "quarter": "2022Q2",
+      "report_date": "20220630",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20220630",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:16:29.437218+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 4838,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 4838
+        }
+      ],
+      "sha256": "0e364257935f5c9c042cae8b665ab954dec3e45a5abe1e2762217eefafc3964c",
+      "file": "fdic_financials_2022Q2.csv"
+    },
+    "2022Q3": {
+      "status": "downloaded",
+      "quarter": "2022Q3",
+      "report_date": "20220930",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20220930",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:16:40.234862+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 4813,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 4813
+        }
+      ],
+      "sha256": "c20bab2c2216d79c8a13245a298d1ab0edb65875048eee132aeee6c0f506fd42",
+      "file": "fdic_financials_2022Q3.csv"
+    },
+    "2022Q4": {
+      "status": "downloaded",
+      "quarter": "2022Q4",
+      "report_date": "20221231",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20221231",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:17:11.353811+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 4773,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 4773
+        }
+      ],
+      "sha256": "8b2b4139ffde688b7dda71b3dbadd6acb0d8d130609b44023e6b79ceea07aac7",
+      "file": "fdic_financials_2022Q4.csv"
+    },
+    "2023Q1": {
+      "status": "downloaded",
+      "quarter": "2023Q1",
+      "report_date": "20230331",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20230331",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:17:20.059727+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 4740,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 4740
+        }
+      ],
+      "sha256": "08c4eac829e06a981639e063827e940de0978c3d1c78509cc51086b995d00cd9",
+      "file": "fdic_financials_2023Q1.csv"
+    },
+    "2023Q2": {
+      "status": "downloaded",
+      "quarter": "2023Q2",
+      "report_date": "20230630",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20230630",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:17:48.070073+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 4714,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 4714
+        }
+      ],
+      "sha256": "e3441a6f535a4ee11d8b4829496ec0c09100c26871c8ce58660b86f2f0e2f891",
+      "file": "fdic_financials_2023Q2.csv"
+    },
+    "2023Q3": {
+      "status": "downloaded",
+      "quarter": "2023Q3",
+      "report_date": "20230930",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20230930",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:17:54.592018+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 4686,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 4686
+        }
+      ],
+      "sha256": "456c6c5b195e886d78fe80300f5fc296d4a8f584813d0229b230649c0811198f",
+      "file": "fdic_financials_2023Q3.csv"
+    },
+    "2023Q4": {
+      "status": "downloaded",
+      "quarter": "2023Q4",
+      "report_date": "20231231",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20231231",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:18:04.464355+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 4658,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 4658
+        }
+      ],
+      "sha256": "ca3c9655193d5e1e5fe9a1df3703deb9409aadf04b344f4ac0f8826b080a8e0c",
+      "file": "fdic_financials_2023Q4.csv"
+    },
+    "2024Q1": {
+      "status": "downloaded",
+      "quarter": "2024Q1",
+      "report_date": "20240331",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20240331",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:19:27.675776+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 4640,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 4640
+        }
+      ],
+      "sha256": "05ebeb89b205865fae22abc656e6c771ab0bf3c409b2a36fbcf1d4c86aef8236",
+      "file": "fdic_financials_2024Q1.csv"
+    },
+    "2024Q2": {
+      "status": "downloaded",
+      "quarter": "2024Q2",
+      "report_date": "20240630",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20240630",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:19:59.251277+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 4610,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 4610
+        }
+      ],
+      "sha256": "95a054ae27b55098646d8aad9cb39dadd87d0355b8c35b5be9900125473e9ab4",
+      "file": "fdic_financials_2024Q2.csv"
+    },
+    "2024Q3": {
+      "status": "downloaded",
+      "quarter": "2024Q3",
+      "report_date": "20240930",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20240930",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:20:08.321889+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 4589,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 4589
+        }
+      ],
+      "sha256": "666f4c3e7b3d422bb586e36e83dbf93a5f96eebea7035017b9ece716d578a563",
+      "file": "fdic_financials_2024Q3.csv"
+    },
+    "2024Q4": {
+      "status": "downloaded",
+      "quarter": "2024Q4",
+      "report_date": "20241231",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20241231",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:20:15.022827+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 4560,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 4560
+        }
+      ],
+      "sha256": "0ba770814deddf19cadb24b5efa0674efc6cc9c9b981258c0ea0c1bd8532bd79",
+      "file": "fdic_financials_2024Q4.csv"
+    },
+    "2025Q1": {
+      "status": "downloaded",
+      "quarter": "2025Q1",
+      "report_date": "20250331",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20250331",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:21:07.723384+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 4536,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 4536
+        }
+      ],
+      "sha256": "362fd88ce82d447f12222d7e46123b05d2b1aab547fdda29ff694393ef58c4bb",
+      "file": "fdic_financials_2025Q1.csv"
+    },
+    "2025Q2": {
+      "status": "downloaded",
+      "quarter": "2025Q2",
+      "report_date": "20250630",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20250630",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:21:35.253753+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 4494,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 4494
+        }
+      ],
+      "sha256": "3c735f1e217c95f43e771f1998e875de29a5fd7f39f5b9049518a5ef231bf9c8",
+      "file": "fdic_financials_2025Q2.csv"
+    },
+    "2025Q3": {
+      "status": "downloaded",
+      "quarter": "2025Q3",
+      "report_date": "20250930",
+      "url": "https://api.fdic.gov/banks/financials",
+      "parameters": {
+        "filters": "REPDTE:20250930",
+        "fields": "CERT,REPDTE,ID,NAME,ASSET,EQ,EQTOT,LNLS,LNLSNET,LNLSRES,NETINC,ROA,ROE,NCLNLSR,NTLNLSR,NTLNLS,LNATRESR,RBC1AAJ,IDT1RWAJR,NPERFV,DEP",
+        "limit": 10000,
+        "pagination": "offset"
+      },
+      "downloaded_at_utc": "2026-11-15T20:21:45.122335+00:00",
+      "fields": [
+        "CERT",
+        "REPDTE",
+        "ID",
+        "NAME",
+        "ASSET",
+        "EQ",
+        "EQTOT",
+        "LNLS",
+        "LNLSNET",
+        "LNLSRES",
+        "NETINC",
+        "ROA",
+        "ROE",
+        "NCLNLSR",
+        "NTLNLSR",
+        "NTLNLS",
+        "LNATRESR",
+        "RBC1AAJ",
+        "IDT1RWAJR",
+        "NPERFV",
+        "DEP"
+      ],
+      "row_count": 4452,
+      "pages": [
+        {
+          "offset": 0,
+          "rows": 4452
+        }
+      ],
+      "sha256": "c5297cbdbb67c9203149f46750a4ef6ff33e0fb2e0c0f84c6d629e2a9a119e6f",
+      "file": "fdic_financials_2025Q3.csv"
+    }
+  },
+  "updated_at_utc": "2026-11-15T20:21:45.122335+00:00"
+}
