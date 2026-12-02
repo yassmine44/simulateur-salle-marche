@@ -1,0 +1,160 @@
+<main class="learning-admin">
+  @if (course) {
+    <nav class="breadcrumbs" aria-label="Fil d’Ariane">
+      <a class="learning-back-link" routerLink="/app/admin/formation">← Academy Admin Studio</a><span aria-hidden="true">/</span>
+      <span>{{ course.title }}</span><span aria-hidden="true">/</span>
+      <span aria-current="page">Learning Studio</span>
+    </nav>
+  } @else {
+    <a class="back-link learning-back-link" routerLink="/app/admin/formation">← Academy Admin Studio</a>
+  }
+
+  @if (loading && !course) {
+    <section class="state-panel" role="status" aria-live="polite"><span class="eyebrow">SIX7 ACADEMY</span><h1>Chargement du Learning Studio</h1><p>Récupération des données de la formation…</p></section>
+  } @else if (error && !course) {
+    <section class="state-panel error-panel" role="alert"><span class="eyebrow">ACCÈS À L’ESPACE</span><h1>Learning Studio indisponible</h1><p>{{ error }}</p><div class="state-actions">@if (courseLoadStatus === 0 || courseLoadStatus === 500) { <button type="button" class="button secondary" (click)="retryCurrent()">Réessayer</button> }<a class="button secondary" routerLink="/app/admin/formation">Retour à la gestion des formations</a></div></section>
+  }
+
+  @if (course) {
+    <header class="studio-header">
+      <div class="studio-brand"><span class="brand-mark" aria-hidden="true">S7</span><span>SIX7 <b>LEARNING STUDIO</b></span></div>
+      <div class="header-course">
+        <div><span class="eyebrow">FORMATION · {{ course.category }} · {{ course.level }}</span><h1>{{ course.title }}</h1><p>Construisez un parcours clair, vérifiable et prêt à enseigner.</p></div>
+        <span class="status-badge" [class.published]="course.published">{{ course.published ? 'Publiée' : 'Brouillon' }}</span>
+      </div>
+      <ol class="learning-flow" aria-label="Étapes de création du parcours">
+        <li [class.current]="activeTab !== 'exam'">01 <span>Enrichir la leçon</span></li><li [class.current]="activeTab === 'miniQuiz'">02 <span>Ajouter des quiz</span></li><li [class.current]="activeTab === 'exam'">03 <span>Certifier la maîtrise</span></li>
+      </ol>
+    </header>
+
+    @if (error || activeLoadError) { <div class="notice error" role="alert" aria-live="assertive"><span>{{ error || activeLoadError }}</span>@if (activeLoadError && canRetryCurrent) { <button type="button" class="retry-button" (click)="retryCurrent()">Réessayer</button> }</div> }
+    @if (success) { <p class="notice success" role="status" aria-live="polite">{{ success }}</p> }
+    @if (hasUnsavedChanges) { <p class="unsaved-notice" role="status"><span aria-hidden="true">●</span> Modifications non enregistrées. Elles sont conservées entre les onglets.</p> }
+
+    <nav class="studio-tabs" aria-label="Sections du Learning Studio" role="tablist">
+      @for (tab of tabs; track tab.id) {
+        <button type="button" role="tab" [id]="'studio-tab-' + tab.id" [attr.aria-selected]="activeTab === tab.id" [class.active]="activeTab === tab.id" [attr.aria-controls]="'studio-panel-' + tab.id" (click)="selectTab(tab.id)" (keydown)="onTabKeydown($event)">
+          <span class="tab-number">{{ $index + 1 }}</span><span class="tab-text"><strong>{{ tab.label }}</strong><small>{{ tab.hint }}</small></span>
+        </button>
+      }
+    </nav>
+
+    @if (activeTab !== 'exam') {
+      <section class="lesson-context" aria-label="Contexte de la leçon">
+        <div class="context-label"><span class="eyebrow">CONTENU AU NIVEAU LEÇON</span><strong>Leçon à enrichir</strong></div>
+        <label class="lesson-select"><span class="visually-hidden">Sélectionner une leçon</span>
+          <select [value]="selectedLesson?.id ?? ''" (change)="selectLessonById($any($event.target).value)" [disabled]="!course.lessons.length">
+            @for (lesson of course.lessons; track lesson.id) { <option [value]="lesson.id">{{ lesson.displayOrder }} · {{ lesson.title }}</option> }
+            @if (!course.lessons.length) { <option value="">Aucune leçon créée</option> }
+          </select>
+        </label>
+        @if (selectedLesson) { <span class="lesson-meta">{{ selectedLesson.durationMinutes }} min <i aria-hidden="true">·</i> {{ selectedLesson.quiz.length }} quiz classique(s)</span> }
+      </section>
+    } @else {
+      <section class="lesson-context exam-context" aria-label="Portée de l’examen">
+        <div class="context-label"><span class="eyebrow">CONTENU AU NIVEAU FORMATION</span><strong>Une certification pour l’ensemble du parcours</strong></div>
+        <p>L’examen final n’est rattaché à aucune leçon. L’éligibilité est contrôlée côté serveur.</p>
+      </section>
+    }
+
+    @if (activeTab !== 'exam' && loading) {
+      <section class="state-panel" role="status" aria-live="polite"><span class="loading-dot"></span> Chargement du contenu de la leçon…</section>
+    } @else if (activeTab !== 'exam' && !selectedLesson) {
+      <section class="state-panel empty-panel"><span class="empty-icon" aria-hidden="true">＋</span><h2>Ajoutez d’abord une leçon</h2><p>Le contenu structuré est attaché à une leçon existante. Retournez à la gestion des formations pour en créer une.</p><button type="button" class="button primary" (click)="goBack()">Gérer les leçons</button></section>
+    } @else if (activeTab !== 'exam' && !error && !contentLoadError && selectedLesson) {
+      <section class="studio-panel" [id]="'studio-panel-' + activeTab" [attr.aria-labelledby]="'studio-tab-' + activeTab" role="tabpanel" tabindex="0" (input)="markContentDirty($event)" (change)="markContentDirty($event)">
+        @if (activeTab === 'sections') {
+          <div class="panel-heading"><div><span class="eyebrow">01 · CONSTRUIRE LA COMPRÉHENSION</span><h2>Sections pédagogiques</h2><p>Le contenu historique reste intact. Les sections structurent les concepts et exemples à côté de la leçon existante.</p></div><button type="button" class="button primary" (click)="addSection()">＋ Ajouter une section</button></div>
+          @if (!content.sections.length) { <div class="empty-panel"><strong>Aucune section enrichie pour l’instant</strong><p>Commencez par ajouter un objectif, un concept, un exemple ou une synthèse.</p><button type="button" class="button primary" (click)="addSection()">Créer la première section</button></div> }
+          @for (section of content.sections; track section.id; let i = $index) {
+            <article class="editor-card"><div class="card-heading"><span class="step-index">{{ (i + 1).toString().padStart(2, '0') }}</span><div><span class="eyebrow">SECTION PÉDAGOGIQUE</span><h3>{{ section.title || 'Nouvelle section' }}</h3></div><button type="button" class="remove-button" (click)="removeSection(section)">Supprimer</button></div>
+              <div class="field-grid"><label>Titre de la section<input [(ngModel)]="section.title" maxlength="160" placeholder="Ex. Comprendre le risque par transaction"></label><label>Type pédagogique<select [(ngModel)]="section.type">@for (type of sectionTypes; track type.value) { <option [value]="type.value">{{ type.label }}</option> }</select></label></div>
+              <label class="field-label">Définition, exemple ou explication<textarea [(ngModel)]="section.body" maxlength="8000" rows="5" placeholder="Présentez le concept, ses unités, un exemple et ses limites."></textarea></label>
+            </article>
+          }
+        }
+
+        @if (activeTab === 'resources') {
+          <div class="panel-heading"><div><span class="eyebrow">02 · RESSOURCES VALIDÉES</span><h2>Documentation complémentaire</h2><p>Ajoutez des liens HTTPS ou des PDF hébergés localement. Aucun téléversement n’est réalisé par cet éditeur.</p></div><button type="button" class="button primary" (click)="addResource()">＋ Ajouter une ressource</button></div>
+          @if (!content.resources.length) { <div class="empty-panel"><strong>Aucune documentation associée à cette leçon</strong><p>Ajoutez une ressource de référence, un guide ou un document PDF.</p><button type="button" class="button primary" (click)="addResource()">Ajouter la première ressource</button></div> }
+          @for (resource of content.resources; track resource.id) {
+            <article class="editor-card resource-card"><div class="card-heading"><span class="step-index" aria-hidden="true">↗</span><div><span class="eyebrow">DOCUMENTATION</span><h3>{{ resource.title || 'Nouvelle ressource' }}</h3></div><button type="button" class="remove-button" (click)="removeResource(resource.id)">Retirer</button></div>
+              <div class="field-grid three-fields"><label>Titre<input [(ngModel)]="resource.title" maxlength="160"></label><label>Format<select [(ngModel)]="resource.kind"><option value="LINK">Lien HTTPS</option><option value="PDF">PDF</option></select></label><label>Adresse<input [(ngModel)]="resource.url" maxlength="1000" placeholder="https://… ou /academy/resources/fiche.pdf"></label></div>
+              @if (resource.url.startsWith('https://')) { <a class="resource-preview" [href]="resource.url" target="_blank" rel="noopener noreferrer">Ouvrir l’aperçu de la ressource <span aria-hidden="true">↗</span></a> }
+              @else if (resource.kind === 'PDF' && resource.url.startsWith('/academy/resources/')) { <a class="resource-preview" [href]="resource.url" target="_blank" rel="noopener noreferrer">Ouvrir l’aperçu PDF <span aria-hidden="true">↗</span></a> }
+            </article>
+          }
+        }
+
+        @if (activeTab === 'diagrams') {
+          <div class="panel-heading"><div><span class="eyebrow">03 · VISUALISER LES CONCEPTS</span><h2>Schémas interactifs</h2><p>Les étudiants sélectionnent une étape du schéma pour lire son explication. Le visuel utilise des modèles sûrs et accessibles.</p></div><button type="button" class="button primary" (click)="addDiagram()">＋ Ajouter un schéma</button></div>
+          @if (!content.diagrams.length) { <div class="empty-panel"><strong>Aucun schéma pour cette leçon</strong><p>Choisissez une composition et construisez deux à huit étapes explicatives.</p><button type="button" class="button primary" (click)="addDiagram()">Créer un schéma</button></div> }
+          @for (diagram of content.diagrams; track diagram.id; let di = $index) {
+            <article class="editor-card diagram-editor"><div class="card-heading"><span class="step-index">{{ (di + 1).toString().padStart(2, '0') }}</span><div><span class="eyebrow">APERÇU ÉTUDIANT</span><h3>{{ diagram.title || 'Schéma sans titre' }}</h3></div><button type="button" class="remove-button" (click)="removeDiagram(diagram.id)">Supprimer</button></div>
+              <app-academy-learning-diagram [diagram]="diagram"></app-academy-learning-diagram>
+              <div class="field-grid"><label>Titre du schéma<input [(ngModel)]="diagram.title" maxlength="160"></label><label>Composition<select [(ngModel)]="diagram.template">@for (type of diagramTypes; track type.value) { <option [value]="type.value">{{ type.label }}</option> }</select></label></div>
+              @for (node of diagram.nodes; track node.id; let ni = $index) {
+                <div class="node-editor"><span class="node-number">Étape {{ ni + 1 }}</span><label>Libellé<input [(ngModel)]="node.label" maxlength="100"></label><label>Explication<textarea [(ngModel)]="node.explanation" maxlength="1000" rows="2"></textarea></label><button type="button" class="remove-button" [disabled]="diagram.nodes.length <= 2" (click)="removeDiagramNode(diagram,node.id)">Retirer</button></div>
+              }
+              <button type="button" class="text-button" [disabled]="diagram.nodes.length >= 8" (click)="addDiagramNode(diagram)">＋ Ajouter une étape</button>
+            </article>
+          }
+        }
+
+        @if (activeTab === 'miniQuiz') {
+          <div class="panel-heading"><div><span class="eyebrow">04 · VÉRIFIER LA COMPRÉHENSION</span><h2>Mini-quiz formatifs</h2><p>Retour immédiat pendant la lecture, sans badge ni XP. L’API masque la réponse attendue avant la soumission.</p></div><button type="button" class="button primary" [disabled]="!content.sections.length" (click)="addMiniQuiz()">＋ Ajouter une question</button></div>
+          @if (!content.sections.length) { <div class="inline-warning" role="note">Ajoutez d’abord une section pédagogique : chaque mini-quiz doit être associé à une notion.</div> }
+          @if (!content.miniQuiz.length) { <div class="empty-panel"><strong>Aucun mini-quiz intégré</strong><p>Une question doit être rattachée à une section pour guider la révision.</p>@if (content.sections.length) { <button type="button" class="button primary" (click)="addMiniQuiz()">Créer la première question</button> }</div> }
+          @for (question of content.miniQuiz; track question.id; let qi = $index) {
+            <article class="editor-card"><div class="card-heading"><span class="step-index">Q{{ qi + 1 }}</span><div><span class="eyebrow">QUESTION FORMATIVE</span><h3>{{ question.question || 'Nouvelle question' }}</h3></div><button type="button" class="remove-button" (click)="removeMiniQuiz(question.id)">Supprimer</button></div>
+              <label class="field-label">Section associée<select [(ngModel)]="question.sectionId">@for (section of content.sections; track section.id) { <option [value]="section.id">{{ section.title || 'Section sans titre' }}</option> }</select></label>
+              <label class="field-label">Question<textarea [(ngModel)]="question.question" maxlength="500" rows="2"></textarea></label>
+              <div class="options-editor"><span class="eyebrow">OPTIONS · SÉLECTIONNEZ LA BONNE RÉPONSE</span>@for (option of question.options; track $index; let oi = $index) { <div class="option-line"><input type="radio" [name]="'mini-correct-' + question.id" [value]="oi" [(ngModel)]="question.correctIndex" [attr.aria-label]="'Définir option ' + (oi + 1) + ' comme réponse correcte'"><input [(ngModel)]="question.options[oi]" maxlength="300" [placeholder]="'Option ' + (oi + 1)"><button type="button" class="remove-button" [disabled]="question.options.length <= 2" (click)="removeMiniOption(question, oi)">Retirer</button></div> }</div>
+              <button type="button" class="text-button" [disabled]="question.options.length >= 6" (click)="addMiniOption(question)">＋ Ajouter une option</button>
+              <label class="field-label">Explication après la réponse<textarea [(ngModel)]="question.explanation" maxlength="1000" rows="3"></textarea></label>
+            </article>
+          }
+        }
+      </section>
+
+      @if (selectedLesson) {
+        <aside class="student-preview" aria-label="Contenu élève existant">
+          <div><span class="eyebrow">APERÇU ÉTUDIANT</span><h2>{{ selectedLesson.title }}</h2><p>{{ selectedLesson.content }}</p>
+            @for (section of content.sections; track section.id) { <section class="student-section-preview"><span class="eyebrow">{{ section.type }}</span><h3>{{ section.title }}</h3><p>{{ section.body }}</p></section> }
+            @for (resource of content.resources; track resource.id) { <a class="resource-preview" [href]="resource.url" target="_blank" rel="noopener noreferrer">{{ resource.title }} · Consulter la ressource ↗</a> }
+            @for (question of content.miniQuiz; track question.id) { <div class="student-quiz-preview"><strong>Mini-quiz</strong><p>{{ question.question }}</p><small>{{ question.options.length }} options · retour formatif après réponse</small></div> }
+            <span class="preview-meta">Le contenu historique reste inchangé. Le contenu enrichi s’ajoute à la leçon.</span>
+          </div>
+        </aside>
+      }
+      <footer class="save-bar"><span>@if (hasUnsavedChanges) { Modifications en attente d’enregistrement. } @else { Les liens et champs seront revérifiés par le serveur à l’enregistrement. }</span><button type="button" class="button primary" [disabled]="busy || loading" (click)="saveContent()">{{ busy ? 'Enregistrement…' : 'Enregistrer cette leçon' }}</button></footer>
+    }
+
+    @if (activeTab === 'exam' && !error && !examLoadError) {
+      <section class="studio-panel exam-panel" id="studio-panel-exam" aria-labelledby="studio-tab-exam" role="tabpanel" tabindex="0" (input)="markExamDirty()" (change)="markExamDirty()">
+        <div class="panel-heading"><div><span class="eyebrow">05 · CERTIFIER LES ACQUIS</span><h2>Examen final et badge</h2><p>Configuration au niveau de la formation. Les tentatives restent liées à une version immuable de l’examen.</p></div><span class="threshold-chip">Seuil initial 80 %</span></div>
+        @if (examLoading) { <div class="state-panel" role="status">Chargement de la configuration de certification…</div> }
+        @else {
+        @if (draft; as form) {
+          @if (exam) { <div class="version-status"><span class="live-mark" aria-hidden="true"></span><div><strong>Version {{ exam.version }} enregistrée</strong><span>{{ exam.passPercent }} % requis · {{ exam.questions.length }} questions</span></div></div> }
+          @else { <div class="inline-warning" role="note">Aucun examen n’est configuré. La formation ne peut pas encore délivrer de badge de maîtrise.</div> }
+          <article class="editor-card"><div class="card-heading"><span class="step-index" aria-hidden="true">◇</span><div><span class="eyebrow">RÉGLAGES DE CERTIFICATION</span><h3>Seuil et badge officiel</h3></div></div>
+            <div class="field-grid"><label>Seuil de réussite (%)<input type="number" min="50" max="100" step="1" [(ngModel)]="form.passPercent"></label><label>Clé stable du badge<input [(ngModel)]="form.badgeKey" maxlength="80" placeholder="bases-maitrise"></label><label>Nom du badge<input [(ngModel)]="form.badgeTitle" maxlength="120"></label><label>Description du badge<input [(ngModel)]="form.badgeDescription" maxlength="500"></label></div>
+          </article>
+          <div class="exam-question-heading"><div><span class="eyebrow">ÉVALUATION</span><h3>Questions de l’examen <small>{{ form.questions.length }}/50</small></h3><p>Au moins cinq questions, avec explications présentées après correction.</p></div><button type="button" class="button secondary" [disabled]="form.questions.length >= 50" (click)="addExamQuestion()">＋ Ajouter une question</button></div>
+          @if (!form.questions.length) { <div class="empty-panel"><strong>Examen non configuré</strong><p>Commencez par ajouter les questions et leurs explications pédagogiques.</p><button type="button" class="button primary" (click)="addExamQuestion()">Ajouter la première question</button></div> }
+          @for (question of form.questions; track question.id; let qi = $index) {
+            <article class="editor-card question-card"><div class="card-heading"><span class="step-index">{{ (qi + 1).toString().padStart(2, '0') }}</span><div><span class="eyebrow">QUESTION D’EXAMEN</span><h3>{{ question.question || 'Nouvelle question' }}</h3></div><button type="button" class="remove-button" (click)="removeExamQuestion(question.id)">Supprimer</button></div>
+              <label class="field-label">Énoncé<textarea [(ngModel)]="question.question" maxlength="500" rows="2"></textarea></label>
+              <div class="options-editor"><span class="eyebrow">OPTIONS · LA BONNE RÉPONSE NE SERA PAS EXPOSÉE AVANT L’EXAMEN</span>@for (option of question.options; track $index; let oi = $index) { <div class="option-line"><input type="radio" [name]="'exam-correct-' + question.id" [value]="oi" [(ngModel)]="question.correctIndex" [attr.aria-label]="'Définir option ' + (oi + 1) + ' comme réponse correcte'"><input [(ngModel)]="question.options[oi]" maxlength="300" [placeholder]="'Option ' + (oi + 1)"><button type="button" class="remove-button" [disabled]="question.options.length <= 2" (click)="removeExamOption(question, oi)">Retirer</button></div> }</div>
+              <button type="button" class="text-button" [disabled]="question.options.length >= 6" (click)="addExamOption(question)">＋ Ajouter une option</button>
+              <label class="field-label">Explication révélée après l’examen<textarea [(ngModel)]="question.explanation" maxlength="1000" rows="3"></textarea></label>
+            </article>
+          }
+          <footer class="save-bar"><span>@if (hasUnsavedChanges) { Nouvelle configuration non enregistrée. } @else { Enregistrer crée une version et préserve l’historique antérieur. }</span><button type="button" class="button primary" [disabled]="busy || examLoading" (click)="saveExam()">{{ busy ? 'Enregistrement…' : exam ? 'Enregistrer une nouvelle version' : 'Créer l’examen et son badge' }}</button></footer>
+        }
+        }
+      </section>
+    }
+  }
+</main>

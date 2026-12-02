@@ -2,6 +2,7 @@ package tn.esprit.simulateurbackend.service;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import tn.esprit.simulateurbackend.dto.*;
@@ -11,6 +12,7 @@ import tn.esprit.simulateurbackend.entity.QuizQuestion;
 import tn.esprit.simulateurbackend.repository.CourseRepository;
 import tn.esprit.simulateurbackend.repository.LessonProgressRepository;
 import tn.esprit.simulateurbackend.repository.LessonRepository;
+import tn.esprit.simulateurbackend.repository.LessonLearningContentRepository;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -31,16 +33,25 @@ public class AdminFormationService {
     private final LessonRepository lessonRepository;
 
     private final LessonProgressRepository progressRepository;
+    private final LessonLearningContentRepository learningContentRepository;
 
 
+    @Autowired
     public AdminFormationService(
             CourseRepository courseRepository,
             LessonRepository lessonRepository,
-            LessonProgressRepository progressRepository
+            LessonProgressRepository progressRepository,
+            LessonLearningContentRepository learningContentRepository
     ) {
         this.courseRepository = courseRepository;
         this.lessonRepository = lessonRepository;
         this.progressRepository = progressRepository;
+        this.learningContentRepository = learningContentRepository;
+    }
+
+    public AdminFormationService(CourseRepository courseRepository, LessonRepository lessonRepository,
+                                 LessonProgressRepository progressRepository) {
+        this(courseRepository, lessonRepository, progressRepository, null);
     }
 
 
@@ -109,6 +120,7 @@ public class AdminFormationService {
 
         if (!lessonIds.isEmpty()) {
             progressRepository.deleteByLessonIdIn(lessonIds);
+            if (learningContentRepository != null) learningContentRepository.deleteByLessonIdIn(lessonIds);
         }
 
         courseRepository.delete(course);
@@ -162,7 +174,14 @@ public class AdminFormationService {
 
         Course course = lesson.getCourse();
 
+        if (course.isPublished() && course.getLessons().size() <= 1) {
+            throw badRequest(
+                    "Retirez la publication de la formation avant de supprimer sa dernière leçon."
+            );
+        }
+
         progressRepository.deleteByLessonId(lessonId);
+        if (learningContentRepository != null) learningContentRepository.deleteByLessonIdIn(List.of(lessonId));
 
         // orphanRemoval supprime la leçon et ses questions.
         course.getLessons().remove(lesson);
@@ -182,12 +201,33 @@ public class AdminFormationService {
             AdminCourseRequest request
     ) {
 
+        if (Boolean.TRUE.equals(request.published())) {
+            validatePublishable(course);
+        }
+
         course.setTitle(request.title().trim());
         course.setDescription(request.description().trim());
         course.setLevel(request.level());
         course.setCategory(request.category().trim());
         course.setDisplayOrder(request.displayOrder());
         course.setPublished(request.published());
+    }
+
+
+    private void validatePublishable(Course course) {
+
+        boolean incomplete = course.getLessons().isEmpty()
+                || course.getLessons().stream().anyMatch(lesson ->
+                        lesson.getTitle() == null || lesson.getTitle().isBlank()
+                                || lesson.getContent() == null || lesson.getContent().isBlank()
+                );
+
+        if (incomplete) {
+            throw badRequest(
+                    "Une formation publiée doit contenir au moins une leçon complète. "
+                            + "Enregistrez-la comme brouillon pour poursuivre sa préparation."
+            );
+        }
     }
 
 

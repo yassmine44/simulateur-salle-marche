@@ -1,0 +1,98 @@
+<main class="coach-page">
+  <nav class="breadcrumbs" aria-label="Fil d’Ariane">
+    <a routerLink="/app/formation">Academy</a><span aria-hidden="true">/</span>
+    <span aria-current="page">SIX7 AI Learning Coach</span>
+  </nav>
+
+  <header class="coach-hero">
+    <div class="hero-copy">
+      <span class="eyebrow"><i aria-hidden="true"></i> SIX7 TRADING ACADEMY <b>/</b> APPRENTISSAGE GUIDÉ</span>
+      <h1>Un espace pour<br><em>mieux comprendre.</em></h1>
+      <p>Explore une notion financière, demande une explication ou entraîne-toi à raisonner sur un scénario pédagogique.</p>
+      <div class="hero-tags"><span>Coach pédagogique IA</span><span>@if (lessonId) { Leçon associée } @else { Question générale }</span><span>Session temporaire</span></div>
+    </div>
+    <div class="hero-mark" aria-hidden="true"><span class="hero-mark-core">S7</span><i></i><i></i><i></i></div>
+    <button type="button" class="new-chat" (click)="newConversation()" [disabled]="busy" aria-label="Démarrer une nouvelle conversation">
+      <span aria-hidden="true">↻</span> Nouvelle conversation
+    </button>
+  </header>
+
+  <section class="coach-layout" aria-label="Espace de conversation avec le coach">
+    <aside class="coach-context" aria-labelledby="context-title">
+      <div class="context-heading"><span class="context-icon" aria-hidden="true">S7</span><div><span class="section-eyebrow">TON ASSISTANT</span><h2 id="context-title">Learning Coach</h2></div></div>
+      <p class="context-intro">Un accompagnement pour comprendre les notions et construire ton raisonnement, étape par étape.</p>
+
+      <div class="context-status" [class.context-status-lesson]="!!lessonId">
+        <span class="status-indicator" aria-hidden="true"></span>
+        <div><strong>@if (lessonId) { Contexte de leçon demandé } @else { Mode question générale }</strong><small>@if (lessonId) { Le serveur vérifiera que la leçon est publiée et accessible. } @else { Ouvre le coach depuis une leçon pour demander son contexte. }</small></div>
+      </div>
+
+      <div class="context-facts">
+        <article class="context-fact"><span class="fact-icon" aria-hidden="true">◈</span><div><strong>Profil Academy</strong><p>Seules les compétences évaluées peuvent enrichir le contexte. Les autres restent non évaluées.</p></div></article>
+        <article class="context-fact"><span class="fact-icon" aria-hidden="true">◷</span><div><strong>Conversation éphémère</strong><p>Les échanges restent dans cette page et ne sont pas enregistrés dans ton profil.</p></div></article>
+      </div>
+
+      <div class="education-note"><strong>Cadre pédagogique</strong><p>Pas de données de marché en temps réel, d’ordre ou de conseil d’investissement personnalisé.</p></div>
+      <a class="profile-link" routerLink="/app/formation/missions/progression">Voir mon profil Academy <span aria-hidden="true">↗</span></a>
+    </aside>
+
+    <section class="chat-card" aria-label="Chat avec SIX7 AI Learning Coach">
+      <div class="chat-toolbar"><div><span class="chat-status-dot" aria-hidden="true"></span><strong>Conversation pédagogique</strong></div><span class="temporary-tag">Non sauvegardée</span></div>
+
+      @if (!messages.length) {
+        <div class="chat-welcome">
+          <span class="welcome-mark" aria-hidden="true">✦</span>
+          <span class="section-eyebrow">APPRENDRE EN RAISONNANT</span>
+          <h2>Par quoi veux-tu commencer ?</h2>
+          <p>Pose ta question avec tes mots. Le coach peut clarifier une notion, parcourir une formule ou t’aider à vérifier ta compréhension.</p>
+          <div class="suggestion-heading"><span>Quelques idées pour démarrer</span><span aria-hidden="true">↓</span></div>
+          <div class="suggestions" aria-label="Suggestions de questions">
+            @for (suggestion of suggestions; track suggestion) {
+              <button type="button" (click)="useSuggestion(suggestion)" [disabled]="busy"><span aria-hidden="true">↗</span>{{ suggestion }}</button>
+            }
+          </div>
+        </div>
+      } @else {
+        <div #conversationScroller class="conversation" role="log" aria-label="Historique de la conversation" aria-live="polite" aria-relevant="additions text" (scroll)="onConversationScroll($event)">
+          @for (message of messages; track message.id) {
+            <article class="chat-message" [class.user-message]="message.role === 'user'" [class.assistant-message]="message.role === 'assistant'">
+              <div class="message-avatar" [class.user-avatar]="message.role === 'user'" aria-hidden="true">{{ message.role === 'user' ? 'T' : 'S7' }}</div>
+              <div class="message-body">
+                <div class="message-topline"><span class="message-role">{{ message.role === 'user' ? 'Toi' : 'SIX7 Learning Coach' }}</span>@if (message.role === 'assistant') { <span class="answer-label">Réponse pédagogique</span> }</div>
+                @if (message.lessonTitle) { <small class="source-label">Contexte vérifié : {{ message.lessonTitle }}</small> }
+                @if (message.competencyContextUsed) { <small class="source-label">Contexte adapté aux compétences Academy évaluées.</small> }
+                @if (message.blocks; as blocks) {
+                  <div class="formatted-answer">
+                    @for (block of blocks; track $index) {
+                      @switch (block.kind) {
+                        @case ('heading') {
+                          @if (block.level === 2) { <h2>@for (part of block.parts; track $index) { @if (part.kind === 'bold') { <strong>{{ part.text }}</strong> } @else if (part.kind === 'code') { <code>{{ part.text }}</code> } @else { {{ part.text }} } }</h2> }
+                          @else { <h3>@for (part of block.parts; track $index) { @if (part.kind === 'bold') { <strong>{{ part.text }}</strong> } @else if (part.kind === 'code') { <code>{{ part.text }}</code> } @else { {{ part.text }} } }</h3> }
+                        }
+                        @case ('paragraph') { <p>@for (part of block.parts; track $index) { @if (part.kind === 'bold') { <strong>{{ part.text }}</strong> } @else if (part.kind === 'code') { <code>{{ part.text }}</code> } @else { {{ part.text }} } }</p> }
+                        @case ('unordered-list') { <ul>@for (item of block.items; track $index) { <li>@for (part of item; track $index) { @if (part.kind === 'bold') { <strong>{{ part.text }}</strong> } @else if (part.kind === 'code') { <code>{{ part.text }}</code> } @else { {{ part.text }} } }</li> }</ul> }
+                        @case ('ordered-list') { <ol>@for (item of block.items; track $index) { <li>@for (part of item; track $index) { @if (part.kind === 'bold') { <strong>{{ part.text }}</strong> } @else if (part.kind === 'code') { <code>{{ part.text }}</code> } @else { {{ part.text }} } }</li> }</ol> }
+                        @case ('code-block') { <pre><code [attr.data-language]="block.language || null">{{ block.text }}</code></pre> }
+                      }
+                    }
+                  </div>
+                } @else { <p class="plain-message">{{ message.content }}</p> }
+                @if (message.disclaimer) { <small class="message-disclaimer">{{ message.disclaimer }}</small> }
+              </div>
+            </article>
+          }
+          @if (busy) { <div class="typing" role="status"><span class="spinner" aria-hidden="true"></span><span>Le coach prépare une explication…</span></div> }
+        </div>
+      }
+
+      @if (error) { <div class="chat-error" role="alert"><span class="error-mark" aria-hidden="true">!</span><p>{{ error }}</p><button type="button" (click)="send()" [disabled]="busy || !question.trim()">Réessayer</button></div> }
+
+      <form class="composer" (ngSubmit)="send()">
+        <label for="coach-question"><span>Ta question</span><small>{{ question.length }}/1000 caractères</small></label>
+        <textarea id="coach-question" name="question" [(ngModel)]="question" maxlength="1000" rows="3" [disabled]="busy" placeholder="Ex. Pourquoi le risque par action dépend-il de la distance au stop ?" aria-describedby="coach-disclaimer"></textarea>
+        <div class="composer-footer"><p id="coach-disclaimer">Réponse IA à visée éducative. Évite de saisir des informations personnelles.</p><button type="submit" [disabled]="busy || !question.trim()"><span>{{ busy ? 'Envoi en cours…' : 'Envoyer ma question' }}</span><i aria-hidden="true">→</i></button></div>
+      </form>
+      <p class="session-note">Les échanges peuvent être transmis au fournisseur IA configuré afin de générer les réponses.</p>
+    </section>
+  </section>
+</main>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" fill="none">
+ <defs><linearGradient id="b" x1="27" y1="4" x2="689" y2="359" gradientUnits="userSpaceOnUse"><stop stop-color="#0B283D"/><stop offset="1" stop-color="#075C5D"/></linearGradient><linearGradient id="c" x1="157" y1="277" x2="584" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#52E1C5"/><stop offset="1" stop-color="#8AC7FF"/></linearGradient><pattern id="p" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#B9F8E9" fill-opacity=".21"/></pattern></defs>
+ <rect width="720" height="360" rx="28" fill="url(#b)"/><circle cx="568" cy="85" r="156" fill="#4EE6D1" fill-opacity=".1"/><rect x="50" y="42" width="620" height="276" rx="20" fill="url(#p)"/>
+ <path d="M94 103h169" stroke="#D7F9F0" stroke-opacity=".43" stroke-width="7" stroke-linecap="round"/>
+ <g><rect x="82" y="143" width="161" height="126" rx="17" fill="#0C3547" stroke="#75E7D0" stroke-opacity=".42"/><path d="M103 170h72" stroke="#CFF6E9" stroke-opacity=".58" stroke-width="6" stroke-linecap="round"/><path d="M104 239h24m10-29h24m10-20h24m10-27h24" stroke="#68E1C9" stroke-width="8" stroke-linecap="round"/><path d="M104 251h113" stroke="#A9E4DC" stroke-opacity=".23" stroke-width="2"/></g>
+ <path d="M243 207h50" stroke="#8CEEDC" stroke-opacity=".58" stroke-width="2" stroke-dasharray="5 7"/><circle cx="293" cy="207" r="5" fill="#8CEEDC"/>
+ <g><circle cx="420" cy="200" r="105" fill="#0A3447" fill-opacity=".8" stroke="#7CE8D7" stroke-opacity=".44" stroke-width="2"/><circle cx="420" cy="200" r="76" stroke="#7CE8D7" stroke-opacity=".28" stroke-width="2" stroke-dasharray="4 8"/><path d="M420 108v-14m0 198v-14m92-78h14m-198 0h14m143-65 10-10m-150 150 10-10m130 0 10 10m-150-150 10 10" stroke="#8DEBD7" stroke-opacity=".5" stroke-width="2"/>
+ <path d="M420 136v64l53 28" stroke="#D1FFF2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="420" cy="200" r="8" fill="#6DE7D0"/></g>
+ <path d="m527 247 37-28 30 10 38-54" stroke="url(#c)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="632" cy="175" r="7" fill="#D9FFF5"/>
+</svg>

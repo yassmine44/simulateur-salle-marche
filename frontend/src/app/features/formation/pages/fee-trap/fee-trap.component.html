@@ -1,0 +1,49 @@
+<main class="mission-page">
+  <nav class="mission-crumbs" aria-label="Fil d’Ariane"><a routerLink="/app/formation">Academy</a><span>/</span><a routerLink="/app/formation/missions">Mission Center</a><span>/</span><span aria-current="page">Le piège des frais</span></nav>
+  <header class="mission-hero"><div><span class="eyebrow">MISSION 02 <i>·</i> PROFIT &amp; LOSS</span><h1>Le piège <em>des frais.</em></h1><p>Trois transactions fictives affichent un mouvement favorable. Calcule ce qu’il reste réellement après les coûts d’entrée et de sortie.</p><div class="hero-tags"><span>SIMULATION PÉDAGOGIQUE</span><span>ÉVALUATION SERVEUR</span></div></div><aside class="mission-target"><span>OBJECTIF</span><strong>Comparer le net.</strong><p>Le gain brut ne raconte pas toute l’histoire.</p></aside></header>
+
+  <section class="mission-steps" aria-label="Étapes de la mission"><div class="step active"><b>01</b><span>Analyser</span></div><i>→</i><div class="step active"><b>02</b><span>Calculer</span></div><i>→</i><div class="step"><b>03</b><span>Débriefer</span></div></section>
+  <section class="task-intro"><div><span class="section-eyebrow">TA MISSION</span><h2>Quelle transaction laisse le meilleur résultat net ?</h2><p>Les montants sont exprimés en dollars simulés. Les frais sont fixes par transaction et déjà indiqués.</p></div><div class="formula-chip">Net = (vente − achat) × quantité − frais totaux</div></section>
+
+  <section class="transaction-grid" aria-label="Transactions pédagogiques">
+    @for (item of previews; track item.transaction.id) {
+      <article class="transaction-card" [class.gross-trap]="item.calculation.valid && item.calculation.grossProfitLoss > 0 && item.calculation.netProfitLoss < 0">
+        <div class="transaction-top"><span class="transaction-tag">{{ item.transaction.label }}</span><span class="simulated-label">SIMULÉ</span></div>
+        <p class="transaction-context">{{ item.transaction.context }}</p>
+        <dl class="transaction-facts"><div><dt>Prix d’achat</dt><dd>${{ item.transaction.buyPrice | number:'1.2-2' }}</dd></div><div><dt>Prix de vente</dt><dd>${{ item.transaction.sellPrice | number:'1.2-2' }}</dd></div><div><dt>Quantité</dt><dd>{{ item.transaction.quantity }}</dd></div><div><dt>Frais achat + vente</dt><dd>${{ item.transaction.buyFee + item.transaction.sellFee | number:'1.2-2' }}</dd></div><div><dt>Résultat brut</dt><dd [class.positive]="item.calculation.grossProfitLoss > 0">{{ item.calculation.grossProfitLoss > 0 ? '+' : '' }}${{ item.calculation.grossProfitLoss | number:'1.2-2' }}</dd></div></dl>
+        <label class="net-answer">Ton résultat net <span class="answer-control"><span>$</span><input type="number" step="0.01" [(ngModel)]="netAnswers[item.transaction.id]" (ngModelChange)="clearResult()" [attr.aria-label]="'Résultat net de ' + item.transaction.label" placeholder="0.00"></span></label>
+        <label class="best-choice"><input type="radio" name="best-transaction" [value]="item.transaction.id" [(ngModel)]="selectedTransactionId" (ngModelChange)="clearResult()"><span>Je choisis cette transaction comme la plus rentable en net</span></label>
+      </article>
+    }
+  </section>
+
+  <section class="reasoning-card"><span class="section-eyebrow">JUSTIFIE TON CHOIX</span><h2>Quel rôle jouent les frais dans ta comparaison ?</h2><label class="sr-only" for="fee-justification">Ta justification</label><textarea id="fee-justification" rows="3" maxlength="350" [(ngModel)]="justification" (ngModelChange)="clearResult()" placeholder="Explique pourquoi ton choix reste le plus rentable après les frais…"></textarea><small>Au moins 12 caractères. Le texte n’est pas noté automatiquement.</small></section>
+
+  <div class="launch-row"><button type="button" class="primary-button" [disabled]="!canLaunch || saving" (click)="runMission()">Analyser les transactions <span aria-hidden="true">→</span></button><span>Les réponses restent dans cette session.</span></div>
+
+  @if (result; as debrief) {
+    @if (savedAttempt) { <p class="official-feedback" role="status" aria-live="polite">{{ officialFeedback }} · {{ savedAttempt.scorePercent }} % officiel, version {{ savedAttempt.scenarioVersion }}.</p> }
+    @else if (saving) { <p class="official-feedback" role="status" aria-live="polite">Simulation terminée. Enregistrement de l’évaluation officielle en cours…</p> }
+    @else if (saveError) { <p class="official-feedback official-error" role="alert">{{ saveError }} L’issue officielle n’est pas confirmée et aucune récompense n’est annoncée.</p> }
+    @if (savedAttempt) { <div class="criteria-list" aria-label="Critères officiels et explications">@for (criterion of savedAttempt.criteria; track criterion.id) { <article class="criterion" [class.pass]="criterion.passed" [class.fail]="criterion.applicable && !criterion.passed"><span>{{ criterion.passed ? '✓' : '!' }}</span><div><strong>{{ criterion.label }}</strong><p>{{ criterion.explanation }}</p></div></article> }</div> }
+    @if (savedAttempt) { <section class="criteria-list" aria-label="Évaluation officielle"><h2>Évaluation officielle du serveur</h2>@for (criterion of savedAttempt.criteria; track criterion.id) { <article class="criterion" [class.pass]="criterion.passed" [class.fail]="criterion.applicable && !criterion.passed"><span>{{ criterion.passed ? '✓' : '!' }}</span><div><strong>{{ criterion.label }}</strong><p>{{ criterion.explanation }}</p></div></article> }</section> }
+    <section class="debrief" aria-live="polite" aria-labelledby="debrief-title">
+      <header class="debrief-heading"><div><span class="section-eyebrow">03 · DÉBRIEF PÉDAGOGIQUE</span><h2 id="debrief-title">{{ debrief.completed ? 'Comparaison maîtrisée' : 'Regarde où le calcul diverge' }}</h2><p>Les valeurs attendues sont calculées avec la même formule P&amp;L que l’Academy Lab.</p></div><div class="score-pill" [class.complete]="debrief.completed">{{ debrief.passedCriteria }} / {{ debrief.criteria.length }}<small>critères</small></div></header>
+      <div class="answer-review">
+        @for (line of debrief.lines; track line.transaction.id) {
+          <article class="answer-row" [class.correct]="line.answerCorrect" [class.incorrect]="!line.answerCorrect">
+            <div class="answer-row-title"><span class="answer-icon">{{ line.answerCorrect ? '✓' : '!' }}</span><strong>{{ line.transaction.label }}</strong><span class="answer-status">{{ line.answerCorrect ? 'Correct' : 'À revoir' }}</span></div>
+            <div class="answer-values"><span>Brut <b>{{ line.calculation.grossProfitLoss > 0 ? '+' : '' }}${{ line.calculation.grossProfitLoss | number:'1.2-2' }}</b></span><span>Frais <b>−${{ line.calculation.totalFees | number:'1.2-2' }}</b></span><span>Net attendu <b>{{ line.calculation.netProfitLoss > 0 ? '+' : '' }}${{ line.calculation.netProfitLoss | number:'1.2-2' }}</b></span><span>Rendement net <b>{{ line.calculation.netReturnPercent | number:'1.2-2' }} %</b></span></div>
+            @if (!line.answerCorrect) { <p class="correction-hint">Recalcule : résultat brut moins frais d’achat et frais de vente. Ta réponse : {{ line.submittedNet === null ? 'non renseignée' : '$' + (line.submittedNet | number:'1.2-2') }}.</p> }
+          </article>
+        }
+      </div>
+      <div class="criteria-list">@for (criterion of debrief.criteria; track criterion.id) { <article class="criterion" [class.pass]="criterion.passed" [class.fail]="!criterion.passed"><span>{{ criterion.passed ? '✓' : '!' }}</span><div><strong>{{ criterion.label }}</strong><p>{{ criterion.explanation }}</p></div></article> }</div>
+      <aside class="learning-callout"><strong>À retenir</strong><p>Transaction A : le résultat brut est positif, mais les frais dépassent ce gain et rendent le résultat net négatif. Pour comparer des opérations, intègre les coûts et rapporte le net au capital engagé.</p><small>Formule du rendement : résultat net ÷ (montant investi + frais d’achat) × 100.</small></aside>
+      <div class="debrief-actions"><button type="button" class="secondary-button" (click)="restart()">↺ Recommencer</button><a routerLink="/app/formation/missions">Retour au Mission Center →</a></div>
+    </section>
+  }
+  <p class="mission-disclaimer">Transactions fictives destinées à l’apprentissage. Elles ne représentent pas des cours de marché et aucun ordre n’est envoyé.</p>
+  @if (savedAttempt) { <p><a routerLink="/app/formation/missions/progression">Voir mon profil Academy actualisé →</a></p> }
+</main>
+@if (celebration; as achievement) { <app-achievement-dialog [celebration]="achievement" (dismissed)="closeCelebration()" /> }

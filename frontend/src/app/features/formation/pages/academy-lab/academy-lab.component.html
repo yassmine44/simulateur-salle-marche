@@ -1,0 +1,118 @@
+<main class="lab-page">
+  <a class="back-link" routerLink="/app/formation">← Retour à l’Academy</a>
+
+  <header class="lab-hero">
+    <div class="hero-copy">
+      <span class="eyebrow">SIX7 TRADING ACADEMY <span aria-hidden="true">/</span> PRATIQUE</span>
+      <h1>Academy <span>Lab</span></h1>
+      <p>Expérimente des décisions financières, observe leurs effets et comprends les mécanismes derrière les chiffres.</p>
+      <div class="learning-sequence" aria-label="Méthode pédagogique"><span>Learn</span><i>→</i><span>Experiment</span><i>→</i><span>Understand</span><i>→</i><span>Improve</span></div>
+    </div>
+    <aside class="simulation-note"><span class="simulation-icon" aria-hidden="true">∿</span><strong>Environnement pédagogique</strong><p>Les exemples et trajectoires sont simulés. Aucun résultat n’est enregistré ni connecté aux marchés.</p></aside>
+  </header>
+
+  <nav class="workshop-tabs" role="tablist" aria-label="Choisir un atelier" (keydown)="onTabKeydown($event)">
+    <button type="button" role="tab" id="tab-sizing" [attr.tabindex]="activeWorkshop === 'sizing' ? 0 : -1" [attr.aria-selected]="activeWorkshop === 'sizing'" aria-controls="panel-sizing" [class.active]="activeWorkshop === 'sizing'" (click)="selectWorkshop('sizing')"><span>01</span> Position sizing</button>
+    <button type="button" role="tab" id="tab-pnl" [attr.tabindex]="activeWorkshop === 'pnl' ? 0 : -1" [attr.aria-selected]="activeWorkshop === 'pnl'" aria-controls="panel-pnl" [class.active]="activeWorkshop === 'pnl'" (click)="selectWorkshop('pnl')"><span>02</span> Profit &amp; Loss</button>
+    <button type="button" role="tab" id="tab-drawdown" [attr.tabindex]="activeWorkshop === 'drawdown' ? 0 : -1" [attr.aria-selected]="activeWorkshop === 'drawdown'" aria-controls="panel-drawdown" [class.active]="activeWorkshop === 'drawdown'" (click)="selectWorkshop('drawdown')"><span>03</span> Drawdown explorer</button>
+  </nav>
+
+  @if (activeWorkshop === 'sizing') {
+    <section class="workshop-panel" role="tabpanel" id="panel-sizing" aria-labelledby="tab-sizing">
+      <header class="workshop-heading"><div><span class="section-eyebrow">ATELIER 01 · GESTION DU RISQUE</span><h2>Dimensionner une position</h2><p>Définis la perte maximale acceptable avant de calculer la quantité d’actions.</p></div><span class="simulated-tag">Exemple simulé</span></header>
+      <div class="workshop-layout">
+        <section class="input-card" aria-label="Paramètres de la position">
+          <h3>Paramètres</h3>
+          <label>Capital disponible <span class="input-wrap"><input type="number" min="0.01" step="100" [(ngModel)]="capital" aria-label="Capital disponible en unités monétaires"><small>unités</small></span></label>
+          <label>Risque maximal par opération <span class="input-wrap"><input type="number" min="0.01" max="100" step="0.1" [(ngModel)]="riskPercent" aria-label="Risque maximal en pourcentage"><small>%</small></span></label>
+          <label>Prix d’entrée <span class="input-wrap"><input type="number" min="0.01" step="0.01" [(ngModel)]="entryPrice" aria-label="Prix d’entrée"><small>unités</small></span></label>
+          <label>Prix du stop-loss <span class="input-wrap"><input type="number" min="0.01" step="0.01" [(ngModel)]="stopPrice" aria-label="Prix du stop-loss"><small>unités</small></span></label>
+        </section>
+        <section class="result-card" aria-live="polite">
+          <h3>Résultat du calcul</h3>
+          @if (sizing.valid) {
+            <div class="metric-grid">
+              <div class="metric"><span>Budget de risque</span><strong>{{ sizing.riskBudget | number:'1.2-2' }}</strong><small>unités monétaires</small></div>
+              <div class="metric"><span>Risque par action</span><strong>{{ sizing.riskPerShare | number:'1.2-2' }}</strong><small>unités par action</small></div>
+              <div class="metric featured"><span>Quantité maximale</span><strong>{{ sizing.quantity }}</strong><small>actions entières</small></div>
+              <div class="metric"><span>Capital nécessaire</span><strong>{{ sizing.requiredCapital | number:'1.2-2' }}</strong><small>unités monétaires</small></div>
+              <div class="metric"><span>Perte théorique au stop</span><strong>{{ sizing.theoreticalLoss | number:'1.2-2' }}</strong><small>hors frais et slippage</small></div>
+            </div>
+            <div class="price-visual" aria-label="Schéma pédagogique des niveaux de prix">
+              <div class="price-line"><span class="risk-band" [style.width.%]="riskVisualWidth"></span><span class="price-marker stop-marker"></span><span class="price-marker entry-marker"></span></div>
+              <div class="price-labels"><span><b>Stop-loss</b>{{ stopPrice | number:'1.2-2' }}</span><span class="risk-label">Risque / action<br>{{ sizing.riskPerShare | number:'1.2-2' }}</span><span class="right"><b>Entrée</b>{{ entryPrice | number:'1.2-2' }}</span></div>
+            </div>
+            <p class="formula-note"><strong>Formule</strong> Budget = capital × risque %. Quantité = partie entière de min(budget ÷ risque par action, capital ÷ prix d’entrée).</p>
+            <p class="risk-disclaimer">Un stop ne garantit pas le prix d’exécution : slippage, gaps et frais peuvent augmenter la perte réelle.</p>
+          } @else { <p class="validation-message" role="alert">{{ sizing.error }}</p> }
+        </section>
+      </div>
+      <section class="understand-card"><span class="section-eyebrow">COMPRENDRE LE RÉSULTAT</span><h3>Pourquoi deux limites ?</h3><p>Le budget de risque encadre la perte théorique au stop. Le capital disponible limite, lui, le montant nécessaire pour acheter les actions. La quantité retenue respecte les deux contraintes.</p></section>
+      <section class="challenge-card"><div><span class="section-eyebrow">À TOI DE JOUER</span><h3>Le budget de risque peut-il autoriser une quantité supérieure au capital finançable ?</h3></div><div class="challenge-options">@for (option of challengeOptions; track option.value) { <button type="button" [class.chosen]="challengeAnswer === option.value" (click)="answerChallenge(option.value)">{{ option.label }}</button> }</div>@if (challengeFeedback) { <p class="challenge-feedback" [class.correct]="challengeCorrect" role="status">{{ challengeFeedback }}</p> }</section>
+      <button type="button" class="reset-button" (click)="resetWorkshop()">↺ Recommencer l’atelier</button>
+    </section>
+  }
+
+  @if (activeWorkshop === 'pnl') {
+    <section class="workshop-panel" role="tabpanel" id="panel-pnl" aria-labelledby="tab-pnl">
+      <header class="workshop-heading"><div><span class="section-eyebrow">ATELIER 02 · PERFORMANCE D’UNE POSITION</span><h2>Simuler un profit ou une perte</h2><p>Compare le résultat brut aux frais réellement saisis pour comprendre le résultat net.</p></div><span class="simulated-tag">Exemple simulé</span></header>
+      <div class="workshop-layout">
+        <section class="input-card" aria-label="Paramètres de la position simulée">
+          <h3>Paramètres</h3>
+          <label>Prix d’achat <span class="input-wrap"><input type="number" min="0.01" step="0.01" [(ngModel)]="buyPrice"><small>unités</small></span></label>
+          <label>Prix de vente <span class="input-wrap"><input type="number" min="0.01" step="0.01" [(ngModel)]="sellPrice"><small>unités</small></span></label>
+          <label>Quantité <span class="input-wrap"><input type="number" min="0.01" step="1" [(ngModel)]="quantity"><small>actions</small></span></label>
+          <label>Frais d’achat <span class="input-wrap"><input type="number" min="0" step="0.01" [(ngModel)]="buyFee"><small>unités</small></span></label>
+          <label>Frais de vente <span class="input-wrap"><input type="number" min="0" step="0.01" [(ngModel)]="sellFee"><small>unités</small></span></label>
+        </section>
+        <section class="result-card" aria-live="polite">
+          <h3>Résultat de la position</h3>
+          @if (pnl.valid) {
+            <div class="metric-grid">
+              <div class="metric"><span>Montant investi</span><strong>{{ pnl.invested | number:'1.2-2' }}</strong><small>unités monétaires</small></div>
+              <div class="metric"><span>Résultat brut</span><strong>{{ pnl.grossProfitLoss | number:'1.2-2' }}</strong><small>avant frais</small></div>
+              <div class="metric"><span>Total des frais</span><strong>{{ pnl.totalFees | number:'1.2-2' }}</strong><small>achat + vente</small></div>
+              <div class="metric featured" [class.negative]="pnl.netProfitLoss < 0"><span>Résultat net</span><strong>{{ pnl.netProfitLoss | number:'1.2-2' }}</strong><small>unités monétaires</small></div>
+              <div class="metric"><span>Rendement net</span><strong>{{ pnl.netReturnPercent | number:'1.2-2' }} %</strong><small>sur montant engagé</small></div>
+            </div>
+            <div class="pnl-visual" [class.loss]="pnl.netProfitLoss < 0" [class.neutral]="pnl.netProfitLoss === 0" aria-label="Visualisation du résultat net"><span class="zero-axis"></span><span class="pnl-bar" [style.width.%]="pnlVisualWidth" [class.gain]="pnl.netProfitLoss > 0" [class.loss]="pnl.netProfitLoss < 0"></span><div class="pnl-labels"><span>Perte</span><strong>{{ pnl.netProfitLoss > 0 ? 'Gain net' : pnl.netProfitLoss < 0 ? 'Perte nette' : 'Résultat neutre' }}</strong><span>Gain</span></div></div>
+            <p class="formula-note"><strong>Formules</strong> Brut = (vente − achat) × quantité. Net = brut − frais d’achat − frais de vente. Rendement net = net ÷ (montant investi + frais d’achat) × 100.</p>
+          } @else { <p class="validation-message" role="alert">{{ pnl.error }}</p> }
+        </section>
+      </div>
+      <section class="understand-card"><span class="section-eyebrow">COMPRENDRE LE RÉSULTAT</span><h3>Le prix de vente ne suffit pas</h3><p>Une position peut afficher un gain brut mais un résultat net plus faible après frais. Le rendement net rapporte ce résultat au capital engagé, frais d’achat compris.</p></section>
+      <section class="challenge-card"><div><span class="section-eyebrow">À TOI DE JOUER</span><h3>Le résultat brut tient-il compte des frais de transaction ?</h3></div><div class="challenge-options">@for (option of challengeOptions; track option.value) { <button type="button" [class.chosen]="challengeAnswer === option.value" (click)="answerChallenge(option.value)">{{ option.label }}</button> }</div>@if (challengeFeedback) { <p class="challenge-feedback" [class.correct]="challengeCorrect" role="status">{{ challengeFeedback }}</p> }</section>
+      <button type="button" class="reset-button" (click)="resetWorkshop()">↺ Recommencer l’atelier</button>
+    </section>
+  }
+
+  @if (activeWorkshop === 'drawdown') {
+    <section class="workshop-panel" role="tabpanel" id="panel-drawdown" aria-labelledby="tab-drawdown">
+      <header class="workshop-heading"><div><span class="section-eyebrow">ATELIER 03 · RISQUE DE PORTEFEUILLE</span><h2>Explorer le drawdown</h2><p>Compare des trajectoires simulées : un rendement final proche peut cacher des replis très différents.</p></div><span class="simulated-tag">Données pédagogiques simulées</span></header>
+      <section class="trajectory-picker" aria-label="Choisir une trajectoire">
+        @for (trajectory of trajectories; track trajectory.id) { <button type="button" [class.active]="selectedTrajectoryId === trajectory.id" [attr.aria-pressed]="selectedTrajectoryId === trajectory.id" (click)="selectedTrajectoryId = trajectory.id; clearChallenge()"><strong>{{ trajectory.label }}</strong><span>{{ trajectory.description }}</span></button> }
+      </section>
+      <section class="drawdown-card" aria-label="Graphique comparatif des trajectoires">
+        <div class="chart-legend">@for (path of chartPaths; track path.id) { <span><i [style.background]="path.color"></i>{{ path.label }}</span> }</div>
+        <svg viewBox="0 0 640 320" role="img" [attr.aria-label]="'Trajectoires de portefeuille simulées et drawdown de ' + selectedTrajectory.label">
+          <g class="chart-grid"><line x1="44" y1="24" x2="596" y2="24"/><line x1="44" y1="98" x2="596" y2="98"/><line x1="44" y1="172" x2="596" y2="172"/><line x1="44" y1="226" x2="596" y2="226"/></g>
+          <text x="4" y="30">Valeur</text><text x="4" y="240">DD %</text>
+          @for (path of chartPaths; track path.id) { <path class="value-line" [class.selected-line]="path.id === selectedTrajectoryId" [attr.d]="path.path" [attr.stroke]="path.color"/> }
+          <path class="drawdown-area" [attr.d]="drawdownAreaPath"/>
+          <text x="44" y="317">Observation 1</text><text x="526" y="317">Observation 8</text>
+        </svg>
+        <p class="chart-caption">Haut : valeur du portefeuille. Bas : baisse depuis le plus haut historique de la trajectoire sélectionnée. Chaque point est une observation pédagogique, sans date de marché.</p>
+      </section>
+      @if (drawdown.valid) {
+        <div class="metric-grid drawdown-metrics" aria-live="polite">
+          <div class="metric"><span>Performance totale</span><strong [class.negative-text]="drawdown.totalPerformancePercent < 0">{{ drawdown.totalPerformancePercent | number:'1.2-2' }} %</strong><small>début à fin</small></div>
+          <div class="metric"><span>Plus haut observé</span><strong>{{ drawdown.peakValue | number:'1.2-2' }}</strong><small>unités monétaires simulées</small></div>
+          <div class="metric featured negative"><span>Maximum drawdown</span><strong>{{ drawdown.maximumDrawdownPercent | number:'1.2-2' }} %</strong><small>du sommet au creux</small></div>
+        </div>
+      } @else { <p class="validation-message" role="alert">{{ drawdown.error }}</p> }
+      <section class="understand-card"><span class="section-eyebrow">COMPRENDRE LE RÉSULTAT</span><h3>Rendement, volatilité, drawdown</h3><p>Le rendement compare deux valeurs entre le début et la fin. La volatilité décrit l’ampleur des variations. Le drawdown mesure la baisse depuis un sommet antérieur jusqu’à un creux : il renseigne sur le chemin parcouru, même si la valeur remonte ensuite.</p></section>
+      <section class="challenge-card"><div><span class="section-eyebrow">À TOI DE JOUER</span><h3>Le maximum drawdown mesure…</h3></div><div class="challenge-options">@for (option of challengeOptions; track option.value) { <button type="button" [class.chosen]="challengeAnswer === option.value" (click)="answerChallenge(option.value)">{{ option.label }}</button> }</div>@if (challengeFeedback) { <p class="challenge-feedback" [class.correct]="challengeCorrect" role="status">{{ challengeFeedback }}</p> }</section>
+      <button type="button" class="reset-button" (click)="resetWorkshop()">↺ Recommencer l’atelier</button>
+    </section>
+  }
+</main>

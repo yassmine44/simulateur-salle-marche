@@ -1,0 +1,90 @@
+[
+  {
+    "courseTitle": "Les bases du trading",
+    "lessonTitle": "Qu'est-ce qu'un marché financier ?",
+    "objectives": "## Objectifs d’apprentissage\n- Distinguer actif financier, marché et prix.\n- Expliquer pourquoi une transaction implique une contrepartie et des risques.",
+    "practice": "## Application pratique\nChoisis un actif fictif et note quels facteurs pourraient modifier l’offre ou la demande; sépare les faits observables des hypothèses.",
+    "commonErrors": "## Erreurs fréquentes\n- Croire que le prix est fixé uniquement par une entreprise ou une plateforme.\n- Confondre trader et parier sur une hausse sans plan.",
+    "summary": "## Synthèse\nUn marché met en relation des acheteurs et des vendeurs. Le prix reflète leurs offres et demandes dans un contexte donné; il reste incertain."
+  },
+  {
+    "courseTitle": "Les bases du trading",
+    "lessonTitle": "Le carnet d'ordres : bid, ask et spread",
+    "objectives": "## Objectifs d’apprentissage\n- Distinguer bid et ask du point de vue de l’acheteur et du vendeur.\n- Calculer un spread simple et expliquer le slippage.",
+    "practice": "## Application pratique\nAvec un bid de 99,95 et un ask de 100,05, calcule le spread, puis indique quel prix un acheteur immédiat rencontre dans cet exemple.",
+    "commonErrors": "## Erreurs fréquentes\n- Inverser les côtés acheteur et vendeur.\n- Traiter le dernier prix échangé comme un prix garanti pour un ordre futur.",
+    "summary": "## Synthèse\nLe bid est le meilleur prix acheteur, l’ask le meilleur prix vendeur; leur écart est le spread. La profondeur et la liquidité influencent le prix d’exécution."
+  },
+  {
+    "courseTitle": "Les bases du trading",
+    "lessonTitle": "Les types d'ordres",
+    "objectives": "## Objectifs d’apprentissage\n- Comparer ordre au marché et ordre limite.\n- Comprendre qu’un ordre de protection ne garantit pas toujours le prix d’exécution.",
+    "practice": "## Application pratique\nPour chaque scénario fictif, écris si tu privilégies la rapidité d’exécution ou la maîtrise du prix, puis nomme l’incertitude restante.",
+    "commonErrors": "## Erreurs fréquentes\n- Croire qu’un ordre limite est nécessairement exécuté.\n- Présumer qu’un stop-loss garantit le prix prévu lors d’un gap ou d’une faible liquidité.",
+    "summary": "## Synthèse\nChaque type d’ordre échange des contraintes différentes entre prix, délai et exécution. Les règles exactes dépendent aussi du marché et du courtier."
+  },
+  {
+    "courseTitle": "Gérer son risque",
+    "lessonTitle": "Pourquoi le risque passe avant le gain",
+    "objectives": "## Objectifs d’apprentissage\n- Relier profondeur d’une perte et rendement nécessaire pour revenir au point de départ.\n- Expliquer pourquoi la préservation du capital limite les pertes cumulées.",
+    "practice": "## Application pratique\nSur un capital pédagogique de 100 unités, calcule la valeur après une perte de 20 %, puis le gain en pourcentage nécessaire pour revenir à 100.",
+    "commonErrors": "## Erreurs fréquentes\n- Supposer qu’une perte de 20 % se compense avec un gain de 20 %.\n- Présenter la préservation du capital comme une garantie contre toute perte.",
+    "summary": "## Synthèse\nUne perte réduit la base sur laquelle les gains futurs s’appliquent. La gestion du risque vise à limiter l’exposition, pas à supprimer l’incertitude."
+  },
+  {
+    "courseTitle": "Gérer son risque",
+    "lessonTitle": "Stop-loss, take-profit et ratio risque/rendement",
+    "objectives": "## Objectifs d’apprentissage\n- Calculer un risque et un gain visé par unité.\n- Interpréter un ratio sans le confondre avec la probabilité de réussite.",
+    "practice": "## Application pratique\nAvec une entrée à 100, un stop pédagogique à 95 et un objectif à 110, calcule perte potentielle par unité, gain visé et ratio, avant frais et sans garantie d’exécution.",
+    "commonErrors": "## Erreurs fréquentes\n- Confondre un ratio de 2:1 avec deux chances de gagner.\n- Ignorer les gaps, le slippage, les frais et le risque d’exécution.",
+    "summary": "## Synthèse\nLe ratio compare un gain visé à une perte définie selon des hypothèses. Il ne prédit ni le taux de réussite ni le résultat net réel."
+  },
+  {
+    "courseTitle": "Gérer son risque",
+    "lessonTitle": "Dimensionner sa position et diversifier",
+    "objectives": "## Objectifs d’apprentissage\n- Calculer une quantité à partir d’un budget de risque et d’une distance au stop.\n- Distinguer diversification et suppression du risque.",
+    "practice": "## Application pratique\nUtilise un capital pédagogique de 10 000 €, un budget de 1 % et un risque de 5 € par unité; calcule la quantité maximale avant de contrôler le capital mobilisé.",
+    "commonErrors": "## Erreurs fréquentes\n- Calculer la quantité uniquement avec le budget sans vérifier le capital nécessaire.\n- Penser que plusieurs actifs éliminent les pertes lorsqu’ils sont fortement liés.",
+    "summary": "## Synthèse\nLa quantité dépend du budget de risque et du risque unitaire. La diversification répartit certaines expositions mais ne garantit pas un portefeuille sans perte."
+  },
+  {
+    "courseTitle": "Analyse technique",
+    "lessonTitle": "Lire un graphique en chandeliers",
+    "objectives": "## Objectifs d’apprentissage\n- Identifier ouverture, plus haut, plus bas et clôture.\n- Lire un chandelier dans le contexte de la période choisie.",
+    "practice": "## Application pratique\nSur une série fictive, relève les quatre valeurs OHLC et décris ce que la bougie montre sans en déduire seule la prochaine variation.",
+    "commonErrors": "## Erreurs fréquentes\n- Oublier que la couleur dépend de la clôture par rapport à l’ouverture.\n- Interpréter un chandelier isolé comme une prédiction certaine.",
+    "summary": "## Synthèse\nUn chandelier résume quatre prix sur une période. Il décrit une observation; son interprétation dépend du contexte et ne garantit pas la suite."
+  },
+  {
+    "courseTitle": "Analyse technique",
+    "lessonTitle": "Supports, résistances et tendances",
+    "objectives": "## Objectifs d’apprentissage\n- Décrire une tendance, un range, un support et une résistance comme des repères d’analyse.\n- Reconnaître le risque de fausse cassure.",
+    "practice": "## Application pratique\nTrace des niveaux sur un graphique pédagogique historique, puis note au moins une observation qui pourrait invalider ton interprétation.",
+    "commonErrors": "## Erreurs fréquentes\n- Présenter un niveau comme une barrière exacte.\n- Croire qu’une cassure passée garantit une continuation.",
+    "summary": "## Synthèse\nLes tendances et niveaux sont des repères interprétatifs. Ils peuvent aider à formuler une hypothèse, sans certitude sur son issue."
+  },
+  {
+    "courseTitle": "Analyse technique",
+    "lessonTitle": "Moyennes mobiles et volume",
+    "objectives": "## Objectifs d’apprentissage\n- Expliquer le calcul d’une moyenne mobile simple.\n- Identifier le retard d’un indicateur et les limites du volume.",
+    "practice": "## Application pratique\nCalcule la moyenne de cinq clôtures fictives et compare-la à la dernière clôture; indique pourquoi ce calcul décrit des données passées.",
+    "commonErrors": "## Erreurs fréquentes\n- Interpréter un croisement comme un signal infaillible.\n- Comparer des volumes issus de marchés ou de périodes non comparables.",
+    "summary": "## Synthèse\nLes moyennes mobiles lissent des observations passées; le volume décrit l’activité échangée. Aucun indicateur ne garantit un mouvement futur."
+  },
+  {
+    "courseTitle": "Apprendre des crises historiques",
+    "lessonTitle": "2008 et 2020 : deux krachs, deux dynamiques",
+    "objectives": "## Objectifs d’apprentissage\n- Comparer la durée et le rythme de deux épisodes de baisse.\n- Distinguer une observation historique d’une règle prédictive.",
+    "practice": "## Application pratique\nSur les dates indiquées dans la leçon, identifie le sommet, le creux et la période retenue avant de comparer les baisses.",
+    "commonErrors": "## Erreurs fréquentes\n- Comparer des pourcentages calculés sur des périodes différentes.\n- Supposer qu’un prochain choc reproduira le rythme d’une crise passée.",
+    "summary": "## Synthèse\nLes épisodes historiques illustrent des dynamiques différentes. Les chiffres dépendent des dates, de l’indice et de la méthode de calcul choisie."
+  },
+  {
+    "courseTitle": "Apprendre des crises historiques",
+    "lessonTitle": "2022 : choc géopolitique et inflation",
+    "objectives": "## Objectifs d’apprentissage\n- Décrire plusieurs facteurs ayant influencé les marchés en 2022.\n- Comprendre que des classes d’actifs différentes peuvent baisser ensemble.",
+    "practice": "## Application pratique\nConstruis une chronologie des facteurs évoqués dans la leçon et distingue chaque fait observé de l’interprétation de son effet sur les prix.",
+    "commonErrors": "## Erreurs fréquentes\n- Attribuer un mouvement complexe à une seule cause.\n- Supposer que la diversification protège de la même façon dans tous les régimes de marché.",
+    "summary": "## Synthèse\nL’inflation, les taux, les chocs géopolitiques et les valorisations interagissent. L’histoire éclaire les risques sans fournir de scénario garanti."
+  }
+]

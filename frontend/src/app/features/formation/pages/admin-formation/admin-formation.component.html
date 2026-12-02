@@ -1,6 +1,6 @@
 <div class="admin-page">
 
-  <header class="page-header">
+  <header class="page-header admin-hero">
 
     <div>
 
@@ -9,13 +9,11 @@
       </span>
 
       <h1>
-        Gestion des formations
+        Academy Admin Studio
       </h1>
 
       <p>
-        Créez et modifiez les formations, leurs leçons, les vidéos
-        YouTube et les quiz. Les changements sont visibles tout de suite
-        par les traders.
+        Pilotez le catalogue et construisez des parcours complets : informations, leçons, contenus interactifs, examens et certifications.
       </p>
 
     </div>
@@ -35,9 +33,10 @@
         <button
           type="button"
           class="primary-button"
+          [disabled]="loading || busy"
           (click)="newCourse()"
         >
-          + Nouvelle formation
+          + Créer une formation
         </button>
 
       }
@@ -49,7 +48,7 @@
 
   @if (errorMessage) {
 
-    <div class="alert alert-error">
+    <div class="alert alert-error" role="alert" aria-live="assertive">
       {{ errorMessage }}
     </div>
 
@@ -57,7 +56,7 @@
 
   @if (successMessage) {
 
-    <div class="alert alert-success">
+    <div class="alert alert-success" role="status" aria-live="polite">
       {{ successMessage }}
     </div>
 
@@ -72,8 +71,15 @@
 
     @if (loading) {
 
-      <div class="state-box">
+      <div class="state-box" role="status" aria-live="polite">
         Chargement…
+      </div>
+
+    } @else if (errorMessage) {
+
+      <div class="state-box error-state" role="alert">
+        <strong>Le catalogue admin n’est pas disponible.</strong>
+        <button type="button" class="secondary-button" (click)="loadCourses()">Réessayer</button>
       </div>
 
     } @else if (courses.length === 0) {
@@ -84,11 +90,50 @@
 
     } @else {
 
+      <section class="admin-overview" aria-label="Résumé du catalogue">
+        <article><span>Formations</span><strong>{{ courses.length }}</strong></article>
+        <article><span>Publiées</span><strong>{{ publishedCount }}</strong></article>
+        <article><span>Brouillons</span><strong>{{ draftCount }}</strong></article>
+        <article><span>Leçons</span><strong>{{ lessonCount }}</strong></article>
+      </section>
+
+      <section class="course-filters" aria-label="Rechercher et filtrer les formations">
+        <label class="search-field">
+          <span>Rechercher</span>
+          <input type="search" [(ngModel)]="searchQuery" placeholder="Titre, catégorie ou description" autocomplete="off">
+        </label>
+        <label>
+          <span>Niveau</span>
+          <select [(ngModel)]="typeFilter">
+            <option value="ALL">Tous les niveaux</option>
+            @for (level of levels; track level.key) { <option [value]="level.key">{{ level.label }}</option> }
+          </select>
+        </label>
+        <label>
+          <span>Catégorie</span>
+          <select [(ngModel)]="categoryFilter">
+            <option value="">Toutes les catégories</option>
+            @for (category of categories; track category) { <option [value]="category">{{ category }}</option> }
+          </select>
+        </label>
+        <label>
+          <span>Publication</span>
+          <select [(ngModel)]="statusFilter">
+            <option value="ALL">Tous les statuts</option>
+            <option value="PUBLISHED">Publiées</option>
+            <option value="DRAFT">Brouillons</option>
+          </select>
+        </label>
+        @if (searchQuery || typeFilter !== 'ALL' || categoryFilter || statusFilter !== 'ALL') {
+          <button type="button" class="clear-filters" (click)="clearFilters()">Effacer les filtres</button>
+        }
+      </section>
+
       <section class="course-list">
 
-        @for (course of courses; track course.id) {
+        @for (course of filteredCourses; track course.id) {
 
-          <article class="course-row">
+          <article class="course-row course-card">
 
             <div class="course-main">
 
@@ -104,48 +149,63 @@
                 <span
                   class="status-badge"
                   [class.published]="course.published"
+                  [attr.aria-label]="course.published ? 'Formation publiée' : 'Formation brouillon'"
                 >
                   {{ course.published ? 'Publiée' : 'Brouillon' }}
                 </span>
 
               </div>
 
-              <strong>
+              <strong class="course-title">
                 {{ course.title }}
               </strong>
 
-              <small>
-                {{ course.category }}
-                · {{ course.lessonCount }} leçons
-                · ordre {{ course.displayOrder }}
-              </small>
+              <div class="course-metadata">
+                <span class="course-category">{{ course.category }}</span>
+                <span>{{ course.lessonCount }} {{ course.lessonCount === 1 ? 'leçon' : 'leçons' }}</span>
+                <span>Ordre {{ course.displayOrder }}</span>
+              </div>
 
             </div>
 
-            <div class="row-actions">
+            <div class="course-actions" [attr.aria-label]="'Actions pour ' + course.title">
+              <div class="course-action-grid">
+                <button
+                  type="button"
+                  class="secondary-button course-action"
+                  [disabled]="busy"
+                  (click)="editCourse(course)"
+                >
+                  Informations
+                </button>
 
-              <button
-                type="button"
-                class="secondary-button"
-                [disabled]="busy"
-                (click)="editCourse(course)"
-              >
-                Modifier
-              </button>
+                <button type="button" class="secondary-button course-action" [disabled]="busy" (click)="editCourse(course, 'lessons')">Leçons</button>
 
-              <button
-                type="button"
-                class="danger-button"
-                [disabled]="busy"
-                (click)="deleteCourse(course)"
-              >
-                Supprimer
-              </button>
+                @if (course.id !== null) {
+                  <a class="studio-link course-action" [routerLink]="['/app/admin/formation/course', course.id, 'learning']" [queryParams]="{ tab: 'sections' }">Parcours interactif</a>
+                  <a class="studio-link course-action" [routerLink]="['/app/admin/formation/course', course.id, 'learning']" [queryParams]="{ tab: 'miniQuiz' }">Schémas &amp; mini-quiz</a>
+                  <a class="studio-link course-action certification-link" [routerLink]="['/app/admin/formation/course', course.id, 'learning']" [queryParams]="{ tab: 'exam' }">Examen &amp; badge</a>
+                }
+              </div>
 
+              <div class="course-destructive">
+                <button
+                  type="button"
+                  class="danger-button course-action"
+                  [disabled]="busy"
+                  (click)="deleteCourse(course)"
+                >
+                  Supprimer
+                </button>
+              </div>
             </div>
 
           </article>
 
+        }
+
+        @if (filteredCourses.length === 0) {
+          <div class="state-box">Aucune formation ne correspond à ces filtres.</div>
         }
 
       </section>
@@ -169,7 +229,20 @@
       ← Retour à la liste
     </button>
 
+    <section class="editor-intro">
+      <div><span class="eyebrow">ACADEMY ADMIN STUDIO</span><h2>{{ course.title || 'Nouvelle formation' }}</h2><p>Créez le contenu, enrichissez l’apprentissage, puis configurez la certification.</p></div>
+      <span class="status-badge" [class.published]="course.published">{{ course.published ? 'Publiée' : 'Brouillon' }}</span>
+    </section>
 
+    <nav class="editor-tabs" aria-label="Sections de gestion de la formation">
+      <button type="button" [attr.aria-current]="editorTab === 'information' ? 'page' : null" [class.active]="editorTab === 'information'" (click)="editorTab = 'information'">01 · Informations</button>
+      <button type="button" [attr.aria-current]="editorTab === 'lessons' ? 'page' : null" [class.active]="editorTab === 'lessons'" (click)="editorTab = 'lessons'">02 · Leçons</button>
+      <button type="button" [attr.aria-current]="editorTab === 'interactive' ? 'page' : null" [class.active]="editorTab === 'interactive'" (click)="editorTab = 'interactive'">03 · Parcours interactif</button>
+      <button type="button" [attr.aria-current]="editorTab === 'certification' ? 'page' : null" [class.active]="editorTab === 'certification'" (click)="editorTab = 'certification'">04 · Examen et certification</button>
+    </nav>
+
+
+    @if (editorTab === 'information') {
     <section class="panel">
 
       <h2>
@@ -183,6 +256,8 @@
           <input
             type="text"
             maxlength="150"
+            required
+            aria-required="true"
             [(ngModel)]="course.title"
           >
         </label>
@@ -192,6 +267,8 @@
           <textarea
             rows="3"
             maxlength="1000"
+            required
+            aria-required="true"
             [(ngModel)]="course.description"
           ></textarea>
         </label>
@@ -211,6 +288,8 @@
           <span>Catégorie</span>
           <input
             type="text"
+            required
+            aria-required="true"
             maxlength="60"
             placeholder="Ex. Risque, Analyse…"
             [(ngModel)]="course.category"
@@ -236,6 +315,10 @@
 
       </div>
 
+      @if (course.published && !isCoursePublishable(course)) {
+        <p class="publish-hint" role="status">Ajoutez au moins une leçon avec un titre et un contenu avant de publier.</p>
+      }
+
       <button
         type="button"
         class="primary-button"
@@ -246,11 +329,14 @@
       </button>
 
     </section>
+    }
 
 
     <!-- ========================================= -->
     <!-- LEÇONS -->
     <!-- ========================================= -->
+
+    @if (editorTab === 'lessons') {
 
     @if (course.id === null) {
 
@@ -267,6 +353,10 @@
           <h2>
             Leçons ({{ course.lessons.length }})
           </h2>
+
+          <a class="primary-button small" [routerLink]="['/app/admin/formation/course', course.id, 'learning']">
+            Contenu interactif et examen
+          </a>
 
           @if (!lessonForm) {
 
@@ -411,6 +501,38 @@
             </label>
 
           </div>
+
+          <button type="button" class="secondary-button preview-toggle" [attr.aria-expanded]="previewLessonContent" (click)="previewLessonContent = !previewLessonContent">
+            {{ previewLessonContent ? 'Masquer l’aperçu' : 'Prévisualiser la leçon' }}
+          </button>
+
+          @if (previewLessonContent) {
+            <section class="lesson-preview" aria-label="Aperçu étudiant de la leçon">
+              <span class="eyebrow">APERÇU ÉTUDIANT</span>
+              <h3>{{ lesson.title || 'Titre de la leçon' }}</h3>
+              <div class="preview-content">
+                @for (block of lessonPreviewBlocks; track $index) {
+                  @if (block.type === 'heading') { <h4>{{ block.text }}</h4> }
+                  @else if (block.type === 'paragraph') { <p>{{ block.text }}</p> }
+                  @else {
+                    <ul>@for (item of block.items; track $index) { <li>{{ item }}</li> }</ul>
+                  }
+                }
+                @if (!lesson.content.trim()) { <p class="muted">Le contenu saisi apparaîtra ici.</p> }
+              </div>
+              @if (lesson.quiz.length) {
+                <div class="preview-quiz">
+                  <h4>Quiz · {{ lesson.quiz.length }} question(s)</h4>
+                  @for (question of lesson.quiz; track $index; let qi = $index) {
+                    <article><strong>{{ qi + 1 }}. {{ question.question || 'Question sans énoncé' }}</strong>
+                      <ol>@for (option of question.options; track $index; let oi = $index) { <li [class.correct-option]="oi === question.correctIndex">{{ option || 'Option vide' }} @if (oi === question.correctIndex) { <span>(réponse correcte)</span> }</li> }</ol>
+                      @if (question.explanation) { <p>{{ question.explanation }}</p> }
+                    </article>
+                  }
+                </div>
+              }
+            </section>
+          }
 
 
           <!-- QUIZ -->
@@ -567,6 +689,26 @@
 
       }
 
+    }
+
+    }
+
+    @if (editorTab === 'interactive') {
+      <section class="editor-destination">
+        <span class="destination-icon" aria-hidden="true">✦</span>
+        <div><span class="eyebrow">LEARNING STUDIO F9.6</span><h2>Enrichir le parcours de l’apprenant</h2><p>Organisez les sections pédagogiques, la documentation, les schémas SVG accessibles et les mini-quiz formatifs.</p></div>
+        @if (course.id !== null) { <button type="button" class="primary-button" (click)="openLearningStudio('sections')">Ouvrir le Learning Studio</button> }
+        @else { <p class="publish-hint">Enregistrez la formation pour accéder au Learning Studio.</p> }
+      </section>
+    }
+
+    @if (editorTab === 'certification') {
+      <section class="editor-destination certification-destination">
+        <span class="destination-icon" aria-hidden="true">◇</span>
+        <div><span class="eyebrow">CERTIFICATION AU NIVEAU FORMATION</span><h2>Examen final et badge</h2><p>Configurez le seuil, les questions, les réponses et le badge. L’examen et son historique ne sont pas rattachés à une leçon.</p><ul><li>Seuil initial : 80 %.</li><li>Correction et attribution du badge vérifiées par le serveur.</li><li>Aucun XP supplémentaire pour une certification de formation.</li></ul></div>
+        @if (course.id !== null) { <button type="button" class="primary-button" (click)="openLearningStudio('exam')">Configurer l’examen et le badge</button> }
+        @else { <p class="publish-hint">Enregistrez la formation avant de configurer son examen.</p> }
+      </section>
     }
 
   }

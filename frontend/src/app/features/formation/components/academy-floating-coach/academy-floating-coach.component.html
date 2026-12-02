@@ -1,0 +1,64 @@
+@if (open) {
+  <section #panel class="coach-panel" role="dialog" aria-modal="false" aria-labelledby="floating-coach-title">
+    <header class="panel-header">
+      <span class="coach-mark" aria-hidden="true">S7</span>
+      <div><strong id="floating-coach-title">AI Learning Coach</strong><small>{{ lessonId ? 'Aide liée à cette leçon' : 'Mode question générale' }}</small></div>
+      <button type="button" class="icon-button" aria-label="Nouvelle conversation" (click)="session.newConversation()" [disabled]="session.busy">↻</button>
+      <button type="button" class="icon-button" aria-label="Fermer le coach" (click)="closePanel()">×</button>
+    </header>
+
+    @if (!session.messages.length) {
+      <div class="welcome">
+        <span class="welcome-star" aria-hidden="true">✦</span>
+        <h2>Apprenons ensemble.</h2>
+        <p>Pose une question sur une notion financière. Le contenu de la page n’est transmis que si un contexte de leçon est disponible.</p>
+        <div class="suggestions">
+          @for (suggestion of suggestions; track suggestion) {
+            <button type="button" (click)="useSuggestion(suggestion)">{{ suggestion }}</button>
+          }
+        </div>
+      </div>
+    } @else {
+      <div #conversation class="conversation" role="log" aria-label="Conversation avec le coach" aria-live="polite" (scroll)="onScroll($event)">
+        @for (message of session.messages; track message.id) {
+          <article class="message" [class.from-user]="message.role === 'user'">
+            <span class="message-role">{{ message.role === 'user' ? 'Toi' : 'SIX7 Coach' }}</span>
+            @if (message.lessonTitle) { <small class="context-label">Contexte vérifié : {{ message.lessonTitle }}</small> }
+            @if (message.blocks; as blocks) {
+              <div class="formatted-answer">
+                @for (block of blocks; track $index) {
+                  @switch (block.kind) {
+                    @case ('heading') { @if (block.level === 2) { <h3>@for (part of block.parts; track $index) { @if (part.kind === 'bold') { <strong>{{ part.text }}</strong> } @else if (part.kind === 'code') { <code>{{ part.text }}</code> } @else { {{ part.text }} } }</h3> } @else { <h4>@for (part of block.parts; track $index) { @if (part.kind === 'bold') { <strong>{{ part.text }}</strong> } @else if (part.kind === 'code') { <code>{{ part.text }}</code> } @else { {{ part.text }} } }</h4> } }
+                    @case ('paragraph') { <p>@for (part of block.parts; track $index) { @if (part.kind === 'bold') { <strong>{{ part.text }}</strong> } @else if (part.kind === 'code') { <code>{{ part.text }}</code> } @else { {{ part.text }} } }</p> }
+                    @case ('unordered-list') { <ul>@for (item of block.items; track $index) { <li>@for (part of item; track $index) { @if (part.kind === 'bold') { <strong>{{ part.text }}</strong> } @else if (part.kind === 'code') { <code>{{ part.text }}</code> } @else { {{ part.text }} } }</li> }</ul> }
+                    @case ('ordered-list') { <ol>@for (item of block.items; track $index) { <li>@for (part of item; track $index) { @if (part.kind === 'bold') { <strong>{{ part.text }}</strong> } @else if (part.kind === 'code') { <code>{{ part.text }}</code> } @else { {{ part.text }} } }</li> }</ol> }
+                    @case ('code-block') { <pre><code>{{ block.text }}</code></pre> }
+                  }
+                }
+              </div>
+            } @else { <p>{{ message.content }}</p> }
+            @if (message.disclaimer) { <small class="disclaimer">{{ message.disclaimer }}</small> }
+          </article>
+        }
+        @if (session.busy) { <div class="typing" role="status"><span></span> Le coach prépare une explication…</div> }
+      </div>
+    }
+
+    @if (session.error) {
+      <div class="error-box" role="alert"><p>{{ session.error }}</p><button type="button" (click)="send()" [disabled]="session.busy || !session.question.trim()">Réessayer</button></div>
+    }
+    <form class="composer" (ngSubmit)="send()">
+      <label for="floating-coach-question">Ta question <small>{{ session.question.length }}/1000</small></label>
+      <textarea #questionBox id="floating-coach-question" name="question" [(ngModel)]="session.question" maxlength="1000" rows="2" [disabled]="session.busy" placeholder="Écris ta question…"></textarea>
+      <div class="composer-actions"><a routerLink="/app/formation/coach" [queryParams]="lessonId ? { lessonId: lessonId } : null" (click)="closePanel()">Ouvrir le coach complet</a><button type="submit" [disabled]="session.busy || !session.question.trim()" aria-label="Envoyer la question">{{ session.busy ? '…' : '↑' }}</button></div>
+    </form>
+    <p class="privacy-note">Session temporaire · Réponse IA à visée éducative</p>
+  </section>
+} @else {
+  @if (invitationVisible) {
+    <div class="invitation" role="status"><button type="button" aria-label="Fermer l’invitation" (click)="dismissInvitation()">×</button>Bonjour ! Je suis ton coach IA. Besoin d’aide pour apprendre ?</div>
+  }
+  <button #bubble type="button" class="coach-bubble" (click)="openPanel()" aria-label="Ouvrir le SIX7 AI Learning Coach" [attr.aria-expanded]="open">
+    <span class="bubble-orbit" aria-hidden="true"></span><span class="bubble-mark" aria-hidden="true">S7</span>
+  </button>
+}

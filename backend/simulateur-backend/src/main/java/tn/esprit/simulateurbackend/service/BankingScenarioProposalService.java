@@ -22,7 +22,7 @@ import org.springframework.http.HttpStatus;
 import tn.esprit.simulateurbackend.banking.BankingScenarioProposalValidator;
 import tn.esprit.simulateurbackend.dto.BankingScenarioProposal;
 import tn.esprit.simulateurbackend.dto.BankingScenarioProposalRequest;
-
+import org.springframework.beans.factory.annotation.Autowired;
 @Service
 public class BankingScenarioProposalService {
 

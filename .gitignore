@@ -1,0 +1,14 @@
+# Large FDIC and other stress-testing source extracts remain local.
+/data/ai-stress-testing/raw/**/*.csv
+/data/ai-stress-testing/raw/**/*.zip
+/data/ai-stress-testing/raw/**/*.xlsx
+
+# Prepared tabular exports and trained model artifacts are reproducible/local.
+/data/ai-stress-testing/processed/*.csv
+/data/ai-stress-testing/processed/*.parquet
+/data/ai-stress-testing/processed/*.feather
+/data/ai-stress-testing/**/*.joblib
+/data/ai-stress-testing/**/*.pkl
+/data/ai-stress-testing/**/*.pickle
+/data/ai-stress-testing/**/*.onnx
+/data/ai-stress-testing/models/
