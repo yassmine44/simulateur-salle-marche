@@ -124,6 +124,13 @@ export const routes: Routes = [
             .then(module => module.BankingStressComponent)
       },
       {
+        // Module d'actuariat (cahier des charges §3.7)
+        path: 'actuarial',
+        loadChildren: () =>
+          import('./features/actuarial/actuarial.routes')
+            .then(module => module.ACTUARIAL_ROUTES)
+      },
+      {
   path: 'scenarios',
   loadComponent: () =>
     import('./features/scenarios/scenario-lab.component')
@@ -382,6 +389,15 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/formation/pages/admin-course-learning/admin-course-learning.component')
             .then(module => module.AdminCourseLearningComponent)
+      },
+
+      {
+        // Administration du module d'actuariat (cahier des charges §5)
+        path: 'admin/actuarial',
+        canActivate: [adminGuard],
+        loadComponent: () =>
+          import('./features/actuarial/admin/actuarial-admin.component')
+            .then(module => module.ActuarialAdminComponent)
       },
 
 

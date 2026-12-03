@@ -1,0 +1,1214 @@
+{
+  "method": "Valeurs de Shapley exactes (interventionnelles), échelle logarithmique",
+  "background_size": 200,
+  "global_sample_size": 200,
+  "base_premium": 135.0837,
+  "global_importance": {
+    "premium": [
+      {
+        "feature": "BonusMalus",
+        "label": "Coefficient bonus-malus",
+        "mean_abs_phi": 0.364195,
+        "share": 0.392681
+      },
+      {
+        "feature": "DrivAge",
+        "label": "Âge du conducteur",
+        "mean_abs_phi": 0.123927,
+        "share": 0.13362
+      },
+      {
+        "feature": "Density",
+        "label": "Densité de population",
+        "mean_abs_phi": 0.099383,
+        "share": 0.107156
+      },
+      {
+        "feature": "VehAge",
+        "label": "Âge du véhicule",
+        "mean_abs_phi": 0.089368,
+        "share": 0.096358
+      },
+      {
+        "feature": "VehGas",
+        "label": "Carburant",
+        "mean_abs_phi": 0.080982,
+        "share": 0.087316
+      },
+      {
+        "feature": "Region",
+        "label": "Région",
+        "mean_abs_phi": 0.07808,
+        "share": 0.084187
+      },
+      {
+        "feature": "VehBrand",
+        "label": "Marque du véhicule",
+        "mean_abs_phi": 0.056689,
+        "share": 0.061123
+      },
+      {
+        "feature": "VehPower",
+        "label": "Puissance du véhicule",
+        "mean_abs_phi": 0.028686,
+        "share": 0.03093
+      },
+      {
+        "feature": "Area",
+        "label": "Zone géographique",
+        "mean_abs_phi": 0.006149,
+        "share": 0.00663
+      }
+    ],
+    "frequency": [
+      {
+        "feature": "BonusMalus",
+        "label": "Coefficient bonus-malus",
+        "mean_abs_phi": 0.364195,
+        "share": 0.392681
+      },
+      {
+        "feature": "DrivAge",
+        "label": "Âge du conducteur",
+        "mean_abs_phi": 0.123927,
+        "share": 0.13362
+      },
+      {
+        "feature": "Density",
+        "label": "Densité de population",
+        "mean_abs_phi": 0.099383,
+        "share": 0.107156
+      },
+      {
+        "feature": "VehAge",
+        "label": "Âge du véhicule",
+        "mean_abs_phi": 0.089368,
+        "share": 0.096358
+      },
+      {
+        "feature": "VehGas",
+        "label": "Carburant",
+        "mean_abs_phi": 0.080982,
+        "share": 0.087316
+      },
+      {
+        "feature": "Region",
+        "label": "Région",
+        "mean_abs_phi": 0.07808,
+        "share": 0.084187
+      },
+      {
+        "feature": "VehBrand",
+        "label": "Marque du véhicule",
+        "mean_abs_phi": 0.056689,
+        "share": 0.061123
+      },
+      {
+        "feature": "VehPower",
+        "label": "Puissance du véhicule",
+        "mean_abs_phi": 0.028686,
+        "share": 0.03093
+      },
+      {
+        "feature": "Area",
+        "label": "Zone géographique",
+        "mean_abs_phi": 0.006149,
+        "share": 0.00663
+      }
+    ],
+    "severity": [
+      {
+        "feature": "VehPower",
+        "label": "Puissance du véhicule",
+        "mean_abs_phi": 0.0,
+        "share": 0.0
+      },
+      {
+        "feature": "VehAge",
+        "label": "Âge du véhicule",
+        "mean_abs_phi": 0.0,
+        "share": 0.0
+      },
+      {
+        "feature": "DrivAge",
+        "label": "Âge du conducteur",
+        "mean_abs_phi": 0.0,
+        "share": 0.0
+      },
+      {
+        "feature": "BonusMalus",
+        "label": "Coefficient bonus-malus",
+        "mean_abs_phi": 0.0,
+        "share": 0.0
+      },
+      {
+        "feature": "Density",
+        "label": "Densité de population",
+        "mean_abs_phi": 0.0,
+        "share": 0.0
+      },
+      {
+        "feature": "Area",
+        "label": "Zone géographique",
+        "mean_abs_phi": 0.0,
+        "share": 0.0
+      },
+      {
+        "feature": "VehBrand",
+        "label": "Marque du véhicule",
+        "mean_abs_phi": 0.0,
+        "share": 0.0
+      },
+      {
+        "feature": "VehGas",
+        "label": "Carburant",
+        "mean_abs_phi": 0.0,
+        "share": 0.0
+      },
+      {
+        "feature": "Region",
+        "label": "Région",
+        "mean_abs_phi": 0.0,
+        "share": 0.0
+      }
+    ]
+  },
+  "dependence": {
+    "VehPower": [
+      {
+        "value": 4.0,
+        "mean_phi": -0.034191,
+        "relativity": 0.966387,
+        "count": 29
+      },
+      {
+        "value": 5.0,
+        "mean_phi": -0.021595,
+        "relativity": 0.978636,
+        "count": 34
+      },
+      {
+        "value": 6.0,
+        "mean_phi": -0.006023,
+        "relativity": 0.993995,
+        "count": 56
+      },
+      {
+        "value": 7.0,
+        "mean_phi": 0.009584,
+        "relativity": 1.00963,
+        "count": 43
+      },
+      {
+        "value": 8.0,
+        "mean_phi": 0.023923,
+        "relativity": 1.024212,
+        "count": 10
+      },
+      {
+        "value": 9.0,
+        "mean_phi": 0.063324,
+        "relativity": 1.065371,
+        "count": 11
+      },
+      {
+        "value": 10.0,
+        "mean_phi": 0.07604,
+        "relativity": 1.079006,
+        "count": 7
+      },
+      {
+        "value": 11.0,
+        "mean_phi": 0.128557,
+        "relativity": 1.137186,
+        "count": 4
+      },
+      {
+        "value": 12.0,
+        "mean_phi": 0.141952,
+        "relativity": 1.152521,
+        "count": 3
+      },
+      {
+        "value": 13.0,
+        "mean_phi": 0.052266,
+        "relativity": 1.053656,
+        "count": 2
+      },
+      {
+        "value": 15.0,
+        "mean_phi": 0.117625,
+        "relativity": 1.124822,
+        "count": 1
+      }
+    ],
+    "VehAge": [
+      {
+        "value": 0.8,
+        "range": [
+          0.0,
+          1.0
+        ],
+        "mean_phi": 0.074644,
+        "relativity": 1.0775,
+        "count": 26
+      },
+      {
+        "value": 2.0,
+        "range": [
+          2.0,
+          2.0
+        ],
+        "mean_phi": 0.070273,
+        "relativity": 1.072802,
+        "count": 17
+      },
+      {
+        "value": 3.4,
+        "range": [
+          3.0,
+          4.0
+        ],
+        "mean_phi": 0.061638,
+        "relativity": 1.063578,
+        "count": 25
+      },
+      {
+        "value": 5.0,
+        "range": [
+          5.0,
+          5.0
+        ],
+        "mean_phi": 0.059417,
+        "relativity": 1.061218,
+        "count": 12
+      },
+      {
+        "value": 6.6,
+        "range": [
+          6.0,
+          7.0
+        ],
+        "mean_phi": 0.078063,
+        "relativity": 1.081191,
+        "count": 26
+      },
+      {
+        "value": 8.6,
+        "range": [
+          8.0,
+          9.0
+        ],
+        "mean_phi": 0.031473,
+        "relativity": 1.031973,
+        "count": 25
+      },
+      {
+        "value": 10.0,
+        "range": [
+          10.0,
+          10.0
+        ],
+        "mean_phi": 0.02495,
+        "relativity": 1.025264,
+        "count": 18
+      },
+      {
+        "value": 11.0,
+        "range": [
+          11.0,
+          11.0
+        ],
+        "mean_phi": 0.014741,
+        "relativity": 1.01485,
+        "count": 12
+      },
+      {
+        "value": 12.9,
+        "range": [
+          12.0,
+          14.0
+        ],
+        "mean_phi": -0.11135,
+        "relativity": 0.894625,
+        "count": 19
+      },
+      {
+        "value": 16.9,
+        "range": [
+          15.0,
+          20.0
+        ],
+        "mean_phi": -0.321932,
+        "relativity": 0.724748,
+        "count": 20
+      }
+    ],
+    "DrivAge": [
+      {
+        "value": 25.7,
+        "range": [
+          19.0,
+          30.0
+        ],
+        "mean_phi": -0.129172,
+        "relativity": 0.878823,
+        "count": 23
+      },
+      {
+        "value": 33.3,
+        "range": [
+          31.0,
+          36.0
+        ],
+        "mean_phi": -0.212505,
+        "relativity": 0.808556,
+        "count": 19
+      },
+      {
+        "value": 38.6,
+        "range": [
+          37.0,
+          39.0
+        ],
+        "mean_phi": -0.075993,
+        "relativity": 0.926823,
+        "count": 18
+      },
+      {
+        "value": 42.0,
+        "range": [
+          40.0,
+          44.0
+        ],
+        "mean_phi": 0.065911,
+        "relativity": 1.068132,
+        "count": 23
+      },
+      {
+        "value": 46.1,
+        "range": [
+          45.0,
+          47.0
+        ],
+        "mean_phi": 0.175018,
+        "relativity": 1.191268,
+        "count": 26
+      },
+      {
+        "value": 49.3,
+        "range": [
+          48.0,
+          51.0
+        ],
+        "mean_phi": 0.159967,
+        "relativity": 1.173472,
+        "count": 11
+      },
+      {
+        "value": 53.5,
+        "range": [
+          52.0,
+          55.0
+        ],
+        "mean_phi": 0.11483,
+        "relativity": 1.121683,
+        "count": 24
+      },
+      {
+        "value": 57.4,
+        "range": [
+          56.0,
+          59.0
+        ],
+        "mean_phi": 0.010295,
+        "relativity": 1.010348,
+        "count": 16
+      },
+      {
+        "value": 62.5,
+        "range": [
+          60.0,
+          68.0
+        ],
+        "mean_phi": -0.009296,
+        "relativity": 0.990747,
+        "count": 20
+      },
+      {
+        "value": 74.3,
+        "range": [
+          70.0,
+          85.0
+        ],
+        "mean_phi": -0.011516,
+        "relativity": 0.98855,
+        "count": 20
+      }
+    ],
+    "BonusMalus": [
+      {
+        "value": 50.1,
+        "range": [
+          50.0,
+          51.0
+        ],
+        "mean_phi": -0.208757,
+        "relativity": 0.811593,
+        "count": 123
+      },
+      {
+        "value": 56.4,
+        "range": [
+          52.0,
+          60.0
+        ],
+        "mean_phi": 0.332356,
+        "relativity": 1.39425,
+        "count": 21
+      },
+      {
+        "value": 67.8,
+        "range": [
+          62.0,
+          72.0
+        ],
+        "mean_phi": 0.587717,
+        "relativity": 1.799874,
+        "count": 20
+      },
+      {
+        "value": 80.4,
+        "range": [
+          73.0,
+          85.0
+        ],
+        "mean_phi": 0.691582,
+        "relativity": 1.996871,
+        "count": 21
+      },
+      {
+        "value": 97.1,
+        "range": [
+          86.0,
+          133.0
+        ],
+        "mean_phi": 0.922348,
+        "relativity": 2.515188,
+        "count": 15
+      }
+    ],
+    "Density": [
+      {
+        "value": 19.1,
+        "range": [
+          10.0,
+          35.0
+        ],
+        "mean_phi": -0.19002,
+        "relativity": 0.826942,
+        "count": 20
+      },
+      {
+        "value": 49.2,
+        "range": [
+          39.0,
+          57.0
+        ],
+        "mean_phi": -0.076925,
+        "relativity": 0.92596,
+        "count": 21
+      },
+      {
+        "value": 82.8,
+        "range": [
+          59.0,
+          112.0
+        ],
+        "mean_phi": -0.064969,
+        "relativity": 0.937096,
+        "count": 19
+      },
+      {
+        "value": 148.1,
+        "range": [
+          114.0,
+          186.0
+        ],
+        "mean_phi": -0.019569,
+        "relativity": 0.980621,
+        "count": 21
+      },
+      {
+        "value": 244.1,
+        "range": [
+          203.0,
+          295.0
+        ],
+        "mean_phi": -0.019006,
+        "relativity": 0.981174,
+        "count": 19
+      },
+      {
+        "value": 385.0,
+        "range": [
+          298.0,
+          458.0
+        ],
+        "mean_phi": -0.007583,
+        "relativity": 0.992446,
+        "count": 20
+      },
+      {
+        "value": 649.3,
+        "range": [
+          473.0,
+          824.0
+        ],
+        "mean_phi": 0.092173,
+        "relativity": 1.096554,
+        "count": 21
+      },
+      {
+        "value": 1087.3,
+        "range": [
+          856.0,
+          1326.0
+        ],
+        "mean_phi": 0.127115,
+        "relativity": 1.135547,
+        "count": 19
+      },
+      {
+        "value": 3243.2,
+        "range": [
+          1445.0,
+          4348.0
+        ],
+        "mean_phi": 0.173173,
+        "relativity": 1.189071,
+        "count": 20
+      },
+      {
+        "value": 9487.9,
+        "range": [
+          4427.0,
+          27000.0
+        ],
+        "mean_phi": 0.196158,
+        "relativity": 1.216719,
+        "count": 20
+      }
+    ],
+    "Area": [
+      {
+        "value": "A",
+        "mean_phi": -0.004848,
+        "relativity": 0.995164,
+        "count": 32
+      },
+      {
+        "value": "B",
+        "mean_phi": -0.01091,
+        "relativity": 0.989149,
+        "count": 24
+      },
+      {
+        "value": "C",
+        "mean_phi": 0.000894,
+        "relativity": 1.000895,
+        "count": 66
+      },
+      {
+        "value": "D",
+        "mean_phi": -0.000814,
+        "relativity": 0.999187,
+        "count": 40
+      },
+      {
+        "value": "E",
+        "mean_phi": 0.007349,
+        "relativity": 1.007376,
+        "count": 34
+      },
+      {
+        "value": "F",
+        "mean_phi": 0.003152,
+        "relativity": 1.003157,
+        "count": 4
+      }
+    ],
+    "VehBrand": [
+      {
+        "value": "B1",
+        "mean_phi": 0.015194,
+        "relativity": 1.01531,
+        "count": 60
+      },
+      {
+        "value": "B10",
+        "mean_phi": 0.093361,
+        "relativity": 1.097858,
+        "count": 6
+      },
+      {
+        "value": "B11",
+        "mean_phi": 0.168634,
+        "relativity": 1.183686,
+        "count": 6
+      },
+      {
+        "value": "B12",
+        "mean_phi": -0.111439,
+        "relativity": 0.894546,
+        "count": 34
+      },
+      {
+        "value": "B13",
+        "mean_phi": 0.045828,
+        "relativity": 1.046895,
+        "count": 3
+      },
+      {
+        "value": "B14",
+        "mean_phi": -0.074838,
+        "relativity": 0.927894,
+        "count": 1
+      },
+      {
+        "value": "B2",
+        "mean_phi": 0.021514,
+        "relativity": 1.021748,
+        "count": 39
+      },
+      {
+        "value": "B3",
+        "mean_phi": 0.052229,
+        "relativity": 1.053617,
+        "count": 16
+      },
+      {
+        "value": "B4",
+        "mean_phi": 0.065644,
+        "relativity": 1.067847,
+        "count": 8
+      },
+      {
+        "value": "B5",
+        "mean_phi": 0.107133,
+        "relativity": 1.113082,
+        "count": 15
+      },
+      {
+        "value": "B6",
+        "mean_phi": 0.020893,
+        "relativity": 1.021113,
+        "count": 12
+      }
+    ],
+    "VehGas": [
+      {
+        "value": "Diesel",
+        "mean_phi": 0.098316,
+        "relativity": 1.103311,
+        "count": 106
+      },
+      {
+        "value": "Regular",
+        "mean_phi": -0.061436,
+        "relativity": 0.940413,
+        "count": 94
+      }
+    ],
+    "Region": [
+      {
+        "value": "R11",
+        "mean_phi": 0.042107,
+        "relativity": 1.043006,
+        "count": 15
+      },
+      {
+        "value": "R21",
+        "mean_phi": -0.140113,
+        "relativity": 0.86926,
+        "count": 2
+      },
+      {
+        "value": "R22",
+        "mean_phi": 0.09174,
+        "relativity": 1.09608,
+        "count": 5
+      },
+      {
+        "value": "R23",
+        "mean_phi": -0.05551,
+        "relativity": 0.946003,
+        "count": 2
+      },
+      {
+        "value": "R24",
+        "mean_phi": -0.068645,
+        "relativity": 0.933658,
+        "count": 56
+      },
+      {
+        "value": "R25",
+        "mean_phi": -0.050586,
+        "relativity": 0.950672,
+        "count": 3
+      },
+      {
+        "value": "R26",
+        "mean_phi": -0.042404,
+        "relativity": 0.958482,
+        "count": 3
+      },
+      {
+        "value": "R31",
+        "mean_phi": 0.079306,
+        "relativity": 1.082535,
+        "count": 4
+      },
+      {
+        "value": "R41",
+        "mean_phi": -0.183463,
+        "relativity": 0.832383,
+        "count": 2
+      },
+      {
+        "value": "R52",
+        "mean_phi": -0.020005,
+        "relativity": 0.980194,
+        "count": 16
+      },
+      {
+        "value": "R53",
+        "mean_phi": -0.064947,
+        "relativity": 0.937117,
+        "count": 17
+      },
+      {
+        "value": "R54",
+        "mean_phi": -0.022279,
+        "relativity": 0.977967,
+        "count": 5
+      },
+      {
+        "value": "R72",
+        "mean_phi": -0.001165,
+        "relativity": 0.998836,
+        "count": 13
+      },
+      {
+        "value": "R74",
+        "mean_phi": 0.271813,
+        "relativity": 1.312342,
+        "count": 2
+      },
+      {
+        "value": "R82",
+        "mean_phi": 0.147505,
+        "relativity": 1.158939,
+        "count": 20
+      },
+      {
+        "value": "R83",
+        "mean_phi": -0.055538,
+        "relativity": 0.945977,
+        "count": 2
+      },
+      {
+        "value": "R91",
+        "mean_phi": 0.093511,
+        "relativity": 1.098023,
+        "count": 8
+      },
+      {
+        "value": "R93",
+        "mean_phi": 0.079262,
+        "relativity": 1.082488,
+        "count": 24
+      },
+      {
+        "value": "R94",
+        "mean_phi": -0.080592,
+        "relativity": 0.92257,
+        "count": 1
+      }
+    ]
+  },
+  "examples": [
+    {
+      "profile_name": "Jeune conducteur urbain, malus",
+      "base_premium": 135.0837,
+      "pure_premium": 600.2259,
+      "contributions": [
+        {
+          "feature": "BonusMalus",
+          "label": "Coefficient bonus-malus",
+          "value": 100,
+          "phi": 0.778484,
+          "relativity": 2.178169,
+          "frequency_phi": 0.778484,
+          "severity_phi": 0.0,
+          "direction": "hausse"
+        },
+        {
+          "feature": "DrivAge",
+          "label": "Âge du conducteur",
+          "value": 20,
+          "phi": 0.5914,
+          "relativity": 1.806516,
+          "frequency_phi": 0.5914,
+          "severity_phi": 0.0,
+          "direction": "hausse"
+        },
+        {
+          "feature": "VehBrand",
+          "label": "Marque du véhicule",
+          "value": "B12",
+          "phi": -0.276941,
+          "relativity": 0.758099,
+          "frequency_phi": -0.276941,
+          "severity_phi": 0.0,
+          "direction": "baisse"
+        },
+        {
+          "feature": "Density",
+          "label": "Densité de population",
+          "value": 5000,
+          "phi": 0.207365,
+          "relativity": 1.230431,
+          "frequency_phi": 0.207365,
+          "severity_phi": 0.0,
+          "direction": "hausse"
+        },
+        {
+          "feature": "Region",
+          "label": "Région",
+          "value": "R11",
+          "phi": 0.101355,
+          "relativity": 1.10667,
+          "frequency_phi": 0.101355,
+          "severity_phi": 0.0,
+          "direction": "hausse"
+        },
+        {
+          "feature": "VehPower",
+          "label": "Puissance du véhicule",
+          "value": 7,
+          "phi": 0.070851,
+          "relativity": 1.073422,
+          "frequency_phi": 0.070851,
+          "severity_phi": 0.0,
+          "direction": "hausse"
+        },
+        {
+          "feature": "Area",
+          "label": "Zone géographique",
+          "value": "E",
+          "phi": 0.01376,
+          "relativity": 1.013855,
+          "frequency_phi": 0.01376,
+          "severity_phi": 0.0,
+          "direction": "hausse"
+        },
+        {
+          "feature": "VehGas",
+          "label": "Carburant",
+          "value": "Regular",
+          "phi": 0.013481,
+          "relativity": 1.013572,
+          "frequency_phi": 0.013481,
+          "severity_phi": 0.0,
+          "direction": "hausse"
+        },
+        {
+          "feature": "VehAge",
+          "label": "Âge du véhicule",
+          "value": 2,
+          "phi": -0.008344,
+          "relativity": 0.991691,
+          "frequency_phi": -0.008344,
+          "severity_phi": 0.0,
+          "direction": "neutre"
+        }
+      ]
+    },
+    {
+      "profile_name": "Conducteur expérimenté rural, bonus maximal",
+      "base_premium": 135.0837,
+      "pure_premium": 120.5339,
+      "contributions": [
+        {
+          "feature": "BonusMalus",
+          "label": "Coefficient bonus-malus",
+          "value": 50,
+          "phi": -0.236756,
+          "relativity": 0.789184,
+          "frequency_phi": -0.236756,
+          "severity_phi": 0.0,
+          "direction": "baisse"
+        },
+        {
+          "feature": "DrivAge",
+          "label": "Âge du conducteur",
+          "value": 50,
+          "phi": 0.175793,
+          "relativity": 1.192192,
+          "frequency_phi": 0.175793,
+          "severity_phi": 0.0,
+          "direction": "hausse"
+        },
+        {
+          "feature": "Region",
+          "label": "Région",
+          "value": "R24",
+          "phi": -0.082668,
+          "relativity": 0.920657,
+          "frequency_phi": -0.082668,
+          "severity_phi": 0.0,
+          "direction": "baisse"
+        },
+        {
+          "feature": "VehGas",
+          "label": "Carburant",
+          "value": "Diesel",
+          "phi": 0.072326,
+          "relativity": 1.075006,
+          "frequency_phi": 0.072326,
+          "severity_phi": 0.0,
+          "direction": "hausse"
+        },
+        {
+          "feature": "Density",
+          "label": "Densité de population",
+          "value": 50,
+          "phi": -0.063326,
+          "relativity": 0.938638,
+          "frequency_phi": -0.063326,
+          "severity_phi": 0.0,
+          "direction": "baisse"
+        },
+        {
+          "feature": "VehAge",
+          "label": "Âge du véhicule",
+          "value": 8,
+          "phi": 0.01929,
+          "relativity": 1.019477,
+          "frequency_phi": 0.01929,
+          "severity_phi": 0.0,
+          "direction": "hausse"
+        },
+        {
+          "feature": "VehBrand",
+          "label": "Marque du véhicule",
+          "value": "B1",
+          "phi": 0.007208,
+          "relativity": 1.007234,
+          "frequency_phi": 0.007208,
+          "severity_phi": 0.0,
+          "direction": "neutre"
+        },
+        {
+          "feature": "Area",
+          "label": "Zone géographique",
+          "value": "A",
+          "phi": -0.004682,
+          "relativity": 0.995329,
+          "frequency_phi": -0.004682,
+          "severity_phi": 0.0,
+          "direction": "neutre"
+        },
+        {
+          "feature": "VehPower",
+          "label": "Puissance du véhicule",
+          "value": 6,
+          "phi": -0.001149,
+          "relativity": 0.998851,
+          "frequency_phi": -0.001149,
+          "severity_phi": 0.0,
+          "direction": "neutre"
+        }
+      ]
+    },
+    {
+      "profile_name": "Conducteur senior, ville moyenne",
+      "base_premium": 135.0837,
+      "pure_premium": 135.0991,
+      "contributions": [
+        {
+          "feature": "BonusMalus",
+          "label": "Coefficient bonus-malus",
+          "value": 50,
+          "phi": -0.207702,
+          "relativity": 0.81245,
+          "frequency_phi": -0.207702,
+          "severity_phi": 0.0,
+          "direction": "baisse"
+        },
+        {
+          "feature": "Region",
+          "label": "Région",
+          "value": "R82",
+          "phi": 0.181841,
+          "relativity": 1.199424,
+          "frequency_phi": 0.181841,
+          "severity_phi": 0.0,
+          "direction": "hausse"
+        },
+        {
+          "feature": "Density",
+          "label": "Densité de population",
+          "value": 800,
+          "phi": 0.161289,
+          "relativity": 1.175024,
+          "frequency_phi": 0.161289,
+          "severity_phi": 0.0,
+          "direction": "hausse"
+        },
+        {
+          "feature": "VehGas",
+          "label": "Carburant",
+          "value": "Regular",
+          "phi": -0.086582,
+          "relativity": 0.917061,
+          "frequency_phi": -0.086582,
+          "severity_phi": 0.0,
+          "direction": "baisse"
+        },
+        {
+          "feature": "DrivAge",
+          "label": "Âge du conducteur",
+          "value": 72,
+          "phi": -0.064085,
+          "relativity": 0.937925,
+          "frequency_phi": -0.064085,
+          "severity_phi": 0.0,
+          "direction": "baisse"
+        },
+        {
+          "feature": "VehAge",
+          "label": "Âge du véhicule",
+          "value": 5,
+          "phi": 0.047236,
+          "relativity": 1.04837,
+          "frequency_phi": 0.047236,
+          "severity_phi": 0.0,
+          "direction": "hausse"
+        },
+        {
+          "feature": "VehPower",
+          "label": "Puissance du véhicule",
+          "value": 5,
+          "phi": -0.041061,
+          "relativity": 0.959771,
+          "frequency_phi": -0.041061,
+          "severity_phi": 0.0,
+          "direction": "baisse"
+        },
+        {
+          "feature": "VehBrand",
+          "label": "Marque du véhicule",
+          "value": "B2",
+          "phi": 0.012805,
+          "relativity": 1.012888,
+          "frequency_phi": 0.012805,
+          "severity_phi": 0.0,
+          "direction": "hausse"
+        },
+        {
+          "feature": "Area",
+          "label": "Zone géographique",
+          "value": "C",
+          "phi": -0.003628,
+          "relativity": 0.996378,
+          "frequency_phi": -0.003628,
+          "severity_phi": 0.0,
+          "direction": "neutre"
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "profile_a": "Jeune conducteur urbain, malus",
+    "profile_b": "Conducteur expérimenté rural, bonus maximal",
+    "premium_a": 600.2259,
+    "premium_b": 120.5339,
+    "premium_ratio": 4.979727,
+    "contributions": [
+      {
+        "feature": "BonusMalus",
+        "label": "Coefficient bonus-malus",
+        "value_a": 100,
+        "value_b": 50,
+        "phi_difference": 1.015241,
+        "relativity": 2.760027
+      },
+      {
+        "feature": "DrivAge",
+        "label": "Âge du conducteur",
+        "value_a": 20,
+        "value_b": 50,
+        "phi_difference": 0.415607,
+        "relativity": 1.51529
+      },
+      {
+        "feature": "VehBrand",
+        "label": "Marque du véhicule",
+        "value_a": "B12",
+        "value_b": "B1",
+        "phi_difference": -0.284149,
+        "relativity": 0.752654
+      },
+      {
+        "feature": "Density",
+        "label": "Densité de population",
+        "value_a": 5000,
+        "value_b": 50,
+        "phi_difference": 0.27069,
+        "relativity": 1.310869
+      },
+      {
+        "feature": "Region",
+        "label": "Région",
+        "value_a": "R11",
+        "value_b": "R24",
+        "phi_difference": 0.184023,
+        "relativity": 1.202044
+      },
+      {
+        "feature": "VehPower",
+        "label": "Puissance du véhicule",
+        "value_a": 7,
+        "value_b": 6,
+        "phi_difference": 0.072001,
+        "relativity": 1.074656
+      },
+      {
+        "feature": "VehGas",
+        "label": "Carburant",
+        "value_a": "Regular",
+        "value_b": "Diesel",
+        "phi_difference": -0.058845,
+        "relativity": 0.942853
+      },
+      {
+        "feature": "VehAge",
+        "label": "Âge du véhicule",
+        "value_a": 2,
+        "value_b": 8,
+        "phi_difference": -0.027634,
+        "relativity": 0.972744
+      },
+      {
+        "feature": "Area",
+        "label": "Zone géographique",
+        "value_a": "E",
+        "value_b": "A",
+        "phi_difference": 0.018442,
+        "relativity": 1.018613
+      }
+    ]
+  }
+}

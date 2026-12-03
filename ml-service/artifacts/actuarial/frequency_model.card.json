@@ -1,0 +1,119 @@
+{
+  "name": "frequency_model",
+  "task": "frequency",
+  "algorithm": "HistGradientBoostingRegressor (loss=poisson)",
+  "target": "Frequency",
+  "weight": "Exposure",
+  "features": [
+    "VehPower",
+    "VehAge",
+    "DrivAge",
+    "BonusMalus",
+    "Density",
+    "Area",
+    "VehBrand",
+    "VehGas",
+    "Region"
+  ],
+  "data_source": "freMTPL2freq (OpenML 41214) + freMTPL2sev (OpenML 41215), sinistres indemnisés",
+  "data_fingerprint": "b448e279c7a45a70",
+  "train_summary": {
+    "rows": 508509,
+    "total_weight": 268942.56
+  },
+  "test_summary": {
+    "rows": 169504,
+    "total_weight": 89417.54
+  },
+  "metrics": {
+    "deviance_power": 1.0,
+    "mean_deviance": 0.451187,
+    "d2_explained": 0.060777,
+    "gini": 0.319726,
+    "observed_total": 6625.0,
+    "predicted_total": 6574.617935,
+    "calibration_ratio": 0.992395
+  },
+  "candidates": [
+    {
+      "name": "baseline",
+      "algorithm": "DummyRegressor(mean)",
+      "description": "Fréquence moyenne unique du portefeuille (référence minimale).",
+      "fit_seconds": 2.5,
+      "train": {
+        "deviance_power": 1.0,
+        "mean_deviance": 0.477272,
+        "d2_explained": 0.0,
+        "gini": 0.003063,
+        "observed_total": 19780.0,
+        "predicted_total": 19780.0,
+        "calibration_ratio": 1.0
+      },
+      "test": {
+        "deviance_power": 1.0,
+        "mean_deviance": 0.480387,
+        "d2_explained": -8e-06,
+        "gini": -0.003053,
+        "observed_total": 6625.0,
+        "predicted_total": 6576.418861,
+        "calibration_ratio": 0.992667
+      }
+    },
+    {
+      "name": "poisson_glm",
+      "algorithm": "PoissonRegressor (GLM, lien log)",
+      "description": "GLM de Poisson : modèle de référence du marché, entièrement interprétable.",
+      "fit_seconds": 3.58,
+      "train": {
+        "deviance_power": 1.0,
+        "mean_deviance": 0.45566,
+        "d2_explained": 0.045281,
+        "gini": 0.288482,
+        "observed_total": 19780.0,
+        "predicted_total": 19783.744614,
+        "calibration_ratio": 1.000189
+      },
+      "test": {
+        "deviance_power": 1.0,
+        "mean_deviance": 0.460052,
+        "d2_explained": 0.042323,
+        "gini": 0.277742,
+        "observed_total": 6625.0,
+        "predicted_total": 6571.610258,
+        "calibration_ratio": 0.991941
+      }
+    },
+    {
+      "name": "poisson_gbm",
+      "algorithm": "HistGradientBoostingRegressor (loss=poisson)",
+      "description": "Gradient boosting à perte de Poisson : capte non-linéarités et interactions.",
+      "fit_seconds": 4.13,
+      "train": {
+        "deviance_power": 1.0,
+        "mean_deviance": 0.433977,
+        "d2_explained": 0.090713,
+        "gini": 0.397173,
+        "observed_total": 19780.0,
+        "predicted_total": 19773.194332,
+        "calibration_ratio": 0.999656
+      },
+      "test": {
+        "deviance_power": 1.0,
+        "mean_deviance": 0.451187,
+        "d2_explained": 0.060777,
+        "gini": 0.319726,
+        "observed_total": 6625.0,
+        "predicted_total": 6574.617935,
+        "calibration_ratio": 0.992395
+      }
+    }
+  ],
+  "parameters": {},
+  "random_state": 42,
+  "version": "20261124170448",
+  "created_at": "2026-11-24T17:04:48+00:00",
+  "environment": {
+    "python": "3.12.7",
+    "scikit_learn": "1.5.2"
+  }
+}

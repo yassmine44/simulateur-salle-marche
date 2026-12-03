@@ -83,6 +83,13 @@
         Stress bancaire
       </a>
 
+      <a
+        routerLink="/app/actuarial"
+        routerLinkActive="active"
+      >
+        Actuariat
+      </a>
+
 
       <a
         routerLink="/app/gamification"
@@ -287,6 +294,33 @@
 
                 <small>
                   Cours, leçons, vidéos et quiz
+                </small>
+
+              </div>
+
+            </a>
+
+
+            <!-- ACTUARIAT -->
+
+            <a
+              routerLink="/app/admin/actuarial"
+              routerLinkActive="active"
+              (click)="closeAdminMenu()"
+            >
+
+              <span class="admin-item-icon">
+                ∑
+              </span>
+
+              <div class="admin-item-content">
+
+                <strong>
+                  Actuariat
+                </strong>
+
+                <small>
+                  Modèles, hypothèses de tarification, devis
                 </small>
 
               </div>
