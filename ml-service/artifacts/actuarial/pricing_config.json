@@ -1,0 +1,23 @@
+{
+  "created_at": "2026-11-24T17:04:50+00:00",
+  "frequency_model_version": "20261124170448",
+  "severity_model_version": "20261124170449",
+  "large_claim_cap": {
+    "quantile": 0.995,
+    "threshold": 34792.54,
+    "loading": 0.396423,
+    "excess_share": 0.283885
+  },
+  "assumptions": {
+    "expense_ratio": 0.25,
+    "profit_ratio": 0.05,
+    "safety_loading": 0.03,
+    "commercial_factor": 1.471429
+  },
+  "currency": {
+    "code": "TND",
+    "label": "dinar tunisien",
+    "rate_from_model": 3.36,
+    "source": "Cours moyen BCT, novembre 2026 (indicatif)"
+  }
+}
