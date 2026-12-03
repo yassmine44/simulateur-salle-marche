@@ -36,10 +36,11 @@ public class QuantitativeEngine {
     public static final int VOL_PERIOD = 20;
 
     /**
-     * Minimum candle depth required by the Python feature pipeline
-     * ({@code features.MIN_HISTORY}). Matches challenge start depth.
+     * The Python request accepts 10 candles, but volatility_10 needs ten
+     * weekly returns, which require 11 closes before the latest feature row
+     * is complete.
      */
-    public static final int ML_MIN_HISTORY = 10;
+    public static final int ML_MIN_HISTORY = 11;
 
     public static final String ML_UNAVAILABLE_MESSAGE =
             "Service IA en cours de démarrage...";
