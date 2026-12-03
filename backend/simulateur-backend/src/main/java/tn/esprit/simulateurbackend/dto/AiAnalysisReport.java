@@ -29,7 +29,7 @@ public record AiAnalysisReport(
                 "Fenêtre ML insuffisante",
                 "La fenêtre de bougies visibles est encore trop courte "
                         + "pour l'inférence du modèle pré-entraîné "
-                        + "(minimum 10 observations). "
+                        + "(minimum 11 bougies : dix rendements requis). "
                         + "Le calendrier fondamental reste actif."
         );
     }

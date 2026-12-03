@@ -40,7 +40,7 @@ public class GamificationService {
             new BigDecimal("100000.00");
 
     public static final int INITIAL_VISIBLE_CANDLES =
-            10;
+            QuantitativeEngine.ML_MIN_HISTORY;
 
     private static final MathContext MATH =
             new MathContext(16, RoundingMode.HALF_UP);
